@@ -66,9 +66,10 @@ export function AppShell({
     const hasSidebar = sections.length > 0
 
     return (
-        <div className="flex min-h-screen bg-surface">
+        // Fon: kompasdagi ikki yengil radial dog' (sky va indigo, 12%) — DESIGN.md → Ranglar.
+        <div className="flex min-h-screen bg-surface bg-[radial-gradient(circle_at_top,color-mix(in_srgb,var(--brand)_12%,transparent),transparent_35%),radial-gradient(circle_at_85%_20%,color-mix(in_srgb,var(--brand-2)_12%,transparent),transparent_30%)]">
             {hasSidebar && (
-                <aside className="sticky top-0 hidden h-screen w-64 shrink-0 border-r border-border-base bg-sidebar/70 backdrop-blur-xl lg:block">
+                <aside className="sticky top-0 hidden h-screen w-70 shrink-0 border-r border-border-base bg-sidebar/70 backdrop-blur-xl lg:block">
                     <AppSidebar sections={sections} />
                 </aside>
             )}
@@ -90,7 +91,7 @@ export function AppShell({
             {/* `min-w-0` shart: busiz keng jadval flex elementni cho'zib yuboradi */}
             <div className="flex min-w-0 flex-1 flex-col">
                 <header className="sticky top-0 z-30 border-b border-border-base bg-surface-card/80 backdrop-blur-xl">
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 px-4 py-3 sm:px-8">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 px-4 py-3 sm:px-7 sm:py-4 lg:px-10">
                         <div className="flex min-w-0 items-center gap-3">
                             {hasSidebar && (
                                 <button
@@ -107,7 +108,11 @@ export function AppShell({
                             {/* Kompyuterda logotip chap menyuda — tepada takrorlanmaydi */}
                             {!hasSidebar && <Brand />}
                             {!hasSidebar && <span aria-hidden="true" className="h-5 w-px bg-border-base" />}
-                            <span className="truncate font-display text-lg font-bold text-fg">{subtitle}</span>
+                            <div className="min-w-0">
+                                {/* Kompas: kichik ustki yozuv + katta sarlavha. */}
+                                <p className="hidden text-xs tracking-wide text-fg-muted uppercase sm:block">{t('shell.eyebrow')}</p>
+                                <p className="truncate text-lg font-semibold tracking-tight text-fg sm:text-2xl">{subtitle}</p>
+                            </div>
                         </div>
 
                         {actions && (
@@ -122,10 +127,10 @@ export function AppShell({
                         </div>
                     </div>
 
-                    {secondary && <div className="px-4 pb-2.5 sm:px-8">{secondary}</div>}
+                    {secondary && <div className="px-4 pb-2.5 sm:px-7 lg:px-10">{secondary}</div>}
                 </header>
 
-                <main className={cn('flex-1 bg-surface px-4 py-6 pb-16 sm:px-8', mainClassName)}>{children}</main>
+                <main className={cn('flex-1 p-4 pb-16 sm:p-7 lg:p-10', mainClassName)}>{children}</main>
             </div>
         </div>
     )

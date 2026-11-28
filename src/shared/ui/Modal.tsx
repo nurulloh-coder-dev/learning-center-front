@@ -70,11 +70,11 @@ export function Modal({ eyebrow, title, onClose, children, footer, maxWidth = 'm
             <div
                 role="dialog"
                 aria-modal="true"
-                className={`max-h-[88vh] w-full ${maxWidth} overflow-y-auto rounded-xl border border-border-base bg-surface-card/88 p-5 sm:p-7 shadow-[var(--shadow-pop)] backdrop-blur-xl`}
+                className={`max-h-[88vh] w-full ${maxWidth} overflow-y-auto rounded-2xl border border-border-base bg-surface-card p-6 shadow-2xl`}
                 onClick={(event) => event.stopPropagation()}
             >
                 {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-                <h2 className="mt-1 mb-4 font-display text-xl font-semibold text-fg">{title}</h2>
+                <h2 className="mt-1 mb-5 text-lg font-semibold text-fg">{title}</h2>
                 {draft?.restored && <DraftRestoredNotice onReset={draft.reset} />}
                 {children}
                 {footer && <div className="mt-4 flex flex-wrap justify-end gap-2.5">{footer}</div>}

@@ -48,7 +48,7 @@ export const groups: GroupDto[] = [
         status: 'ONGOING',
         level: { id: 'lvl-a2', name: 'A2', lessonCount: 20, orderNumber: 2, durationInMonths: 4, monthlyFee: 450000 },
         currentMonth: 2,
-        lessonsCount: 14,
+        lessonsCount: 16,
         teacher: teachers[0],
         timeTable: { id: 'tt1', dayType: 'ODD', startTime: '09:00:00', endTime: '10:30:00' },
     },
@@ -80,7 +80,7 @@ export const groups: GroupDto[] = [
 
 /** Qaysi guruhda kim o'qiydi. */
 export const groupRoster: Record<string, string[]> = {
-    g1: ['s1', 's2', 's3', 's4', 's5'],
+    g1: ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8'],
     g2: ['s6', 's7', 's8'],
     g3: ['s1', 's6', 's8'],
     g4: ['s4', 's5'],
@@ -92,6 +92,11 @@ export const lessons: LessonDto[] = [
     { id: 'l1', title: '12', topic: 'Unit 12 — Past perfect', lessonDate: '2026-08-03T09:00:00', isComplete: true, group: groups[0], teacherDto: teachers[0] },
     { id: 'l2', title: '13', topic: 'Unit 13 — Reported speech', lessonDate: '2026-08-05T09:00:00', isComplete: true, group: groups[0], teacherDto: teachers[0] },
     { id: 'l3', title: '14', topic: 'Unit 14 — Conditionals', lessonDate: '2026-08-07T09:00:00', isComplete: false, group: groups[1], teacherDto: teachers[1] },
+    // Beginners A ning oyi to'liqroq ko'rinsin: o'qituvchi panelidagi jadval
+    // va davomat foizi haqiqiy ish holatiga o'xshashi uchun.
+    { id: 'l4', title: '14', topic: 'Unit 14 — Conditionals', lessonDate: '2026-08-07T09:00:00', isComplete: true, group: groups[0], teacherDto: teachers[0] },
+    { id: 'l5', title: '15', topic: 'Unit 15 — Passive voice', lessonDate: '2026-08-10T09:00:00', isComplete: true, group: groups[0], teacherDto: teachers[0] },
+    { id: 'l6', title: '16', topic: 'Unit 16 — Review', lessonDate: '2026-08-12T09:00:00', isComplete: true, group: groups[0], teacherDto: teachers[0] },
 ]
 
 // Hisobda o'quvchi endi `enrollmentDto.studentId` orqali — backend
@@ -187,32 +192,34 @@ export const leads: LeadDto[] = [
     },
 ]
 
-export const attendance: AttendanceDto[] = [
-    {
-        id: 'a1',
-        lessonId: 'l1',
-        createdAt: '2026-08-03T09:05:00Z',
-        attendanceStudents: [
-            { studentId: 's1', status: 'PRESENT' },
-            { studentId: 's2', status: 'ABSENT' },
-            { studentId: 's3', status: 'PRESENT' },
-            { studentId: 's4', status: 'EXCUSED', reason: 'Kasal' },
-            { studentId: 's5', status: 'PRESENT' },
-        ],
-    },
-    {
-        id: 'a2',
-        lessonId: 'l2',
-        createdAt: '2026-08-05T09:03:00Z',
-        attendanceStudents: [
-            { studentId: 's1', status: 'PRESENT' },
-            { studentId: 's2', status: 'PRESENT' },
-            { studentId: 's3', status: 'EXCUSED', reason: 'Oilaviy sabab' },
-            { studentId: 's4', status: 'PRESENT' },
-            { studentId: 's5', status: 'PRESENT' },
-        ],
-    },
+/**
+ * Beginners A davomati: har o'quvchining 5 darsdagi naqshi (P — keldi,
+ * A — kelmadi, E — sababli). Naqshlar turlicha — panelda foiz 40% dan 100%
+ * gacha chiqadi, ranglar ham ko'rinadi.
+ */
+const ATTENDANCE_PATTERNS: Record<string, string> = {
+    s1: 'PPPPP', s2: 'APPAP', s3: 'PEPPP', s4: 'EPPAP',
+    s5: 'PPPPP', s6: 'PAAPA', s7: 'PPPEP', s8: 'AAPAP',
+}
+const MARKS = { P: 'PRESENT', A: 'ABSENT', E: 'EXCUSED' } as const
+
+const ATTENDANCE_RECORDS: [id: string, lessonId: string, createdAt: string][] = [
+    ['a1', 'l1', '2026-08-03T09:05:00Z'],
+    ['a2', 'l2', '2026-08-05T09:03:00Z'],
+    ['a3', 'l4', '2026-08-07T09:04:00Z'],
+    ['a4', 'l5', '2026-08-10T09:02:00Z'],
+    ['a5', 'l6', '2026-08-12T09:06:00Z'],
 ]
+
+export const attendance: AttendanceDto[] = ATTENDANCE_RECORDS.map(([id, lessonId, createdAt], index) => ({
+    id,
+    lessonId,
+    createdAt,
+    attendanceStudents: Object.entries(ATTENDANCE_PATTERNS).map(([studentId, pattern]) => {
+        const status = MARKS[pattern.charAt(index) as keyof typeof MARKS]
+        return status === 'EXCUSED' ? { studentId, status, reason: 'Kasal' } : { studentId, status }
+    }),
+}))
 
 export function fullGroup(groupId: string): FullGroupDto {
     const group = groups.find((item) => item.id === groupId) ?? groups[0]

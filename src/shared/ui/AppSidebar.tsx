@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { cn } from '@/shared/lib'
 import { ChevronDownIcon } from './icons'
 import type { NavItem, NavSection } from './navTypes'
@@ -7,6 +7,8 @@ interface AppSidebarProps {
     sections: NavSection[]
     /** Band bosilgandan keyin (telefonda yon menyuni yopish uchun). */
     onNavigate?: () => void
+    /** Menyu ostidagi kartochka (sahifaga xos, masalan "Bugungi darslar"). */
+    footer?: ReactNode
 }
 
 /**
@@ -14,8 +16,10 @@ interface AppSidebarProps {
  * guruhlangan bandlar, sarlavhali guruh yig'iladi. Faol band — to'liq rangli
  * kapsula (light: ko'k, dark: moviy→binafsha).
  */
-export function AppSidebar({ sections, onNavigate }: AppSidebarProps) {
+export function AppSidebar({ sections, onNavigate, footer }: AppSidebarProps) {
     const [collapsed, setCollapsed] = useState<Record<string, boolean>>({})
+    // Bo'lim bitta bo'lsa sarlavha hech narsani ajratmaydi — faqat shovqin.
+    const showLabels = sections.length > 1
 
     function renderItem(item: NavItem) {
         return (
@@ -55,10 +59,11 @@ export function AppSidebar({ sections, onNavigate }: AppSidebarProps) {
 
             <nav className="flex flex-1 flex-col gap-4 overflow-y-auto px-6 pb-7">
                 {sections.map((section) => {
-                    const isCollapsed = section.label ? collapsed[section.key] === true : false
+                    const hasLabel = showLabels && Boolean(section.label)
+                    const isCollapsed = hasLabel && collapsed[section.key] === true
                     return (
                         <div key={section.key} className="flex flex-col gap-2">
-                            {section.label && (
+                            {hasLabel && (
                                 <button
                                     type="button"
                                     aria-expanded={!isCollapsed}
@@ -76,6 +81,14 @@ export function AppSidebar({ sections, onNavigate }: AppSidebarProps) {
                     )
                 })}
             </nav>
+
+            {/* Kartochkadagi tugma bosilsa telefondagi drawer ham yopiladi —
+                bosish shu yerga ko'tariladi, kartochka drawer haqida bilmaydi. */}
+            {footer && (
+                <div className="shrink-0 px-6 pb-7" onClick={onNavigate}>
+                    {footer}
+                </div>
+            )}
         </div>
     )
 }

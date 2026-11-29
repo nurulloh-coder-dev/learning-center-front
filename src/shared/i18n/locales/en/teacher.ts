@@ -49,4 +49,11 @@ export const teacher: Record<TeacherKeys, string> = {
     'teacher.level': 'Level',
     'teacher.month': 'Month {{current}}',
     'teacher.lessonsCount': 'Lessons held',
+    'teacher.welcome': 'Welcome back, {{name}}',
+    'teacher.todayLessons': 'Today’s lessons',
+    'teacher.noLessonsToday': 'No lessons today',
+    'teacher.now': 'Now',
+    'teacher.room': 'Room {{room}}',
+    'teacher.attendanceRate': 'Attendance',
+    'teacher.stats': 'Overview',
 }

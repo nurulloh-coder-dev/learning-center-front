@@ -52,6 +52,13 @@ export const teacher = {
     'teacher.level': 'Daraja',
     'teacher.month': '{{current}}-oy',
     'teacher.lessonsCount': 'O‘tilgan darslar',
+    'teacher.welcome': 'Xush kelibsiz, {{name}}',
+    'teacher.todayLessons': 'Bugungi darslar',
+    'teacher.noLessonsToday': 'Bugun dars yo‘q',
+    'teacher.now': 'Hozir',
+    'teacher.room': '{{room}}-xona',
+    'teacher.attendanceRate': 'Davomat',
+    'teacher.stats': 'Ko‘rsatkichlar',
 } as const
 
 export type TeacherKeys = keyof typeof teacher

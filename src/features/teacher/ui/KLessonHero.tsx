@@ -1,51 +1,81 @@
 import { useT } from '@/shared/i18n'
 import { cn } from '@/shared/lib'
 import type { GroupDto, LessonDto } from '@/shared/types'
+import { formatTimeRange } from '../lib/lessonTime'
 import { KButton } from './KButton'
 import { k } from './kompasClasses'
 
 interface KLessonHeroProps {
     group?: GroupDto
+    /** Backenddan kelgan ism — tarjima qilinmaydi. */
+    teacherName?: string
     activeLesson: LessonDto | null
     canStart: boolean
     onStart: () => void
-    onMarkAttendance: () => void
+    onOpenAttendance: () => void
     className?: string
 }
 
 /**
- * Sahifadagi birinchi ko'rinadigan narsa (kompas "hero" kartasi): tanlangan
- * guruh va bitta asosiy amal. Dars boshlangan bo'lsa amal "davomatni
- * belgilash"ga almashadi — o'qituvchi uchun keyingi qadam shu.
+ * Sahifadagi birinchi ko'rinadigan narsa (kompas "hero" kartasi): salom,
+ * tanlangan guruh va uning asosiy ma'lumoti, ikkita amal. Dars boshlangan
+ * bo'lsa asosiy amal "davomatni belgilash"ga almashadi — keyingi qadam shu.
  */
-export function KLessonHero({ group, activeLesson, canStart, onStart, onMarkAttendance, className }: KLessonHeroProps) {
+export function KLessonHero({
+    group,
+    teacherName,
+    activeLesson,
+    canStart,
+    onStart,
+    onOpenAttendance,
+    className,
+}: KLessonHeroProps) {
     const { t } = useT()
-    const details = [
-        group?.level?.name && `${t('teacher.level')}: ${group.level.name}`,
-        group?.currentMonth && `${t('teacher.currentUnit')}: ${t('teacher.month', { current: group.currentMonth })}`,
-        group?.lessonsCount !== undefined && `${t('teacher.lessonsCount')}: ${group.lessonsCount}`,
-    ].filter(Boolean)
+    const facts = [
+        group?.level?.name,
+        formatTimeRange(group?.timeTable),
+        group?.room && t('teacher.room', { room: group.room }),
+        group?.currentMonth && t('teacher.month', { current: group.currentMonth }),
+    ].filter((fact): fact is string => Boolean(fact))
 
     return (
-        <article className={cn(k.hero, className)}>
-            <p className={k.eyebrow}>{t('teacher.selectedGroup')}</p>
+        <article className={cn(k.hero, 'flex flex-col', className)}>
+            <p className={k.eyebrow}>
+                {teacherName ? t('teacher.welcome', { name: teacherName }) : t('teacher.selectedGroup')}
+            </p>
             <h2 className={k.heroTitle}>{group?.name ?? t('teacher.selectGroup')}</h2>
-            {details.length > 0 && <p className={cn('mt-3 max-w-xl', k.body)}>{details.join(' · ')}</p>}
+
+            {facts.length > 0 && (
+                <ul className="mt-4 flex flex-wrap gap-2">
+                    {facts.map((fact) => (
+                        <li key={fact} className={k.chip}>
+                            {fact}
+                        </li>
+                    ))}
+                </ul>
+            )}
+
             {activeLesson && (
-                <p className="mt-3 text-sm font-medium text-success-fg">
+                <p className="mt-4 flex items-center gap-2 text-sm font-medium text-success-fg">
+                    <span aria-hidden="true" className="size-2 rounded-full bg-success" />
                     {t('teacher.lessonStarted', { number: activeLesson.title ?? '' })}
-                    {activeLesson.lessonDate && ` · ${activeLesson.lessonDate}`}
                 </p>
             )}
-            <div className="mt-6 flex flex-wrap gap-3">
+
+            <div className="mt-6 flex flex-wrap gap-3 md:mt-auto md:pt-6">
                 {activeLesson ? (
-                    <KButton variant="dark" onClick={onMarkAttendance}>
+                    <KButton variant="dark" onClick={onOpenAttendance}>
                         {t('teacher.markAttendance')}
                     </KButton>
                 ) : (
-                    <KButton variant="dark" disabled={!canStart} onClick={onStart}>
-                        {t('teacher.startLesson')}
-                    </KButton>
+                    <>
+                        <KButton variant="dark" disabled={!canStart} onClick={onStart}>
+                            {t('teacher.startLesson')}
+                        </KButton>
+                        <KButton variant="outline" onClick={onOpenAttendance}>
+                            {t('attendance.title')}
+                        </KButton>
+                    </>
                 )}
             </div>
         </article>

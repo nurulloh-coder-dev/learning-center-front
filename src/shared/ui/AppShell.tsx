@@ -4,8 +4,10 @@ import { cn } from '@/shared/lib'
 import { AppSidebar } from './AppSidebar'
 import { Brand } from './Brand'
 import { MenuIcon } from './icons'
+import { LocaleSwitch } from './LocaleSwitch'
 import { AppNavContext, type NavSection } from './navTypes'
 import { ProfileMenu } from './ProfileMenu'
+import { ThemeToggle } from './ThemeToggle'
 
 interface AppShellProps {
     subtitle: string
@@ -27,6 +29,8 @@ interface AppShellProps {
     nav?: NavSection[]
     /** `main` uchun qo'shimcha klasslar (fon gradienti va h.k.). */
     mainClassName?: string
+    /** Chap menyu ostidagi kartochka (telefonda drawer ichida ham). */
+    sidebarFooter?: ReactNode
     children: ReactNode
 }
 
@@ -48,6 +52,7 @@ export function AppShell({
     secondary,
     nav,
     mainClassName,
+    sidebarFooter,
     children,
 }: AppShellProps) {
     const { t } = useT()
@@ -70,7 +75,7 @@ export function AppShell({
         <div className="flex min-h-screen bg-surface bg-[radial-gradient(circle_at_top,color-mix(in_srgb,var(--brand)_12%,transparent),transparent_35%),radial-gradient(circle_at_85%_20%,color-mix(in_srgb,var(--brand-2)_12%,transparent),transparent_30%)]">
             {hasSidebar && (
                 <aside className="sticky top-0 hidden h-screen w-70 shrink-0 border-r border-border-base bg-sidebar/70 backdrop-blur-xl lg:block">
-                    <AppSidebar sections={sections} />
+                    <AppSidebar sections={sections} footer={sidebarFooter} />
                 </aside>
             )}
 
@@ -83,7 +88,11 @@ export function AppShell({
                         className="absolute inset-0 cursor-default bg-black/45"
                     />
                     <aside className="absolute inset-y-0 left-0 w-72 max-w-[85vw] bg-sidebar shadow-[var(--shadow-pop)]">
-                        <AppSidebar sections={sections} onNavigate={() => setDrawerOpen(false)} />
+                        <AppSidebar
+                            sections={sections}
+                            footer={sidebarFooter}
+                            onNavigate={() => setDrawerOpen(false)}
+                        />
                     </aside>
                 </div>
             )}
@@ -121,9 +130,14 @@ export function AppShell({
                             </div>
                         )}
 
-                        {/* Tugmalar bo'lsa kompyuterda o'ngga ular suriladi, profil yonida turadi */}
-                        <div className={cn('ml-auto flex shrink-0 items-center gap-1.5', actions != null && 'lg:ml-0')}>
-                            <ProfileMenu token={token} theme={theme} toggleTheme={toggleTheme} onSignOut={onSignOut} />
+                        {/* Kompasdagidek: til, tema, profil. Telefonda til profil
+                            menyusiga o'tadi — sarlavhaga joy qolsin. */}
+                        <div className={cn('ml-auto flex shrink-0 items-center gap-2', actions != null && 'lg:ml-0')}>
+                            <div className="hidden sm:block">
+                                <LocaleSwitch />
+                            </div>
+                            {toggleTheme && <ThemeToggle theme={theme} toggleTheme={toggleTheme} />}
+                            <ProfileMenu token={token} onSignOut={onSignOut} />
                         </div>
                     </div>
 

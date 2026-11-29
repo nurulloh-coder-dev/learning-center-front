@@ -1,6 +1,7 @@
 import { useT } from '@/shared/i18n'
 import { cn } from '@/shared/lib'
 import type { GroupNameDto } from '@/shared/types'
+import { SegmentedControl } from '@/shared/ui'
 import type { DayFilter } from '../lib/dayParity'
 import { k } from './kompasClasses'
 
@@ -29,28 +30,23 @@ export function KGroupList({ groups, selectedId, onSelect, dayFilter, onDayFilte
 
     return (
         <div className="flex flex-col gap-4">
+            {/* Filtr — kapsula, guruh "pill"laridan boshqacha ko'rinadi: ikki
+                qator bir xil tugmalar qaysi biri nima ekanini chalkashtirardi. */}
             {dayFilter && onDayFilterChange && (
-                <div role="radiogroup" aria-label={t('teacher.allDays')} className="flex gap-2">
-                    {FILTERS.map((value) => (
-                        <button
-                            key={value}
-                            type="button"
-                            role="radio"
-                            aria-checked={dayFilter === value}
-                            onClick={() => onDayFilterChange(value)}
-                            className={cn(k.pill, dayFilter === value ? k.pillActive : k.pillIdle)}
-                        >
-                            {filterLabel[value]}
-                        </button>
-                    ))}
-                </div>
+                <SegmentedControl<DayFilter>
+                    label={t('teacher.allDays')}
+                    value={dayFilter}
+                    onChange={onDayFilterChange}
+                    options={FILTERS.map((value) => ({ value, label: filterLabel[value] }))}
+                    className="self-start"
+                />
             )}
 
-            {/* Telefon: tasma */}
+            {/* Telefon: tasma. O'ng chet xiralashadi — davomi borligi ko'rinsin. */}
             <div
                 role="tablist"
                 aria-label={t('teacher.switchGroup')}
-                className="flex gap-2 overflow-x-auto [scrollbar-width:none] lg:hidden [&::-webkit-scrollbar]:hidden"
+                className="-mr-6 flex snap-x gap-2 overflow-x-auto pr-6 [mask-image:linear-gradient(to_right,black_85%,transparent)] [scrollbar-width:none] xl:hidden [&::-webkit-scrollbar]:hidden"
             >
                 {groups.map((group) => (
                     <button
@@ -59,7 +55,7 @@ export function KGroupList({ groups, selectedId, onSelect, dayFilter, onDayFilte
                         role="tab"
                         aria-selected={group.id === selectedId}
                         onClick={() => onSelect(group.id)}
-                        className={cn(k.pill, group.id === selectedId ? k.pillActive : k.pillIdle)}
+                        className={cn(k.pill, 'snap-start', group.id === selectedId ? k.pillActive : k.pillIdle)}
                     >
                         {group.name}
                     </button>
@@ -67,7 +63,7 @@ export function KGroupList({ groups, selectedId, onSelect, dayFilter, onDayFilte
             </div>
 
             {/* Kompyuter: ro'yxat */}
-            <nav aria-label={t('teacher.switchGroup')} className="hidden flex-col gap-2 lg:flex">
+            <nav aria-label={t('teacher.switchGroup')} className="hidden flex-col gap-2 xl:flex">
                 {groups.map((group) => {
                     const isActive = group.id === selectedId
                     return (

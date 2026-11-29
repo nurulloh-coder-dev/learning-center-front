@@ -6,14 +6,18 @@
  * (10-qoida), shuning uchun dark rejim o'zi ishlaydi.
  */
 export const k = {
-    // Kartochka: radius 16px, yupqa border, hover'da 4px ko'tariladi.
-    card: 'rounded-2xl border border-border-base bg-surface-card/90 transition-all duration-300',
+    // Kartochka: radius 16px, yupqa border, hover'da 4px ko'tariladi. Fon
+    // shaffof EMAS: jadvalning yopishqoq ustuni (to'liq fon) dark rejimda
+    // yarim shaffof kartadan ajralib, alohida to'rtburchak bo'lib ko'rinardi.
+    card: 'rounded-2xl border border-border-base bg-surface-card transition-all duration-300',
     cardHover:
         'hover:-translate-y-1 hover:border-brand/40 hover:shadow-[0_16px_35px_-20px_color-mix(in_srgb,var(--brand)_35%,transparent)]',
     cardPad: 'p-6',
     cardPadStat: 'p-5',
     // Hero: yagona tint fonli karta (kompas `OverviewPanels`).
     hero: 'rounded-2xl border border-border-base bg-linear-to-br from-brand-2/20 via-accent-soft to-brand/10 p-6',
+    // Hero ichidagi qisqa faktlar (daraja, vaqt, xona) — matn qatoridan tezroq o'qiladi.
+    chip: 'rounded-full border border-border-base bg-surface-card/70 px-3 py-1 text-xs font-medium text-fg-muted',
 
     // Bo'limlar: orasi 32px, grid ichida 20px.
     section: 'mb-8 grid gap-5',
@@ -43,9 +47,12 @@ export const k = {
     progressTrack: 'h-2.5 rounded-full bg-surface-muted',
     progressFill: 'h-2.5 rounded-full bg-linear-to-r from-brand to-brand-2',
 
-    // Jadval: 14px; th 12px uppercase; td 12×12px (qator ≈ 44px); chiziq o'rniga hover.
-    table: 'w-full min-w-160 text-left text-sm',
-    th: 'px-3 py-2 text-xs font-medium tracking-wide text-fg-muted uppercase',
+    // Jadval: 14px; th 12px; td 12×12px (qator ≈ 44px); chiziq o'rniga hover.
+    // `uppercase` faqat matnli sarlavhaga (`thLabel`): sanaga qo'yilsa
+    // "3 avg" "3 AVG" bo'lib, "o'rtacha" deb o'qilardi.
+    table: 'w-full text-left text-sm',
+    th: 'px-3 py-2 text-xs font-medium tracking-wide whitespace-nowrap text-fg-muted',
+    thLabel: 'uppercase',
     td: 'px-3 py-3',
     // Avatarli qator: 32px avatar + 6px×2 = 44px — DESIGN.md dagi qator balandligi saqlanadi.
     tdAvatar: 'px-3 py-1.5',

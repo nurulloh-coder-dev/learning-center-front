@@ -3,19 +3,20 @@ import { useNavigate } from "react-router-dom";
 import { useAuth, useSession } from "@/app/providers/useAuth";
 import { useTheme } from "@/app/providers/useTheme";
 import { errorMessage } from "@/shared/api";
-import { useAttendanceRecords } from "@/shared/hooks";
+import { useAttendanceRecords, useMe } from "@/shared/hooks";
 import { useT } from "@/shared/i18n";
 import { cn } from "@/shared/lib";
 import { AppShell, ErrorBox, type PastLessonColumn } from "@/shared/ui";
 import { useGroupStats } from "../hooks/useGroupStats";
-import { KPIS, PENDING_KPIS } from "../lib/kpis";
+import { useTodayLessons } from "../hooks/useTodayLessons";
+import { attendanceSummary } from "../lib/attendanceSummary";
 import { KAttendanceTable } from "../ui/KAttendanceTable";
-import { KButton } from "../ui/KButton";
 import { KCard } from "../ui/KCard";
 import { KGroupList } from "../ui/KGroupList";
 import { KLessonHero } from "../ui/KLessonHero";
 import { KPlanCard } from "../ui/KPlanCard";
-import { KStat } from "../ui/KStat";
+import { KStatsSection } from "../ui/KStatsSection";
+import { KTodayLessons } from "../ui/KTodayLessons";
 import { k } from "../ui/kompasClasses";
 import { StartLessonModal } from "../components/StartLessonModal";
 import { StudentDetailModal } from "../components/StudentDetailModal";
@@ -46,8 +47,12 @@ export function TeacherDashboardPage() {
   );
   const [isLessonModalOpen, setIsLessonModalOpen] = useState(false);
 
+  const { data: me } = useMe(session.token);
   const groupsQuery = useTeacherGroups(session.token);
   const allGroups = useMemo(() => groupsQuery.data ?? [], [groupsQuery.data]);
+  // Bir render ichida bitta "hozir" — karta va hisob bir vaqtga qarasin.
+  const now = new Date();
+  const todayLessons = useTodayLessons(session.token, allGroups, now);
 
   // Filtr faqat backend `dayType` bergandagina foydali — aks holda u
   // hamma guruhni yashirib qo'yardi, shuning uchun umuman ko'rsatilmaydi.
@@ -125,32 +130,38 @@ export function TeacherDashboardPage() {
 
   return (
     <AppShell
-      subtitle={t("teacher.role")}
+      subtitle={t("nav.home")}
       onSignOut={signOut}
       token={session.token}
       theme={theme}
       toggleTheme={toggleTheme}
-      actions={
-        <KButton variant="secondary" onClick={openAttendance}>
-          {t("attendance.title")}
-        </KButton>
+      sidebarFooter={
+        <KTodayLessons
+          lessons={todayLessons}
+          selectedId={selectedGroupId}
+          now={now}
+          onSelect={switchGroup}
+        />
       }
     >
-      <section className={cn(k.section, "lg:grid-cols-3")}>
+      <section className={cn(k.section, "md:grid-cols-3")}>
         <KLessonHero
-          className="lg:col-span-2"
+          className="md:col-span-2"
           group={group}
+          teacherName={me?.fullName}
           activeLesson={activeLesson}
           canStart={Boolean(selectedGroupId)}
           onStart={() => setIsLessonModalOpen(true)}
-          onMarkAttendance={openAttendance}
+          onOpenAttendance={openAttendance}
         />
         <KPlanCard group={group} />
       </section>
 
-      <section className={cn(k.section, "lg:grid-cols-3")}>
+      {/* Yonma-yon faqat xl dan: 1024px da menyudan keyin ~660px qoladi —
+          jadval ham, guruhlar ro'yxati ham siqilib qolardi. */}
+      <section className={cn(k.section, "xl:grid-cols-3")}>
         <KCard
-          className="min-w-0 lg:col-span-2"
+          className="min-w-0 xl:col-span-2"
           title={
             students.length > 0
               ? t("teacher.studentsCount", { count: students.length })
@@ -169,7 +180,6 @@ export function TeacherDashboardPage() {
             <KAttendanceTable
               students={students}
               pastColumns={pastColumns}
-              plannedLessonCount={group.level?.lessonCount}
               onSelectStudent={setSelectedStudent}
             />
           )}
@@ -181,8 +191,8 @@ export function TeacherDashboardPage() {
           )}
         </KCard>
 
-        {/* Telefonda guruhlar jadvaldan OLDIN turadi: avval guruh tanlanadi. */}
-        <KCard className="min-w-0 max-lg:order-first" title={t("teacher.myGroups")}>
+        {/* Tor ekranda guruhlar jadvaldan OLDIN turadi: avval guruh tanlanadi. */}
+        <KCard className="min-w-0 max-xl:order-first" title={t("teacher.myGroups")}>
           <KGroupList
             groups={visibleGroups}
             selectedId={selectedGroupId}
@@ -193,28 +203,7 @@ export function TeacherDashboardPage() {
         </KCard>
       </section>
 
-      {/* Kompasdagidek sarlavhasiz; "barcha guruhlar" izohi har kartada —
-          raqamlar tanlangan guruhniki emasligi ko'rinib tursin. */}
-      <section>
-        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-          {KPIS.map((kpi) => (
-            <KStat
-              key={kpi.labelKey}
-              label={t(kpi.labelKey)}
-              value={stats ? kpi.value(stats) : undefined}
-              hint={t("kpi.allGroups")}
-            />
-          ))}
-          {PENDING_KPIS.map((kpi) => (
-            <KStat
-              key={kpi.labelKey}
-              label={t(kpi.labelKey)}
-              value={undefined}
-              hint={t("kpi.allGroups")}
-            />
-          ))}
-        </div>
-      </section>
+      <KStatsSection stats={stats} />
 
       {isLessonModalOpen && (
         <StartLessonModal
@@ -231,6 +220,7 @@ export function TeacherDashboardPage() {
       {selectedStudent && (
         <StudentDetailModal
           student={selectedStudent}
+          summary={attendanceSummary(selectedStudent.id, pastColumns)}
           onClose={() => setSelectedStudent(null)}
         />
       )}

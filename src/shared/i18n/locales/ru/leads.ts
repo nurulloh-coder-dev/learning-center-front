@@ -36,6 +36,7 @@ export const leads: Record<LeadsKeys, string> = {
     'lead.reminder.more': 'Ещё {{count}} лид(а) ждут звонка',
     'lead.reminder.dismiss': 'Закрыть',
     'lead.reminder.open': 'Открыть лида',
+    'lead.reminder.enableNotifications': 'Уведомлять, даже если я в другой вкладке',
     'lead.versionConflict': 'Этот лид только что изменил другой сотрудник. Список обновлён — повторите действие.',
     'lead.loadFailed': 'Не удалось загрузить лиды: {{message}}',
     'lead.deleteConfirm': 'Удалить {{name}}? Это необратимо.',

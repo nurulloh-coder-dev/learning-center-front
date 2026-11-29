@@ -5,15 +5,17 @@ import { useTheme } from '@/app/providers/useTheme'
 import { errorMessage } from '@/shared/api'
 import { useAttendanceRecords, useGroupInfo } from '@/shared/hooks'
 import { useT } from '@/shared/i18n'
-import { downloadCsv, generateCsv, formatDate, type CsvColumn } from '@/shared/lib'
-import { AppShell, AttendanceTable, Button, EmptyState, ErrorBox, SegmentedControl, type PastLessonColumn } from '@/shared/ui'
+import { downloadCsv, generateCsv, formatDate } from '@/shared/lib'
+import { AppShell, AttendanceTable, Button, EmptyState, ErrorBox, SegmentedControl, Select, type PastLessonColumn } from '@/shared/ui'
 import { AttendancePrintModal } from '../components/AttendancePrintModal'
 import { DraftBar } from '../components/DraftBar'
 import { PrintIcon } from '../components/PrintIcon'
 import { useAttendanceDraft, type AttendanceDraftInitial } from '../hooks/useAttendanceDraft'
+import { useAttendanceGroupOptions } from '../hooks/useAttendanceGroupOptions'
 import { useGroupStudents } from '../hooks/useGroupStudents'
 import { useSubmitAttendance } from '../hooks/useSubmitAttendance'
-import type { AttendanceStatus, LessonDto, StudentDto } from '@/shared/types'
+import { buildAttendanceCsvColumns } from '../lib/attendanceCsv'
+import type { AttendanceStatus, LessonDto } from '@/shared/types'
 
 /** Dashboard'dan `navigate('/attendance', { state })` orqali keladigan yuk. */
 interface AttendanceRouteState {
@@ -34,7 +36,13 @@ export function AttendancePage() {
 
     const state = (location.state ?? null) as AttendanceRouteState | null
     const activeLesson = state?.activeLesson ?? null
-    const groupId = state?.groupId ?? ''
+
+    // Menyudan kirilganda `state` bo'lmaydi — ilgari groupId bo'sh qolib,
+    // "o'quvchi yo'q" chiqardi. Endi guruh tanlanadi; hech biri tanlanmagan
+    // bo'lsa birinchisi. Faol dars bo'lsa guruh dashboard'dan keladi va qat'iy.
+    const [pickedGroupId, setPickedGroupId] = useState(state?.groupId ?? '')
+    const groupOptions = useAttendanceGroupOptions(session.token, session.role)
+    const groupId = pickedGroupId || groupOptions.options[0]?.value || ''
 
     const [month, setMonth] = useState<MonthOption>('1')
     const [isPrintModalOpen, setIsPrintModalOpen] = useState(false)
@@ -46,6 +54,7 @@ export function AttendancePage() {
     const groupInfoQuery = useGroupInfo(session.token, groupId)
     const students = studentsQuery.students
     const plannedLessonCount = groupInfoQuery.data?.groupDto?.level?.lessonCount
+    const groupName = groupInfoQuery.data?.groupDto?.name || activeLesson?.group?.name || groupId
 
     const pastColumns = useMemo<PastLessonColumn[]>(
         () =>
@@ -86,6 +95,12 @@ export function AttendancePage() {
         }
     })
 
+    function handleGroupChange(nextGroupId: string) {
+        // Tahrirlanayotgan ustun eski guruhniki — yangi guruhga o'tmasin.
+        setEditingColumn(null)
+        setPickedGroupId(nextGroupId)
+    }
+
     function handleEditPastLesson(column: PastLessonColumn) {
         // Sarlavhaga qayta bosilsa — tahrirlashdan chiqadi (bekor qilish).
         setEditingColumn((current) => (current?.lessonId === column.lessonId ? null : column))
@@ -103,74 +118,14 @@ export function AttendancePage() {
 
     function handleExportCsv() {
         if (students.length === 0) return
-
-        const exportColumns: CsvColumn<StudentDto>[] = [
-            {
-                header: t('attendance.student'),
-                accessor: (student) => student.userDto?.fullName || '—',
-            },
-        ]
-
-        const currentDraft = draft.draft
-        const editingPastLessonId =
-            currentDraft && pastColumns.some((column) => column.lessonId === currentDraft.lesson.id)
-                ? currentDraft.lesson.id
-                : null
-
-        pastColumns.forEach((column) => {
-            const isEditingThisCol = column.lessonId === editingPastLessonId
-            const header = column.date
-                ? column.lessonTitle
-                    ? `${formatDate(column.date)} (${column.lessonTitle})`
-                    : formatDate(column.date)
-                : column.lessonTitle || ''
-
-            exportColumns.push({
-                header,
-                accessor: (student: StudentDto) => {
-                    if (isEditingThisCol && currentDraft) {
-                        const status = currentDraft.statuses[student.id] ?? 'PRESENT'
-                        const reason = currentDraft.reasons[student.id]
-                        const statusKey = `attendance.${status}` as 'attendance.PRESENT' | 'attendance.ABSENT' | 'attendance.EXCUSED'
-                        const statusText = t(statusKey)
-                        return reason ? `${statusText} (${reason})` : statusText
-                    }
-                    const entry = column.attendanceMap[student.id]
-                    if (!entry) return ''
-                    const statusKey = `attendance.${entry.status}` as 'attendance.PRESENT' | 'attendance.ABSENT' | 'attendance.EXCUSED'
-                    const statusText = t(statusKey)
-                    return entry.reason ? `${statusText} (${entry.reason})` : statusText
-                },
-            })
-        })
-
-        if (currentDraft && !editingPastLessonId) {
-            const draftHeader = currentDraft.lesson.lessonDate
-                ? `${formatDate(currentDraft.lesson.lessonDate)} (${t('attendance.lessonNumber', { number: currentDraft.lesson.title ?? '' })})`
-                : t('attendance.lessonNumber', { number: currentDraft.lesson.title ?? '' })
-
-            exportColumns.push({
-                header: draftHeader,
-                accessor: (student: StudentDto) => {
-                    const status = currentDraft.statuses[student.id] ?? 'PRESENT'
-                    const reason = currentDraft.reasons[student.id]
-                    const statusKey = `attendance.${status}` as 'attendance.PRESENT' | 'attendance.ABSENT' | 'attendance.EXCUSED'
-                    const statusText = t(statusKey)
-                    return reason ? `${statusText} (${reason})` : statusText
-                },
-            })
-        }
-
-        const groupName = activeLesson?.group?.name || groupId || 'export'
-        const todayStr = formatDate(new Date().toISOString())
-        const filename = `attendance-${groupName}-${todayStr}.csv`
-
-        const csvContent = generateCsv(students, exportColumns)
-        downloadCsv(csvContent, filename)
+        const columns = buildAttendanceCsvColumns(t, pastColumns, draft.draft)
+        const filename = `attendance-${groupName || 'export'}-${formatDate(new Date().toISOString())}.csv`
+        downloadCsv(generateCsv(students, columns), filename)
     }
 
-    const isLoading = studentsQuery.isLoading || recordsQuery.isLoading
-    const failure = submit.error ?? studentsQuery.error ?? recordsQuery.error
+    const isLoading = groupOptions.isLoading || studentsQuery.isLoading || recordsQuery.isLoading
+    const failure = submit.error ?? groupOptions.error ?? studentsQuery.error ?? recordsQuery.error
+    const hasNoGroup = !isLoading && groupId === ''
 
     return (
         <AppShell
@@ -204,6 +159,17 @@ export function AttendancePage() {
                 </>
             }
         >
+            {/* Sahifa ichida, sarlavhada emas: u yerda joy yo'q — profil ikkinchi qatorga tushardi. */}
+            {!activeLesson && groupOptions.options.length > 0 && (
+                <Select
+                    aria-label={t('attendance.groupLabel')}
+                    className="mb-4 w-full sm:w-72"
+                    options={groupOptions.options}
+                    value={groupId}
+                    onChange={(event) => handleGroupChange(event.target.value)}
+                />
+            )}
+
             {failure && (
                 <div className="mb-5">
                     <ErrorBox>{errorMessage(failure)}</ErrorBox>
@@ -212,7 +178,9 @@ export function AttendancePage() {
 
             {isLoading && <p className="font-mono text-sm text-fg-faint">{t('common.loading')}</p>}
 
-            {!isLoading && students.length === 0 && (
+            {hasNoGroup && <EmptyState title={t('attendance.noGroups')} description={t('attendance.noGroupsHint')} />}
+
+            {!isLoading && !hasNoGroup && students.length === 0 && (
                 <EmptyState
                     title={t('attendance.noStudents')}
                     description={t('attendance.noStudentsHint')}
@@ -251,7 +219,7 @@ export function AttendancePage() {
                             students={students}
                             pastColumns={pastColumns}
                             draft={draft.draft}
-                            groupName={groupInfoQuery.data?.groupDto?.name || activeLesson?.group?.name || groupId || '—'}
+                            groupName={groupName || '—'}
                             monthLabel={
                                 month === '1'
                                     ? t('attendance.monthCurrent')

@@ -9,6 +9,8 @@ interface OnboardingStepsProps {
     teacherCount: number
     groupCount: number
     studentCount: number
+    /** Administratorga ochiq bo'limlar — ruxsati yo'q qadam ko'rsatilmaydi. */
+    visibleTabs: EntityKey[]
     onTabChange: (tab: EntityKey) => void
 }
 
@@ -16,6 +18,8 @@ interface StepItem {
     id: string
     titleKey: 'onboarding.step.level' | 'onboarding.step.teacher' | 'onboarding.step.group' | 'onboarding.step.student'
     isCompleted: boolean
+    /** Qadam olib boradigan bo'lim; yo'q bo'lsa (daraja) — har doim ko'rinadi. */
+    tab?: EntityKey
     onClick: () => void
 }
 
@@ -28,19 +32,24 @@ interface StepItem {
  * 3. Guruh yaratish -> Groups tabi
  * 4. O'quvchi qo'shish -> Students tabi
  *
- * Barcha 4 qadam bajarilgach, bu blok butunlay yashiriladi.
+ * Barcha qadam bajarilgach, bu blok butunlay yashiriladi.
+ *
+ * Ruxsati yo'q bo'lim qadami chiqmaydi: o'qituvchi qo'shish huquqi yo'q
+ * administratorga "O'qituvchi qo'shish" ko'rsatish — bosganda hech narsa
+ * qila olmaydigan tugma edi.
  */
 export function OnboardingSteps({
     levelCount,
     teacherCount,
     groupCount,
     studentCount,
+    visibleTabs,
     onTabChange,
 }: OnboardingStepsProps) {
     const { t } = useT()
     const navigate = useNavigate()
 
-    const steps: StepItem[] = [
+    const allSteps: StepItem[] = [
         {
             id: 'level',
             titleKey: 'onboarding.step.level',
@@ -51,23 +60,27 @@ export function OnboardingSteps({
             id: 'teacher',
             titleKey: 'onboarding.step.teacher',
             isCompleted: teacherCount > 0,
+            tab: 'teachers',
             onClick: () => onTabChange('teachers'),
         },
         {
             id: 'group',
             titleKey: 'onboarding.step.group',
             isCompleted: groupCount > 0,
+            tab: 'groups',
             onClick: () => onTabChange('groups'),
         },
         {
             id: 'student',
             titleKey: 'onboarding.step.student',
             isCompleted: studentCount > 0,
+            tab: 'students',
             onClick: () => onTabChange('students'),
         },
     ]
+    const steps = allSteps.filter((step) => !step.tab || visibleTabs.includes(step.tab))
 
-    // Barcha 4 ta qadam bajarilgan bo'lsa, blokni umuman ko'rsatmaymiz.
+    // Barcha qadam bajarilgan bo'lsa, blokni umuman ko'rsatmaymiz.
     const allCompleted = steps.every((s) => s.isCompleted)
     if (allCompleted) {
         return null

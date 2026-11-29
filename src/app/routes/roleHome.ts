@@ -29,5 +29,19 @@ export function roleHome(role: string): string {
  */
 export function otherRoleHomes(role: string): string[] {
     const own = roleHome(role)
-    return [...Object.values(HOME), FALLBACK_HOME].filter((path) => path !== own)
+    const extra = extraPanels(role)
+    return [...Object.values(HOME), FALLBACK_HOME].filter((path) => path !== own && !extra.includes(path))
+}
+
+/**
+ * Rol o'z panelidan tashqari ochadigan boshqa rolning paneli.
+ *
+ * Super admin o'z panelida o'quvchi va o'qituvchilarni faqat ko'radi; qo'shish,
+ * guruh va dars — administrator panelida. Backend super admin'ga hamma
+ * ruxsatni beradi, shuning uchun u o'sha panelni to'liq ishlata oladi.
+ */
+const EXTRA_PANELS: Partial<Record<Role, string[]>> = { SUPER_ADMIN: ['/admin'] }
+
+export function extraPanels(role: string): string[] {
+    return EXTRA_PANELS[role as Role] ?? []
 }

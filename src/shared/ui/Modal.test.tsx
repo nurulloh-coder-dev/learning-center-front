@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, screen } from '@testing-library/react'
 import { Modal } from './Modal'
 import { renderWithProviders } from '@/test/renderWithProviders'
 
@@ -10,7 +10,7 @@ describe('Modal', () => {
      * va oyna panel o'lchamida qolib, tepasi qirqilardi.
      */
     it('document.body ga chiziladi, chaqirgan konteyner ichiga emas', () => {
-        const { container } = render(
+        const { container } = renderWithProviders(
             <section>
                 <Modal title="Yangi administrator" onClose={vi.fn()}>
                     <p>ichki matn</p>
@@ -25,7 +25,7 @@ describe('Modal', () => {
 
     it('fon bosilsa yopiladi, ichki bosishda yopilmaydi', () => {
         const onClose = vi.fn()
-        render(
+        renderWithProviders(
             <Modal title="Sarlavha" onClose={onClose}>
                 <button type="button">ichki tugma</button>
             </Modal>
@@ -35,6 +35,19 @@ describe('Modal', () => {
         expect(onClose).not.toHaveBeenCalled()
 
         fireEvent.click(screen.getByRole('dialog').parentElement!)
+        expect(onClose).toHaveBeenCalledTimes(1)
+    })
+
+    // Telefonda fon kichik, uzun formada pastdagi tugma ko'rinmaydi.
+    it('closes with the ✕ button in the corner', () => {
+        const onClose = vi.fn()
+        renderWithProviders(
+            <Modal title="Sarlavha" onClose={onClose}>
+                <p>forma</p>
+            </Modal>
+        )
+
+        fireEvent.click(screen.getByRole('button', { name: 'Yopish' }))
         expect(onClose).toHaveBeenCalledTimes(1)
     })
 })

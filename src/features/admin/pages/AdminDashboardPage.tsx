@@ -27,6 +27,10 @@ import { useTeacherOptions } from '../hooks/useTeacherOptions'
 import { AppShell } from '@/shared/ui'
 import type { AdminRow, EntityKey } from '../types'
 
+// Sukut — "Hammasi" (bo'sh = filtrsiz): ilgari "Boshlanmoqda" edi va
+// boshlangan guruhlar ro'yxatda yo'qdek ko'rinardi (hisoblagich 3, ro'yxat bo'sh).
+const ALL_STATUSES = ''
+
 export function AdminDashboardPage() {
     const { t } = useT()
     const session = useSession()
@@ -39,7 +43,7 @@ export function AdminDashboardPage() {
     const [activeTab, setActiveTab] = useState<EntityKey>(() => visibleEntities[0]?.key ?? 'groups')
     const [page, setPage] = useState(0)
     const [search, setSearch] = useState('')
-    const [statusFilter, setStatusFilter] = useState('STARTING')
+    const [statusFilter, setStatusFilter] = useState(ALL_STATUSES)
     const [assignGroup, setAssignGroup] = useState<AdminRow | null>(null)
 
     const entity = entityByKey(activeTab)
@@ -70,7 +74,7 @@ export function AdminDashboardPage() {
         setActiveTab(tab)
         setPage(0)
         setSearch('')
-        setStatusFilter('STARTING')
+        setStatusFilter(ALL_STATUSES)
     }
 
     const nav = useAdminNav(visibleEntities, activeTab, changeTab)
@@ -97,6 +101,7 @@ export function AdminDashboardPage() {
                 teacherCount={counts.teachers ?? 0}
                 groupCount={counts.groups ?? 0}
                 studentCount={counts.students ?? 0}
+                visibleTabs={visibleEntities.map((item) => item.key)}
                 onTabChange={changeTab}
             />
 

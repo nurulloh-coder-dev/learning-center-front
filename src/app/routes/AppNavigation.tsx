@@ -6,6 +6,7 @@ import {
     AppNavContext,
     CalendarIcon,
     DashboardIcon,
+    FolderIcon,
     LayersIcon,
     SettingsIcon,
     TargetIcon,
@@ -41,6 +42,8 @@ export function AppNavigation({ children }: { children: ReactNode }) {
         })
 
         const items: NavItem[] = [link('home', roleHome(role), t('nav.home'), <DashboardIcon />)]
+        // Guruh, dars, o'quvchi va o'qituvchi qo'shish — administrator panelida (`extraPanels`).
+        if (role === 'SUPER_ADMIN') items.push(link('admin', '/admin', t('nav.academics'), <FolderIcon />))
         if (role === 'TEACHER') items.push(link('attendance', '/attendance', t('nav.attendance'), <CalendarIcon />))
         if (role === 'ADMINISTRATOR' || role === 'SUPER_ADMIN') {
             items.push(link('group-levels', '/group-levels', t('groupLevel.title'), <LayersIcon />))

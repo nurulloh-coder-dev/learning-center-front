@@ -29,6 +29,7 @@ export const common = {
     'draft.save': 'Qoralamani saqlash',
     'draft.discard': "O'chirish",
     'nav.home': 'Bosh sahifa',
+    'nav.academics': 'O‘quv jarayoni',
     'nav.attendance': 'Davomat',
     'nav.settings': 'Sozlamalar',
     'nav.menu': 'Menyu',

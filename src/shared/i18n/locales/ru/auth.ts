@@ -17,6 +17,7 @@ export const auth: Record<AuthKeys, string> = {
     'auth.signIn': 'Войти',
     'auth.signingIn': 'Вход…',
     'auth.notAMember': 'У вас нет доступа к этому центру. Обратитесь к администратору.',
+    'auth.noSubscription': 'Телефон и пароль верны, но у вашего центра нет активной подписки. Обратитесь к руководителю центра или в команду ALIA.',
     'auth.invalidCredentials': 'Неверный номер телефона или пароль',
     'auth.roleMissing': 'Вход выполнен, но роль в токене не найдена.',
     'auth.stamp': 'С первого семестра',

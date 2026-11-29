@@ -2,16 +2,24 @@ import { useState, type FormEvent } from 'react'
 import { errorMessage } from '@/shared/api'
 import { useT } from '@/shared/i18n'
 import { Button, ErrorBox, Field, Input, Modal } from '@/shared/ui'
+import type { LessonStartWarning } from '../lib/lessonStartWarning'
 
 interface StartLessonModalProps {
     groupName?: string
     isPending: boolean
+    /** Taqiq emas — faqat o'qituvchi ko'rib, ongli boshlasin (`lessonStartWarnings`). */
+    warnings?: LessonStartWarning[]
     error: unknown
     onSubmit: (topic: string) => void
     onClose: () => void
 }
 
-export function StartLessonModal({ groupName, isPending, error, onSubmit, onClose }: StartLessonModalProps) {
+const WARNING_KEYS = {
+    notLessonDay: 'teacher.warnNotLessonDay',
+    alreadyToday: 'teacher.warnAlreadyToday',
+} as const
+
+export function StartLessonModal({ groupName, isPending, warnings = [], error, onSubmit, onClose }: StartLessonModalProps) {
     const { t } = useT()
     const [topic, setTopic] = useState('')
 
@@ -27,6 +35,12 @@ export function StartLessonModal({ groupName, isPending, error, onSubmit, onClos
             onClose={onClose}
         >
             <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
+                {warnings.map((warning) => (
+                    <p key={warning} role="status" className="rounded-lg bg-warning-soft px-3 py-2 text-sm font-medium text-warning-fg">
+                        {t(WARNING_KEYS[warning])}
+                    </p>
+                ))}
+
                 <Field label={t('teacher.lessonName')}>
                     <Input
                         value={topic}

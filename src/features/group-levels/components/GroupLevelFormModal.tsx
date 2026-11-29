@@ -2,7 +2,7 @@ import type { FormEvent } from 'react'
 import { useDraft } from '@/shared/hooks'
 import { errorMessage } from '@/shared/api'
 import { useT } from '@/shared/i18n'
-import { Button, ErrorBox, Field, Input, Modal } from '@/shared/ui'
+import { AmountInput, Button, ErrorBox, Field, Input, Modal } from '@/shared/ui'
 import type { GroupLevelDto } from '@/shared/types'
 
 export interface GroupLevelFormValues {
@@ -66,6 +66,8 @@ export function GroupLevelFormModal({
                     <Input
                         type="number"
                         min="0"
+                        max="500"
+                        step="1"
                         value={values.lessonCount}
                         onChange={(event) => setValue('lessonCount', event.target.value)}
                     />
@@ -76,6 +78,8 @@ export function GroupLevelFormModal({
                         <Input
                             type="number"
                             min="0"
+                            max="1000"
+                            step="1"
                             value={values.orderNumber}
                             onChange={(event) => setValue('orderNumber', event.target.value)}
                         />
@@ -86,17 +90,18 @@ export function GroupLevelFormModal({
                     <Input
                         type="number"
                         min="0"
+                        max="60"
+                        step="1"
                         value={values.durationInMonths}
                         onChange={(event) => setValue('durationInMonths', event.target.value)}
                     />
                 </Field>
 
                 <Field label={t('groupLevel.monthlyFee')}>
-                    <Input
-                        type="number"
-                        min="0"
+                    <AmountInput
                         value={values.monthlyFee}
-                        onChange={(event) => setValue('monthlyFee', event.target.value)}
+                        suffix={t('transaction.currency')}
+                        onChange={(next) => setValue('monthlyFee', next)}
                     />
                 </Field>
 

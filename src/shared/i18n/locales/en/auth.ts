@@ -17,6 +17,7 @@ export const auth: Record<AuthKeys, string> = {
     'auth.signIn': 'Sign in',
     'auth.signingIn': 'Signing in…',
     'auth.notAMember': 'You do not have access to this centre. Please contact your administrator.',
+    'auth.noSubscription': 'Your phone and password are correct, but your centre has no active subscription. Please contact the centre owner or the ALIA team.',
     'auth.invalidCredentials': 'Invalid phone number or password',
     'auth.roleMissing': "Logged in, but couldn't read your role from the token.",
     'auth.stamp': 'Est. semester one',

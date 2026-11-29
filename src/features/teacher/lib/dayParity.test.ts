@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { GroupNameDto } from '@/shared/types'
-import { canFilterByDayType, groupMatchesFilter } from './dayParity'
+import { canFilterByDayType, dayTypeOf, groupMatchesFilter } from './dayParity'
 
 const odd: GroupNameDto = { id: 'g1', name: 'Beginners A', dayType: 'ODD' }
 const even: GroupNameDto = { id: 'g2', name: 'Intermediate B', dayType: 'EVEN' }
@@ -36,5 +36,25 @@ describe('canFilterByDayType', () => {
 
     it('bittasida bo’lsa ham filtr ko’rsatiladi', () => {
         expect(canFilterByDayType([unknownType, odd])).toBe(true)
+    })
+})
+
+describe('dayTypeOf', () => {
+    // 2026-11-30 — dushanba, 12-05 — shanba.
+    it('Du/Cho/Ju — toq, Se/Pay/Sha — juft', () => {
+        const week = ['2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05']
+        // `T00:00` — mahalliy vaqt; faqat sana bersak UTC deb o'qiladi va kun siljishi mumkin.
+        expect(week.map((date) => dayTypeOf(new Date(`${date}T00:00`)))).toEqual([
+            'ODD',
+            'EVEN',
+            'ODD',
+            'EVEN',
+            'ODD',
+            'EVEN',
+        ])
+    })
+
+    it('yakshanbada dars yo’q', () => {
+        expect(dayTypeOf(new Date('2026-11-29T00:00'))).toBeNull()
     })
 })

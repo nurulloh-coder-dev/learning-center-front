@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { useT } from '@/shared/i18n'
 import { buildDayKeys, dayLabel, type Schedule } from '../lib/schedule'
-import { WheelColumn } from './WheelColumn'
+import { WheelColumn } from '@/shared/ui'
 
 const HOURS = Array.from({ length: 24 }, (_, hour) => ({ value: hour, label: String(hour).padStart(2, '0') }))
 const MINUTES = Array.from({ length: 60 }, (_, minute) => ({ value: minute, label: String(minute).padStart(2, '0') }))

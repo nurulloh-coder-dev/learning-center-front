@@ -1,5 +1,5 @@
 import { formatDate, formatTime } from '@/shared/lib'
-import { snapTime } from '../lib/timeStep'
+import { DEFAULT_END_TIME, DEFAULT_START_TIME, snapTime } from '../lib/timeStep'
 import { DAY_TYPES, GROUP_STATUSES } from '@/shared/types'
 import type { EntityFormConfig, EntityKey, FormField } from '../types'
 
@@ -163,8 +163,10 @@ export const FORM_CONFIGS: Partial<Record<EntityKey, EntityFormConfig>> = {
                 dayType: row?.timeTable?.dayType ?? 'ODD',
                 // Ekranda 10 daqiqaga yaxlitlangan vaqt ko'rinadi — saqlanadigani
                 // ham aynan shu bo'lsin (eski "10:14" jimgina qolib ketmasin).
-                startTime: snapTime(formatTime(row?.timeTable?.startTime)),
-                endTime: snapTime(formatTime(row?.timeTable?.endTime)),
+                // Yangi guruhga standart vaqt: g'ildirakda "bo'sh" holat yo'q,
+                // ekranda ko'ringan vaqt bilan saqlanadigani bir xil bo'lsin.
+                startTime: snapTime(formatTime(row?.timeTable?.startTime)) || DEFAULT_START_TIME,
+                endTime: snapTime(formatTime(row?.timeTable?.endTime)) || DEFAULT_END_TIME,
                 status: row?.status ?? 'STARTING',
                 maxStudents: row?.maxStudents ?? '',
             }

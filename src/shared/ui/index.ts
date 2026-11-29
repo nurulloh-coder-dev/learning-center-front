@@ -29,6 +29,7 @@ export { SubscriptionStatusBadge } from './SubscriptionStatusBadge'
 export { ThemeToggle } from './ThemeToggle'
 export { Toaster } from './Toaster'
 export { dismissToast, showErrorToast } from './toastStore'
+export { WheelColumn, type WheelItem } from './WheelColumn'
 export {
     ArrowDownIcon,
     ArrowUpIcon,

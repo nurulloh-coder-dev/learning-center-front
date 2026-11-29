@@ -17,7 +17,7 @@ ishlaydi va rolga qarab har xil panel ko'rsatadi:
 | `TEACHER`       | O'z guruhlari, ro'yxat, "Start lesson", davomat                    |
 | `STUDENT`       | O'z profili; davomat va guruh — endpoint kutilmoqda                |
 | `SUPER_ADMIN`   | Dashboard (4 ta karta, oylik tushum grafigi, lidlar holati, so'nggi to'lovlar, tezkor havolalar), tashkilot va filiallar CRUD, odamlar ro'yxati + administrator qo'shish va tahrirlash, parolni yangilash (o'quvchi, o'qituvchi, administrator; o'z akkaunti ro'yxatda ko'rinmaydi) |
-| hamma rol       | **Sozlamalar**: til, tema, profil, parol (markaz bloki — `/auth/me` da filial yo'q) |
+| hamma rol       | **Sozlamalar**: til, tema, profil, parol (markaz bloki — `/auth/me` da filial yo'q). Telefon/kompyuterga ilova sifatida o'rnatiladi (PWA, `/login` dan, brauzer panelisiz) |
 | boshqa          | Tushunarli xabar bilan placeholder                                 |
 
 ## Stack

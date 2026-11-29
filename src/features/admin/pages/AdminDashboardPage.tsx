@@ -5,7 +5,6 @@ import { useTheme } from '@/app/providers/useTheme'
 import { errorMessage } from '@/shared/api'
 import { useT } from '@/shared/i18n'
 import { ErrorBox, Pagination, Panel } from '@/shared/ui'
-import { AdminTabStrip } from '../components/AdminSidebar'
 import { useAdminNav } from '../hooks/useAdminNav'
 import { AssignStudentsModal } from '../components/AssignStudentsModal'
 import { EntityFormModal } from '../components/EntityFormModal'
@@ -34,7 +33,7 @@ export function AdminDashboardPage() {
     const { signOut } = useAuth()
     const { theme, toggleTheme } = useTheme()
 
-    const { visibleEntities, hasLeadPermission, hasInvoicePermission } = useAdminPermissions()
+    const { visibleEntities } = useAdminPermissions()
     const navigate = useNavigate()
 
     const [activeTab, setActiveTab] = useState<EntityKey>(() => visibleEntities[0]?.key ?? 'groups')
@@ -74,10 +73,7 @@ export function AdminDashboardPage() {
         setStatusFilter('STARTING')
     }
 
-    const { nav, links } = useAdminNav(visibleEntities, activeTab, changeTab, {
-        leads: hasLeadPermission,
-        invoices: hasInvoicePermission,
-    })
+    const nav = useAdminNav(visibleEntities, activeTab, changeTab)
 
     function handleDelete(row: AdminRow) {
         if (!confirm(t('admin.deleteConfirm', { entity: singular.toLowerCase() }))) return
@@ -93,14 +89,6 @@ export function AdminDashboardPage() {
             token={session.token}
             theme={theme}
             toggleTheme={toggleTheme}
-            secondary={
-                <AdminTabStrip
-                    entities={visibleEntities}
-                    activeTab={activeTab}
-                    onTabChange={changeTab}
-                    links={links}
-                />
-            }
         >
             <StatsRow entities={visibleEntities} counts={counts} />
 

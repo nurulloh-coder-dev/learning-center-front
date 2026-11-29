@@ -28,7 +28,7 @@ describe('DeveloperDashboardPage', () => {
         expect(await screen.findByRole('columnheader', { name: /tashkilot nomi/i })).toBeInTheDocument()
         expect(screen.queryByRole('columnheader', { name: /^tarif$/i })).not.toBeInTheDocument()
 
-        await userEvent.click(screen.getByRole('radio', { name: 'Obunalar' }))
+        await userEvent.click(screen.getByRole('button', { name: 'Obunalar' }))
 
         expect(await screen.findByRole('columnheader', { name: /^tarif$/i })).toBeInTheDocument()
         expect(screen.queryByRole('columnheader', { name: /tashkilot nomi/i })).not.toBeInTheDocument()

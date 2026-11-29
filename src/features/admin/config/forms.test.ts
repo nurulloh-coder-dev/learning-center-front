@@ -144,6 +144,11 @@ describe('groups form config', () => {
         expect(config.getInitialValues(null)).toMatchObject({ dayType: 'ODD' })
     })
 
+    // G'ildirakda bo'sh holat yo'q: ekranda ko'ringan vaqt saqlanadigani bilan bir xil bo'lsin.
+    it('yangi guruhga standart vaqt 09:00–10:30 beriladi', () => {
+        expect(config.getInitialValues(null)).toMatchObject({ startTime: '09:00', endTime: '10:30' })
+    })
+
     it('startDate maydoni room dan keyin joylashgan', () => {
         const fields = typeof config.fields === 'function' ? config.fields('create') : config.fields
         const keys = fields.map((f) => f.key)

@@ -10,7 +10,7 @@ import { BranchesPanel } from '../components/BranchesPanel'
 import { MySubscriptionPanel } from '../components/MySubscriptionPanel'
 import { OrganizationPanel } from '../components/OrganizationPanel'
 import { PeoplePanel } from '../components/PeoplePanel'
-import { SuperAdminSidebar, type SuperAdminSection } from '../components/SuperAdminSidebar'
+import type { SuperAdminSection } from '../lib/sections'
 import { useAdminCount, useBranches } from '../hooks/useSuperAdminData'
 import { useMySubscription } from '../hooks/useMySubscription'
 import { useSuperAdminNav } from '../hooks/useSuperAdminNav'
@@ -78,29 +78,52 @@ export function SuperAdminDashboardPage() {
                 isLoading={mySubscription.isLoading}
             />
 
-            {/* Telefonda bo'limlar tasmasi kontent USTIDA (ustun emas), kompyuterda chapda */}
-            <div className="flex flex-col gap-4 lg:flex-row lg:gap-6">
-                <SuperAdminSidebar
-                    active={activeSection}
-                    onChange={changeSection}
-                    needsAttention={needsAttention}
-                    lockedTo={needsBranch ? 'branches' : undefined}
-                />
+            <div className="min-w-0">
+                {needsBranch && (
+                    <p className="mb-3 rounded-lg border border-amber/20 bg-amber-soft px-4 py-3 text-sm text-amber-fg">
+                        {t('superAdmin.branchRequired')}
+                    </p>
+                )}
 
-                <div className="min-w-0 flex-1">
-                    {needsBranch && (
-                        <p className="mb-3 rounded-lg border border-amber/20 bg-amber-soft px-4 py-3 text-sm text-amber-fg">
-                            {t('superAdmin.branchRequired')}
-                        </p>
-                    )}
+                {activeSection === 'branches' && (
+                    <BranchesPanel
+                        token={session.token}
+                        page={page}
+                        search={search}
+                        organizationId={organizationId}
+                        organizationName={organization?.name}
+                        onPageChange={setPage}
+                        onSearchChange={(next) => {
+                            setSearch(next)
+                            setPage(0)
+                        }}
+                    />
+                )}
 
-                    {activeSection === 'branches' && (
-                        <BranchesPanel
+                {activeSection === 'analytics' && (
+                    <Suspense
+                        fallback={
+                            <div className="flex h-64 items-center justify-center text-sm text-fg-muted">
+                                ···
+                            </div>
+                        }
+                    >
+                        <AnalyticsPanel token={session.token} onOpenSection={changeSection} />
+                    </Suspense>
+                )}
+
+                {activeSection === 'organization' && (
+                    <OrganizationPanel token={session.token} organizationId={organizationId} />
+                )}
+
+                {activeSection !== 'analytics' &&
+                    activeSection !== 'branches' &&
+                    activeSection !== 'organization' && (
+                        <PeoplePanel
                             token={session.token}
+                            kind={activeSection}
                             page={page}
                             search={search}
-                            organizationId={organizationId}
-                            organizationName={organization?.name}
                             onPageChange={setPage}
                             onSearchChange={(next) => {
                                 setSearch(next)
@@ -108,39 +131,6 @@ export function SuperAdminDashboardPage() {
                             }}
                         />
                     )}
-
-                    {activeSection === 'analytics' && (
-                        <Suspense
-                            fallback={
-                                <div className="flex h-64 items-center justify-center text-sm text-fg-muted">
-                                    ···
-                                </div>
-                            }
-                        >
-                            <AnalyticsPanel token={session.token} onOpenSection={changeSection} />
-                        </Suspense>
-                    )}
-
-                    {activeSection === 'organization' && (
-                        <OrganizationPanel token={session.token} organizationId={organizationId} />
-                    )}
-
-                    {activeSection !== 'analytics' &&
-                        activeSection !== 'branches' &&
-                        activeSection !== 'organization' && (
-                            <PeoplePanel
-                                token={session.token}
-                                kind={activeSection}
-                                page={page}
-                                search={search}
-                                onPageChange={setPage}
-                                onSearchChange={(next) => {
-                                    setSearch(next)
-                                    setPage(0)
-                                }}
-                            />
-                        )}
-                </div>
             </div>
         </AppShell>
     )

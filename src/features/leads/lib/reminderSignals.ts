@@ -56,6 +56,8 @@ export function playReminderChime(): void {
     }
 }
 
+const ICON = '/app-icon-192.png'
+
 export type NotificationState = 'unsupported' | NotificationPermission
 
 export function notificationState(): NotificationState {
@@ -81,6 +83,8 @@ interface ReminderNotification {
     body: string
     /** Bir lid uchun bitta bildirishnoma — qayta chiqsa eskisini almashtiradi. */
     tag: string
+    /** Bosilganda ochiladigan sahifa — service worker yo'lida ham kerak (`public/sw.js`). */
+    url: string
     onClick: () => void
 }
 
@@ -89,10 +93,10 @@ interface ReminderNotification {
  * ("Illegal constructor") — u yerda faqat service worker orqali ko'rsatiladi;
  * SW bo'lmasa jim o'tadi.
  */
-export function showReminderNotification({ title, body, tag, onClick }: ReminderNotification): void {
+export function showReminderNotification({ title, body, tag, url, onClick }: ReminderNotification): void {
     if (notificationState() !== 'granted') return
     try {
-        const notification = new Notification(title, { body, tag, icon: '/app-logo.png' })
+        const notification = new Notification(title, { body, tag, icon: ICON })
         notification.onclick = () => {
             window.focus()
             onClick()
@@ -100,7 +104,7 @@ export function showReminderNotification({ title, body, tag, onClick }: Reminder
         }
     } catch {
         void navigator.serviceWorker?.getRegistration().then((registration) =>
-            registration?.showNotification(title, { body, tag, icon: '/app-logo.png' })
+            registration?.showNotification(title, { body, tag, icon: ICON, data: { url } })
         )
     }
 }

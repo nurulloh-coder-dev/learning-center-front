@@ -27,13 +27,15 @@ export function useReminderSignals(due: LeadDto[]) {
         playReminderChime()
 
         if (document.visibilityState === 'visible' && document.hasFocus()) return
-        fresh.forEach((lead) =>
+        fresh.forEach((lead) => {
+            const url = `/leads?lead=${encodeURIComponent(lead.id)}`
             showReminderNotification({
                 title: t('lead.reminder.title'),
                 body: [lead.fullName || t('lead.unnamed'), lead.phone].filter(Boolean).join(' · '),
                 tag: `lead-reminder-${lead.id}`,
-                onClick: () => navigate(`/leads?lead=${encodeURIComponent(lead.id)}`),
+                url,
+                onClick: () => navigate(url),
             })
-        )
+        })
     }, [due, navigate, t])
 }

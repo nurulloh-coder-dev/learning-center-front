@@ -1,24 +1,23 @@
 import { createElement } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { useT } from '@/shared/i18n'
 import type { NavSection } from '@/shared/ui'
-import { AdminNavIcon, type AdminSidebarLink } from '../components/AdminSidebar'
+import { AdminNavIcon } from '../components/AdminSidebar'
 import type { EntityConfig, EntityKey } from '../types'
 
 /**
- * Admin menyusi: bo'limlar (chap menyu, `AppShell` `nav`) va telefondagi
- * tasma uchun havolalar. Sahifa 250 qatordan oshmasin deb alohida.
+ * Admin bo'limlari — faqat chap menyuda (`AppShell` `nav`; telefonda
+ * drawer). Ilgari telefonda sarlavha ostida yana bir tasma bor edi —
+ * bir xil ro'yxat ikki joyda turardi. Darajalar, lidlar va to'lovlar
+ * umumiy menyuda (`AppNavigation`). Sahifa 250 qatordan oshmasin deb alohida.
  */
 export function useAdminNav(
     entities: EntityConfig[],
     activeTab: EntityKey,
-    onTabChange: (tab: EntityKey) => void,
-    permissions: { leads: boolean; invoices: boolean }
-) {
+    onTabChange: (tab: EntityKey) => void
+): NavSection[] {
     const { t } = useT()
-    const navigate = useNavigate()
 
-    const nav: NavSection[] = [
+    return [
         {
             key: 'entities',
             items: entities.map((item) => ({
@@ -30,12 +29,4 @@ export function useAdminNav(
             })),
         },
     ]
-
-    const links: AdminSidebarLink[] = [
-        { key: 'group-levels', labelKey: 'groupLevel.title', onClick: () => navigate('/group-levels') },
-        permissions.leads && { key: 'leads', labelKey: 'lead.title', onClick: () => navigate('/leads') },
-        permissions.invoices && { key: 'payments', labelKey: 'invoice.title', onClick: () => navigate('/payments') },
-    ].filter((link): link is AdminSidebarLink => Boolean(link))
-
-    return { nav, links }
 }

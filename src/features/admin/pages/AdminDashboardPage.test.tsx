@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { screen } from '@testing-library/react'
+import { AppNavigation } from '@/app/routes/AppNavigation'
 import { renderWithProviders } from '@/test/renderWithProviders'
 import { AdminDashboardPage } from './AdminDashboardPage'
 import type { AdminPermission } from '@/shared/types'
@@ -46,11 +47,17 @@ afterEach(() => {
 })
 
 describe('AdminDashboardPage — ruxsatlar', () => {
+    // "Lidlar" va "To'lovlar" endi faqat chap menyuda (umumiy `AppNavigation`) —
+    // telefondagi takror tasma olib tashlangan. Shuning uchun menyu bilan render.
     it('LEAD_MANAGEMENT yo‘q administratorga "Lidlar" tugmasi ko‘rinmaydi', () => {
         mockFetch()
         sessionState.permissions = ['STUDENT_MANAGEMENT', 'TEACHER_MANAGEMENT', 'INVOICE_MANAGEMENT']
 
-        renderWithProviders(<AdminDashboardPage />)
+        renderWithProviders(
+            <AppNavigation>
+                <AdminDashboardPage />
+            </AppNavigation>
+        )
 
         expect(screen.queryByRole('button', { name: /lidlar/i })).not.toBeInTheDocument()
         expect(screen.getAllByRole('button', { name: /to.lovlar/i }).length).toBeGreaterThan(0)
@@ -60,7 +67,11 @@ describe('AdminDashboardPage — ruxsatlar', () => {
         mockFetch()
         sessionState.permissions = ['LEAD_MANAGEMENT']
 
-        renderWithProviders(<AdminDashboardPage />)
+        renderWithProviders(
+            <AppNavigation>
+                <AdminDashboardPage />
+            </AppNavigation>
+        )
 
         expect(screen.getAllByRole('button', { name: /lidlar/i }).length).toBeGreaterThan(0)
     })

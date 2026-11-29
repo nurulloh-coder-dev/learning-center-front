@@ -1033,3 +1033,18 @@ ishi, o'qituvchi o'quvchiga bilimiga qarab munosabatda bo'lishi kerak.
 
 Hozirgi o'qituvchi ekranida moliyaviy ma'lumot umuman yo'q —
 tekshirildi, o'zgartirish talab qilinmaydi.
+
+## Qo'ng'iroq eslatmasi brauzer yopiq bo'lganda — Web Push (2026-11-29)
+
+Front endi eslatma vaqtida ovoz chaladi va boshqa tabda bo'lsa brauzer
+bildirishnomasini ko'rsatadi (`features/leads/lib/reminderSignals.ts`).
+Lekin bu faqat sayt brauzerda OCHIQ turganda ishlaydi. Brauzer yopiq
+bo'lsa ham xabar kelishi uchun backend kerak:
+
+- `POST /push/subscribe` — brauzerning `PushSubscription` (endpoint, kalitlar)
+  ni foydalanuvchiga bog'lab saqlash; `DELETE` — chiqishda o'chirish.
+- `callAt` kelganda (scheduler) shu foydalanuvchining obunalariga VAPID
+  bilan push yuborish: `{ title, body, leadId }`.
+- VAPID ochiq kaliti frontga config sifatida (maxfiy kalit faqat serverda).
+
+Frontdagi qism (service worker'da `push` hodisasi) PWA bilan birga qo'shiladi.

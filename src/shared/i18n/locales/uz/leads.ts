@@ -39,6 +39,7 @@ export const leads = {
     'lead.reminder.more': 'Yana {{count}} ta lid kutmoqda',
     'lead.reminder.dismiss': 'Yopish',
     'lead.reminder.open': 'Lidni ko‘rish',
+    'lead.reminder.enableNotifications': 'Boshqa oynada bo‘lsam ham xabar berilsin',
     'lead.versionConflict': 'Bu lidni boshqa xodim hozirgina o‘zgartirdi. Ro‘yxat yangilandi — amalni qaytadan bajaring.',
     'lead.loadFailed': 'Lidlarni yuklab bo‘lmadi: {{message}}',
     'lead.deleteConfirm': '{{name}} o‘chirilsinmi? Buni qaytarib bo‘lmaydi.',

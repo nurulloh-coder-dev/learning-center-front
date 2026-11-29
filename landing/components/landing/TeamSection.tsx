@@ -2,7 +2,7 @@
 
 import React from 'react'
 import Image from 'next/image'
-import { BadgeCheck, Users } from 'lucide-react'
+import { BadgeCheck, Globe, Users } from 'lucide-react'
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa6'
 import { useLanguage } from '@/context/LanguageContext'
 import { TRANSLATIONS } from '@/data/translations'
@@ -54,21 +54,32 @@ export function TeamSection() {
                 className='group relative flex min-h-[28rem] flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white p-2 shadow-xs transition-all duration-300 hover:border-blue-600 dark:border-neutral-800 dark:bg-neutral-950 dark:hover:border-blue-600 hover:shadow-xl hover:-translate-y-1 h-full'
               >
                 <div className='relative h-64 overflow-hidden rounded-xl bg-neutral-900 sm:h-72'>
-                  <Image
-                    src={member.image}
-                    alt={member.name}
-                    fill
-                    sizes='(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw'
-                    className='object-cover object-center opacity-90 transition duration-500 group-hover:scale-105 group-hover:opacity-100'
-                  />
+                  {member.image ? (
+                    <>
+                      <Image
+                        src={member.image}
+                        alt={member.name}
+                        fill
+                        sizes='(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw'
+                        className='object-cover object-center opacity-90 transition duration-500 group-hover:scale-105 group-hover:opacity-100'
+                      />
+                      <div
+                        className='absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-md bg-blue-600 font-mono text-xs font-bold text-white shadow-md'
+                        aria-hidden='true'
+                      >
+                        {getInitials(member.name)}
+                      </div>
+                    </>
+                  ) : (
+                    // Rasm yo'q — anonim belgi: katta harflar brend gradientida.
+                    <div
+                      className='absolute inset-0 flex items-center justify-center bg-gradient-to-br from-blue-600 to-indigo-700'
+                      aria-hidden='true'
+                    >
+                      <span className='text-6xl font-black tracking-wider text-white/90'>{getInitials(member.name)}</span>
+                    </div>
+                  )}
                   <div className='absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent' />
-
-                  <div
-                    className='absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-md bg-blue-600 font-mono text-xs font-bold text-white shadow-md'
-                    aria-hidden='true'
-                  >
-                    {getInitials(member.name)}
-                  </div>
 
                   <div className='absolute inset-x-4 bottom-4'>
                     <p className='text-xs font-bold uppercase tracking-wider text-blue-400'>
@@ -92,6 +103,17 @@ export function TeamSection() {
                       Active
                     </span>
                     <div className='flex items-center gap-2'>
+                      {member.portfolio && (
+                        <a
+                          href={member.portfolio}
+                          target='_blank'
+                          rel='noopener noreferrer'
+                          aria-label={`${member.name} — portfolio`}
+                          className='flex h-8 w-8 items-center justify-center rounded-md border border-neutral-200 bg-neutral-50 text-neutral-600 transition-all hover:bg-blue-600 hover:text-white dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400 dark:hover:bg-blue-600 dark:hover:text-white active:scale-95'
+                        >
+                          <Globe className='h-3.5 w-3.5' aria-hidden='true' />
+                        </a>
+                      )}
                       {member.github && (
                         <a
                           href={member.github}

@@ -37,29 +37,29 @@ export function KAttendanceTable({ students, pastColumns, onSelectStudent }: KAt
     const { t, locale } = useT()
 
     return (
-        <div className="-mx-3 overflow-x-auto">
+        <div className="overflow-x-auto">
             <table className={k.table}>
-                <thead>
+                <thead className="border-b border-border-base">
                     <tr>
-                        <th scope="col" className={cn(k.th, k.thLabel, 'sticky left-0 z-10 bg-surface-card')}>
+                        <th scope="col" className={cn(k.th, k.thLabel, k.cellFirst, 'sticky left-0 z-10 bg-surface')}>
                             {t('attendance.student')}
                         </th>
-                        <th scope="col" className={cn(k.th, k.thLabel, 'text-right')}>
+                        <th scope="col" className={cn(k.th, k.thLabel, k.cellX, 'text-right')}>
                             {t('teacher.attendanceRate')}
                         </th>
                         {pastColumns.map((column) => (
-                            <th key={column.lessonId} scope="col" title={column.lessonTitle} className={cn(k.th, 'text-center')}>
+                            <th key={column.lessonId} scope="col" title={column.lessonTitle} className={cn(k.th, k.cellX, 'text-center')}>
                                 {formatDayMonth(column.date, locale)}
                             </th>
                         ))}
                     </tr>
                 </thead>
-                <tbody>
+                <tbody className="divide-y divide-border-base">
                     {students.map((student) => {
                         const { rate } = attendanceSummary(student.id, pastColumns)
                         return (
                             <tr key={student.id} className={cn('group', k.row)}>
-                                <td className={cn(k.tdAvatar, 'sticky left-0 z-10 bg-surface-card whitespace-nowrap group-hover:bg-surface-hover')}>
+                                <td className={cn(k.tdAvatar, k.cellFirst, 'sticky left-0 z-10 bg-surface whitespace-nowrap group-hover:bg-surface-hover')}>
                                     <button
                                         type="button"
                                         onClick={() => onSelectStudent(student)}
@@ -69,13 +69,13 @@ export function KAttendanceTable({ students, pastColumns, onSelectStudent }: KAt
                                         {student.userDto?.fullName || '—'}
                                     </button>
                                 </td>
-                                <td className={cn(k.tdAvatar, 'text-right font-semibold tabular-nums', rate === null ? 'text-fg-faint' : rateTone(rate))}>
+                                <td className={cn(k.tdAvatar, k.cellX, 'text-right font-semibold tabular-nums', rate === null ? 'text-fg-faint' : rateTone(rate))}>
                                     {rate === null ? '—' : `${rate}%`}
                                 </td>
                                 {pastColumns.map((column) => {
                                     const entry = column.attendanceMap[student.id]
                                     return (
-                                        <td key={column.lessonId} className={cn(k.tdAvatar, 'text-center')}>
+                                        <td key={column.lessonId} className={cn(k.tdAvatar, k.cellX, 'text-center')}>
                                             {/* Xaritada yo'q o'quvchi — bo'sh katak, "kelmadi" bilan chalkashmasin. */}
                                             {entry && (
                                                 <span

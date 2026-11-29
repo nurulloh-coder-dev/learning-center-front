@@ -5,19 +5,15 @@ import { useTheme } from "@/app/providers/useTheme";
 import { errorMessage } from "@/shared/api";
 import { useAttendanceRecords, useMe } from "@/shared/hooks";
 import { useT } from "@/shared/i18n";
-import { cn } from "@/shared/lib";
 import { AppShell, ErrorBox, type PastLessonColumn } from "@/shared/ui";
 import { useGroupStats } from "../hooks/useGroupStats";
 import { useTodayLessons } from "../hooks/useTodayLessons";
 import { attendanceSummary } from "../lib/attendanceSummary";
 import { KAttendanceTable } from "../ui/KAttendanceTable";
-import { KCard } from "../ui/KCard";
 import { KGroupList } from "../ui/KGroupList";
 import { KLessonHero } from "../ui/KLessonHero";
-import { KPlanCard } from "../ui/KPlanCard";
 import { KStatsSection } from "../ui/KStatsSection";
 import { KTodayLessons } from "../ui/KTodayLessons";
-import { k } from "../ui/kompasClasses";
 import { StartLessonModal } from "../components/StartLessonModal";
 import { StudentDetailModal } from "../components/StudentDetailModal";
 import {
@@ -54,9 +50,11 @@ export function TeacherDashboardPage() {
   const now = new Date();
   const todayLessons = useTodayLessons(session.token, allGroups, now);
 
+  // Guruh bitta bo'lsa tanlash qatori ortiqcha — nomi pastda sarlavhada bor.
+  const showGroupPicker = allGroups.length > 1;
   // Filtr faqat backend `dayType` bergandagina foydali — aks holda u
   // hamma guruhni yashirib qo'yardi, shuning uchun umuman ko'rsatilmaydi.
-  const showDayFilter = canFilterByDayType(allGroups);
+  const showDayFilter = showGroupPicker && canFilterByDayType(allGroups);
 
   const visibleGroups = useMemo(
     () =>
@@ -115,8 +113,6 @@ export function TeacherDashboardPage() {
   const isLoading = groupsQuery.isLoading || groupInfoQuery.isLoading;
   const loadError = groupsQuery.error ?? groupInfoQuery.error;
 
-  // Tartib kompas bosh sahifasidek (DESIGN.md → Ierarxiya): hero + progress,
-  // keyin asosiy jadval + yon panel, oxirida ko'rsatkichlar.
   const emptyTitle = !group
     ? allGroups.length === 0
       ? t("teacher.noGroups")
@@ -144,55 +140,17 @@ export function TeacherDashboardPage() {
         />
       }
     >
-      <section className={cn(k.section, "md:grid-cols-3")}>
-        <KLessonHero
-          className="md:col-span-2"
-          group={group}
-          teacherName={me?.fullName}
-          activeLesson={activeLesson}
-          canStart={Boolean(selectedGroupId)}
-          onStart={() => setIsLessonModalOpen(true)}
-          onOpenAttendance={openAttendance}
-        />
-        <KPlanCard group={group} />
-      </section>
+      {/* Kartasiz: bo'limlar faqat bo'sh joy va ingichka chiziq bilan
+          ajraladi. Tartib — o'qituvchining ish ketma-ketligi: guruhni tanla,
+          darsni boshla, ro'yxatga qara. */}
+      {me?.fullName && (
+        <p className="mb-4 text-sm text-fg-muted">
+          {t("teacher.welcome", { name: me.fullName })}
+        </p>
+      )}
 
-      {/* Yonma-yon faqat xl dan: 1024px da menyudan keyin ~660px qoladi —
-          jadval ham, guruhlar ro'yxati ham siqilib qolardi. */}
-      <section className={cn(k.section, "xl:grid-cols-3")}>
-        <KCard
-          className="min-w-0 xl:col-span-2"
-          title={
-            students.length > 0
-              ? t("teacher.studentsCount", { count: students.length })
-              : t("teacher.roster")
-          }
-        >
-          {isLoading && (
-            <p className={cn("text-sm", k.muted)}>{t("teacher.loadingGroup")}</p>
-          )}
-          {loadError && (
-            <ErrorBox>
-              {t("teacher.loadFailed", { message: errorMessage(loadError) })}
-            </ErrorBox>
-          )}
-          {!isLoading && !loadError && group && students.length > 0 && (
-            <KAttendanceTable
-              students={students}
-              pastColumns={pastColumns}
-              onSelectStudent={setSelectedStudent}
-            />
-          )}
-          {!isLoading && !loadError && (!group || students.length === 0) && (
-            <div>
-              <p className="text-sm font-medium text-fg">{emptyTitle}</p>
-              {emptyHint && <p className={cn("mt-1", k.body)}>{emptyHint}</p>}
-            </div>
-          )}
-        </KCard>
-
-        {/* Tor ekranda guruhlar jadvaldan OLDIN turadi: avval guruh tanlanadi. */}
-        <KCard className="min-w-0 max-xl:order-first" title={t("teacher.myGroups")}>
+      {showGroupPicker && (
+        <>
           <KGroupList
             groups={visibleGroups}
             selectedId={selectedGroupId}
@@ -200,7 +158,46 @@ export function TeacherDashboardPage() {
             dayFilter={showDayFilter ? dayFilter : undefined}
             onDayFilterChange={showDayFilter ? setDayFilter : undefined}
           />
-        </KCard>
+          <div className="my-6 border-t border-border-base" />
+        </>
+      )}
+
+      <KLessonHero
+        group={group}
+        activeLesson={activeLesson}
+        canStart={Boolean(selectedGroupId)}
+        onStart={() => setIsLessonModalOpen(true)}
+        onOpenAttendance={openAttendance}
+      />
+
+      <section className="mt-8 mb-10 min-w-0">
+        {/* Ro'yxat bo'sh bo'lsa sarlavha ham kerak emas — pastdagi matn yetarli. */}
+        {students.length > 0 && (
+          <h3 className="mb-2 text-sm font-semibold text-fg">
+            {t("teacher.studentsCount", { count: students.length })}
+          </h3>
+        )}
+        {isLoading && (
+          <p className="text-sm text-fg-muted">{t("teacher.loadingGroup")}</p>
+        )}
+        {loadError && (
+          <ErrorBox>
+            {t("teacher.loadFailed", { message: errorMessage(loadError) })}
+          </ErrorBox>
+        )}
+        {!isLoading && !loadError && group && students.length > 0 && (
+          <KAttendanceTable
+            students={students}
+            pastColumns={pastColumns}
+            onSelectStudent={setSelectedStudent}
+          />
+        )}
+        {!isLoading && !loadError && (!group || students.length === 0) && (
+          <div className="py-2">
+            <p className="text-sm font-medium text-fg">{emptyTitle}</p>
+            {emptyHint && <p className="mt-1 text-sm text-fg-muted">{emptyHint}</p>}
+          </div>
+        )}
       </section>
 
       <KStatsSection stats={stats} />

@@ -11,7 +11,7 @@ interface KTodayLessonsProps {
 }
 
 /**
- * Chap menyu ostidagi "Bugungi darslar" (kompasdagi pastki karta o'rnida).
+ * Chap menyu ostidagi "Bugungi darslar" ro'yxati.
  *
  * O'qituvchi kunini bir qarashda ko'radi: boshlanish vaqti, guruh, xona
  * (tor ustunda to'liq oraliq sig'maydi, u hero'da). Ketayotgan dars
@@ -21,13 +21,14 @@ export function KTodayLessons({ lessons, selectedId, now, onSelect }: KTodayLess
     const { t } = useT()
 
     return (
-        <section aria-labelledby="today-lessons" className="rounded-2xl border border-border-base bg-surface-card/70 p-4">
-            <h2 id="today-lessons" className="text-sm font-semibold text-fg">
+        // Kartasiz: menyudan faqat ingichka chiziq bilan ajraladi.
+        <section aria-labelledby="today-lessons" className="border-t border-border-base pt-5">
+            <h2 id="today-lessons" className="px-3 text-xs font-medium text-fg-faint">
                 {t('teacher.todayLessons')}
             </h2>
 
             {lessons.length === 0 ? (
-                <p className="mt-2 text-xs text-fg-muted">{t('teacher.noLessonsToday')}</p>
+                <p className="mt-2 px-3 text-sm text-fg-muted">{t('teacher.noLessonsToday')}</p>
             ) : (
                 <ul className="mt-3 flex flex-col gap-1">
                     {lessons.map((lesson) => {
@@ -40,7 +41,7 @@ export function KTodayLessons({ lessons, selectedId, now, onSelect }: KTodayLess
                                     aria-current={isSelected ? 'true' : undefined}
                                     onClick={() => onSelect(lesson.groupId)}
                                     className={cn(
-                                        'flex w-full cursor-pointer items-start gap-3 rounded-xl px-2.5 py-2 text-left transition-colors duration-200 max-lg:min-h-11',
+                                        'flex w-full cursor-pointer items-start gap-3 rounded-xl px-3 py-2 text-left transition-colors duration-200 max-lg:min-h-11',
                                         isSelected ? 'bg-surface-hover' : 'hover:bg-surface-hover',
                                         phase === 'past' && 'opacity-55'
                                     )}

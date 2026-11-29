@@ -16,8 +16,10 @@ interface KGroupListProps {
 const FILTERS: DayFilter[] = ['all', 'ODD', 'EVEN']
 
 /**
- * Guruhlar: kompyuterda kompas menyusidek ro'yxat, telefonda gorizontal
- * "pill" tasma (kompas mobil menyusi). Kun filtri faqat backend `dayType`
+ * Guruh tanlash — har o'lchamda bitta "pill" qatori, kartasiz. Telefonda
+ * qator suriladi va o'ng cheti xiralashadi (davomi borligi ko'rinsin).
+ * Kun filtri boshqa shakl (kapsula) — ikkita bir xil tugmalar qatori
+ * qaysi biri nima ekanini chalkashtirardi. U faqat backend `dayType`
  * bergandagina chiqadi — buni sahifa hal qiladi.
  */
 export function KGroupList({ groups, selectedId, onSelect, dayFilter, onDayFilterChange }: KGroupListProps) {
@@ -29,24 +31,11 @@ export function KGroupList({ groups, selectedId, onSelect, dayFilter, onDayFilte
     }
 
     return (
-        <div className="flex flex-col gap-4">
-            {/* Filtr — kapsula, guruh "pill"laridan boshqacha ko'rinadi: ikki
-                qator bir xil tugmalar qaysi biri nima ekanini chalkashtirardi. */}
-            {dayFilter && onDayFilterChange && (
-                <SegmentedControl<DayFilter>
-                    label={t('teacher.allDays')}
-                    value={dayFilter}
-                    onChange={onDayFilterChange}
-                    options={FILTERS.map((value) => ({ value, label: filterLabel[value] }))}
-                    className="self-start"
-                />
-            )}
-
-            {/* Telefon: tasma. O'ng chet xiralashadi — davomi borligi ko'rinsin. */}
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div
                 role="tablist"
                 aria-label={t('teacher.switchGroup')}
-                className="-mr-6 flex snap-x gap-2 overflow-x-auto pr-6 [mask-image:linear-gradient(to_right,black_85%,transparent)] [scrollbar-width:none] xl:hidden [&::-webkit-scrollbar]:hidden"
+                className="-mr-4 flex min-w-0 snap-x gap-2 overflow-x-auto pr-4 [scrollbar-width:none] max-sm:[mask-image:linear-gradient(to_right,black_85%,transparent)] sm:mr-0 sm:flex-wrap sm:pr-0 [&::-webkit-scrollbar]:hidden"
             >
                 {groups.map((group) => (
                     <button
@@ -62,28 +51,15 @@ export function KGroupList({ groups, selectedId, onSelect, dayFilter, onDayFilte
                 ))}
             </div>
 
-            {/* Kompyuter: ro'yxat */}
-            <nav aria-label={t('teacher.switchGroup')} className="hidden flex-col gap-2 xl:flex">
-                {groups.map((group) => {
-                    const isActive = group.id === selectedId
-                    return (
-                        <button
-                            key={group.id}
-                            type="button"
-                            aria-current={isActive ? 'true' : undefined}
-                            onClick={() => onSelect(group.id)}
-                            className={cn(k.listItem, isActive ? k.listItemActive : k.listItemIdle)}
-                        >
-                            <span className="block">{group.name}</span>
-                            {group.dayType && (
-                                <span className={cn('mt-0.5 block text-xs font-normal', isActive ? 'opacity-80' : 'text-fg-faint')}>
-                                    {t(`group.dayType.${group.dayType}`)}
-                                </span>
-                            )}
-                        </button>
-                    )
-                })}
-            </nav>
+            {dayFilter && onDayFilterChange && (
+                <SegmentedControl<DayFilter>
+                    label={t('teacher.allDays')}
+                    value={dayFilter}
+                    onChange={onDayFilterChange}
+                    options={FILTERS.map((value) => ({ value, label: filterLabel[value] }))}
+                    className="self-start sm:self-auto"
+                />
+            )}
         </div>
     )
 }

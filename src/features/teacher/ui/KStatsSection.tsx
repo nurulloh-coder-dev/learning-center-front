@@ -1,35 +1,33 @@
 import { useT } from '@/shared/i18n'
 import type { GroupStatsDto } from '@/shared/types'
 import { KPIS } from '../lib/kpis'
-import { KStat } from './KStat'
-import { k } from './kompasClasses'
 
 /**
- * Barcha guruhlar bo'yicha ko'rsatkichlar.
+ * Barcha guruhlar bo'yicha ko'rsatkichlar — bitta matn qatori, kartasiz.
  *
- * "Barcha guruhlaringiz bo'yicha" izohi bir marta, sarlavha yonida — har
- * kartada takrorlansa ko'z faqat shu yozuvga tushardi. Backend hali
- * hisoblamaydigan ko'rsatkichlar (`PENDING_KPIS`) bu yerda chiqmaydi:
- * "—" yozilgan kartochka foydalanuvchiga hech narsa bermaydi.
+ * Ilgari har raqam o'z kartochkasida edi (7 ta quti, ikkitasida "—").
+ * O'qituvchi uchun bu ikkinchi darajali ma'lumot: sahifa pastida bir
+ * qarashda o'qiladigan qator yetarli. Backend hisoblamaydiganlari
+ * (`PENDING_KPIS`) chiqmaydi.
  */
 export function KStatsSection({ stats }: { stats: GroupStatsDto | null }) {
     const { t } = useT()
+    // Qiymati kelmaganini "0" deb ko'rsatmaymiz — "hech kim yo'q" deb o'qiladi.
+    const items = stats
+        ? KPIS.map((kpi) => ({ key: kpi.labelKey, label: t(kpi.labelKey), value: kpi.value(stats) })).filter(
+              (item) => item.value !== undefined
+          )
+        : []
+    if (items.length === 0) return null
 
     return (
-        <section aria-labelledby="teacher-stats">
-            <header className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <h2 id="teacher-stats" className={k.h2}>
-                    {t('teacher.stats')}
-                </h2>
-                <p className={k.statHint}>{t('kpi.allGroups')}</p>
-            </header>
-            {/* Grid emas, flex: 5 ta karta 3+2 ga tushganda oxirgi qator
-                cho'zilib, o'ngda bo'sh teshik qolmaydi. */}
-            <div className="flex flex-wrap gap-4 *:min-w-28 *:flex-1 sm:gap-5">
-                {KPIS.map((kpi) => (
-                    <KStat key={kpi.labelKey} label={t(kpi.labelKey)} value={stats ? kpi.value(stats) : undefined} />
-                ))}
-            </div>
-        </section>
+        <footer className="flex flex-wrap items-baseline gap-x-5 gap-y-1 border-t border-border-base pt-4 text-sm text-fg-muted">
+            <span>{t('kpi.allGroups')}:</span>
+            {items.map((item) => (
+                <span key={item.key}>
+                    {item.label} <span className="font-semibold text-fg tabular-nums">{item.value}</span>
+                </span>
+            ))}
+        </footer>
     )
 }

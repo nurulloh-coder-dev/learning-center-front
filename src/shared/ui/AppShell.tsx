@@ -71,8 +71,9 @@ export function AppShell({
     const hasSidebar = sections.length > 0
 
     return (
-        // Fon: kompasdagi ikki yengil radial dog' (sky va indigo, 12%) — DESIGN.md → Ranglar.
-        <div className="flex min-h-screen bg-surface bg-[radial-gradient(circle_at_top,color-mix(in_srgb,var(--brand)_12%,transparent),transparent_35%),radial-gradient(circle_at_85%_20%,color-mix(in_srgb,var(--brand-2)_12%,transparent),transparent_30%)]">
+        // Fon bir tekis: kartasiz sahifada rangli dog'lar jadvalning yopishqoq
+        // ustuni ostidan alohida to'rtburchak bo'lib ko'rinardi.
+        <div className="flex min-h-screen bg-surface">
             {hasSidebar && (
                 <aside className="sticky top-0 hidden h-screen w-70 shrink-0 border-r border-border-base bg-sidebar/70 backdrop-blur-xl lg:block">
                     <AppSidebar sections={sections} footer={sidebarFooter} />

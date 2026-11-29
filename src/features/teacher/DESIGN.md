@@ -38,11 +38,14 @@ Manba fayllar: `app/components/dashboard/{styles.ts, DashboardClient, Sidebar, N
 | Oddiy matn | 14px, slate-600/700 |
 | Izoh | 12–14px, slate-500 (dark: slate-400) |
 
-### Ierarxiya
-1. Header'dagi sahifa nomi va ikki tugma (o'ngda).
-2. Hero qatori: chapda 2/3 kenglikda "bugungi dars" kartasi (yengil tint fon, katta sarlavha, ikki tugma); o'ngda 1/3 kartada maqsad va progress.
-3. 4 ta KPI kartasi bir qatorda.
-4. Asosiy qator: 2/3 kenglikda jadval kartasi, 1/3 kenglikda yon panel.
+### Ierarxiya (bizda — kartasiz)
+Kompasdagi kartalar olib tashlandi (foydalanuvchi qarori: "kartalar kerak emas,
+oddiy bo'lsin"). Bo'limlar faqat bo'sh joy va ingichka chiziq bilan ajraladi:
+1. Salom qatori, guruh tanlash ("pill"; guruh bitta bo'lsa chiqmaydi), chiziq.
+2. Guruh nomi + bir qator kulrang ma'lumot (daraja · vaqt · xona · oy · darslar), o'ngda ikki tugma.
+3. O'quvchilar jadvali — atrofida ramka yo'q, qatorlar orasida chiziq.
+4. Pastda bitta matn qatori: barcha guruhlar bo'yicha ko'rsatkichlar.
+5. Chap menyu ostida "Bugungi darslar" — ramkasiz ro'yxat.
 
 "Sokin" qilingan narsalar: label va izohlar slate-500, kichik o'lcham; borderlar yupqa va yarim shaffof; chiziqlar o'rniga hover fon.
 

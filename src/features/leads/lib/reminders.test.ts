@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { LeadDto } from '@/shared/types'
-import { dueReminders, reminderKey } from './reminders'
+import { dueReminders, freshReminders, reminderKey } from './reminders'
 
 const NOW = new Date('2026-11-26T15:00:00')
 
@@ -27,5 +27,20 @@ describe('dueReminders', () => {
 
         expect(dueReminders([old], NOW, dismissed)).toEqual([])
         expect(dueReminders([lead('a', '2026-11-26T14:00:00')], NOW, dismissed)).toHaveLength(1)
+    })
+})
+
+describe('freshReminders', () => {
+    // Ro'yxat har 30 soniyada qayta hisoblanadi — ovoz faqat yangisiga chalinsin.
+    it('allaqachon xabar berilganlarini chiqarib tashlaydi', () => {
+        const a = lead('a', '2026-11-29T10:00:00')
+        const b = lead('b', '2026-11-29T10:05:00')
+        expect(freshReminders([a, b], new Set([reminderKey(a)]))).toEqual([b])
+    })
+
+    it('vaqti o‘zgargan lid yana yangi hisoblanadi', () => {
+        const before = lead('a', '2026-11-29T10:00:00')
+        const after = lead('a', '2026-11-29T15:00:00')
+        expect(freshReminders([after], new Set([reminderKey(before)]))).toEqual([after])
     })
 })

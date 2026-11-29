@@ -63,6 +63,12 @@ export function Footer() {
           >
             <MessageSquare className='h-3.5 w-3.5' /> {t.contactBtn}
           </button>
+          <a
+            href='#contact'
+            className='block text-xs font-semibold text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300'
+          >
+            {t.contactAskBtn}
+          </a>
         </div>
       </div>
 

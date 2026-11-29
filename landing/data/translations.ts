@@ -28,6 +28,9 @@ export interface NavTranslations {
   faq: string
   login: string
   bookDemo: string
+  contact: string
+  openMenu: string
+  closeMenu: string
 }
 
 export interface TeamTranslations {
@@ -154,6 +157,7 @@ export interface FooterTranslations {
   contactTitle: string
   contactSub: string
   contactBtn: string
+  contactAskBtn: string
   allRightsReserved: string
 }
 
@@ -178,7 +182,27 @@ export interface DemoModalTranslations {
   timeOptions: string[]
   backBtn: string
   confirmBtn: string
+  sendingBtn: string
+  errorPhone: string
+  errorServer: string
   studentsOptions: DropdownOption<string>[]
+}
+
+export interface ContactTranslations {
+  heading: string
+  subheading: string
+  nameLabel: string
+  namePlaceholder: string
+  phoneLabel: string
+  phonePlaceholder: string
+  messageLabel: string
+  messagePlaceholder: string
+  submitBtn: string
+  sendingBtn: string
+  successTitle: string
+  successMessage: string
+  errorPhone: string
+  errorServer: string
 }
 
 export interface LanguageTranslationBundle {
@@ -191,6 +215,7 @@ export interface LanguageTranslationBundle {
   faq: FaqTranslations
   cta: CtaTranslations
   footer: FooterTranslations
+  contact: ContactTranslations
   demoModal: DemoModalTranslations
 }
 
@@ -217,7 +242,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     id: '3',
     name: 'Abdulmajid Sharipov',
     role: 'Co-Founder & Frontend Engineer',
-    image: '/Abdulmajid.png',
+    portfolio: 'https://abdulmajid.uz',
     github: 'https://github.com/Abdulmajidkhan007',
     linkedin: 'https://linkedin.com/in/abdulmajid-sharipov-profile',
   },
@@ -241,6 +266,9 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
       team: 'Jamoa',
       faq: 'KOP',
       login: 'Kirish',
+      contact: 'Savol qoldirish',
+      openMenu: 'Menyuni ochish',
+      closeMenu: 'Menyuni yopish',
       bookDemo: 'Bepul demo',
     },
     team: {
@@ -291,7 +319,7 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
         {
           category: "Lidlar",
           oldWay: "Telegram va Excel'da yo'qolib ketadigan murojaatlar, kimga qachon qo'ng'iroq qilish esdan chiqadi.",
-          newWay: "Kanban doska, havola orqali avtomatik tushadigan lidlar va qo'ng'iroq vaqtini belgilash.",
+          newWay: "Holat ustunlari bo'yicha lidlar doskasi, havola orqali avtomatik tushadigan lidlar va qo'ng'iroq vaqtini belgilash.",
         },
         {
           category: "Davomat",
@@ -332,7 +360,7 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
         {
           value: "sales",
           label: "Lidlar",
-          description: "Kanban va avtomatik lid",
+          description: "Lidlar doskasi va avtomatik lid",
           icon: PhoneCall,
         },
         {
@@ -346,13 +374,13 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
         {
           id: "crm",
           role: "sales",
-          title: "Lidlar CRM va kanban",
+          title: "Lidlar CRM va doskasi",
           tagline: "Murojaatni o'quvchiga aylantiring",
-          description: "Lidlar holat bo'yicha kanban doskada. Instagram va Telegram'dagi havola orqali kelgan so'rovlar avtomatik tushadi.",
+          description: "Lidlar doskada holat ustunlari bo'yicha turadi: Yangi, Keyinroq qo'ng'iroq, Qabul qilingan, Rad etilgan. Instagram va Telegram'dagi havola orqali kelgan so'rovlar avtomatik tushadi.",
           badge: "Avtomatik lid",
           icon: PhoneCall,
           color: "from-amber-500/20 to-orange-500/20 border-amber-500/30 text-amber-400",
-          highlights: ["Kanban doska, sudrab o'tkazish", "Havola orqali avtomatik lid", "Qo'ng'iroq vaqtini belgilash", "Lidni bir bosishda guruhga yozish"],
+          highlights: ["Holat ustunlari, sudrab o'tkazish", "Havola orqali avtomatik lid", "Qo'ng'iroq vaqtini belgilash", "Lidni bir bosishda guruhga yozish"],
         },
         {
           id: "student-mgmt",
@@ -452,9 +480,9 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
           id: "crm",
           label: "Lidlar",
           title: "Murojaatlarni o'quvchiga aylantiring",
-          desc: "Lidlar holat bo'yicha kanban doskada. Kerakli vaqtga qo'ng'iroqni belgilaysiz, lidni bir bosishda guruhga yozasiz.",
+          desc: "Lidlar doskada holat ustunlari bo'yicha turadi. Kerakli vaqtga qo'ng'iroqni belgilaysiz, lidni bir bosishda guruhga yozasiz.",
           metrics: [
-            { label: "Holatlar", val: "4 ta", trend: "Kanban" },
+            { label: "Holatlar", val: "4 ta", trend: "Ustunlar" },
             { label: "Lid manbai", val: "Havola", trend: "Instagram, Telegram" },
             { label: "Qo'ng'iroq", val: "Eslatma", trend: "Kun va soat" },
           ],
@@ -532,7 +560,7 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
         },
         {
           q: "Sotib olishdan oldin ko'rsa bo'ladimi?",
-          a: "Ha — bepul jonli demo: jamoamiz tizimni sizning markazingiz misolida ko'rsatadi.",
+          a: "Ha — birinchi oy bepul, jamoamiz tizimni sizning markazingiz misolida jonli ko'rsatib beradi.",
         },
       ],
     },
@@ -546,7 +574,7 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
     footer: {
       brandDesc:
         "O'quv markazlari uchun CRM: lidlar, talabalar, guruhlar, davomat va to'lovlar bitta tizimda.",
-      security: "Har bir markaz ma'lumoti alohida • HTTPS",
+      security: "Har bir markaz ma'lumoti alohida va himoyalangan",
       modulesTitle: 'Modullar',
       solutionsTitle: 'Yechimlar',
       solutions: [
@@ -558,8 +586,25 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
       ],
       contactTitle: 'Bog‘lanish',
       contactSub: "Savollaringiz bormi?",
+      contactAskBtn: 'Savol qoldirish',
       contactBtn: "Demo so'rash",
       allRightsReserved: 'Barcha huquqlar himoyalangan.',
+    },
+    contact: {
+      heading: 'Savolingiz bormi?',
+      subheading: "Yozib qoldiring — jamoamiz siz bilan bog'lanadi.",
+      nameLabel: 'Ismingiz',
+      namePlaceholder: 'Masalan: Akmal Umarov',
+      phoneLabel: 'Telefon raqamingiz',
+      phonePlaceholder: '+998 90 123 45 67',
+      messageLabel: 'Savolingiz',
+      messagePlaceholder: 'Masalan: filiallar soni cheklanganmi?',
+      submitBtn: 'Yuborish',
+      sendingBtn: 'Yuborilmoqda…',
+      successTitle: 'Savolingiz yuborildi',
+      successMessage: "Rahmat! Tez orada siz bilan bog'lanamiz.",
+      errorPhone: 'Telefon raqamini to‘liq kiriting: +998 90 123 45 67',
+      errorServer: 'Yuborib bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.',
     },
     demoModal: {
       personalizedWalkthrough: 'Shaxsiy 1-ga-1 tushuntirish',
@@ -588,6 +633,9 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
       ],
       backBtn: 'Orqaga',
       confirmBtn: 'Tasdiqlash va Demoga yozilish',
+      sendingBtn: 'Yuborilmoqda…',
+      errorPhone: 'Telefon raqamini to‘liq kiriting: +998 90 123 45 67',
+      errorServer: 'So‘rovni yuborib bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.',
       studentsOptions: [
         {
           value: 'Under 100',
@@ -610,10 +658,9 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
         },
         {
           value: '800+',
-          label: '800+ ta o‘quvchi (Franchayzi)',
+          label: '800+ ta o‘quvchi',
           description: 'Katta tarmoq va franchayzing',
           icon: Building2,
-          badge: 'Enterprise',
         },
       ],
     },
@@ -626,6 +673,9 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
       team: 'Команда',
       faq: 'FAQ',
       login: 'Войти',
+      contact: 'Задать вопрос',
+      openMenu: 'Открыть меню',
+      closeMenu: 'Закрыть меню',
       bookDemo: 'Бесплатное демо',
     },
     team: {
@@ -917,7 +967,7 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
         },
         {
           q: "Можно ли посмотреть до покупки?",
-          a: "Да — бесплатное живое демо: команда покажет систему на примере вашего центра.",
+          a: "Да — первый месяц бесплатно, а команда вживую покажет систему на примере вашего центра.",
         },
       ],
     },
@@ -931,7 +981,7 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
     footer: {
       brandDesc:
         'CRM для учебных центров: лиды, ученики, группы, посещаемость и платежи в одной системе.',
-      security: "Данные каждого центра отдельно • HTTPS",
+      security: "Данные каждого центра хранятся отдельно и защищены",
       modulesTitle: 'Модули',
       solutionsTitle: 'Решения для',
       solutions: [
@@ -943,8 +993,25 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
       ],
       contactTitle: 'Контакты',
       contactSub: "Есть вопросы?",
+      contactAskBtn: 'Задать вопрос',
       contactBtn: "Запросить демо",
       allRightsReserved: 'Все права защищены.',
+    },
+    contact: {
+      heading: 'Есть вопрос?',
+      subheading: 'Оставьте его — команда свяжется с вами.',
+      nameLabel: 'Ваше имя',
+      namePlaceholder: 'Например: Акмаль Умаров',
+      phoneLabel: 'Номер телефона',
+      phonePlaceholder: '+998 90 123 45 67',
+      messageLabel: 'Ваш вопрос',
+      messagePlaceholder: 'Например: есть ли ограничение по филиалам?',
+      submitBtn: 'Отправить',
+      sendingBtn: 'Отправляем…',
+      successTitle: 'Вопрос отправлен',
+      successMessage: 'Спасибо! Скоро свяжемся с вами.',
+      errorPhone: 'Введите номер полностью: +998 90 123 45 67',
+      errorServer: 'Не удалось отправить. Попробуйте ещё раз чуть позже.',
     },
     demoModal: {
       personalizedWalkthrough: 'Персональная 1-на-1 презентация',
@@ -972,6 +1039,9 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
       ],
       backBtn: 'Назад',
       confirmBtn: 'Подтвердить и забронировать демо',
+      sendingBtn: 'Отправляем…',
+      errorPhone: 'Введите номер полностью: +998 90 123 45 67',
+      errorServer: 'Не удалось отправить заявку. Попробуйте ещё раз чуть позже.',
       studentsOptions: [
         {
           value: 'Under 100',
@@ -994,10 +1064,9 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
         },
         {
           value: '800+',
-          label: '800+ учеников (Франшиза)',
+          label: '800+ учеников',
           description: 'Крупная сеть и франчайзинг',
           icon: Building2,
-          badge: 'Enterprise',
         },
       ],
     },
@@ -1010,6 +1079,9 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
       team: 'Team',
       faq: 'FAQ',
       login: 'Log In',
+      contact: 'Ask a question',
+      openMenu: 'Open menu',
+      closeMenu: 'Close menu',
       bookDemo: 'Free Demo',
     },
     team: {
@@ -1301,7 +1373,7 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
         },
         {
           q: "Can we see it before buying?",
-          a: "Yes — a free live demo: our team shows the system using your center as the example.",
+          a: "Yes — the first month is free, and our team shows the system live using your center as the example.",
         },
       ],
     },
@@ -1315,7 +1387,7 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
     footer: {
       brandDesc:
         'A CRM for learning centers: leads, students, groups, attendance and payments in one system.',
-      security: "Each center's data kept separate • HTTPS",
+      security: "Each center's data is kept separate and protected",
       modulesTitle: 'Modules',
       solutionsTitle: 'Solutions For',
       solutions: [
@@ -1327,8 +1399,25 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
       ],
       contactTitle: 'Get in Touch',
       contactSub: "Have questions?",
+      contactAskBtn: 'Ask a question',
       contactBtn: "Request a demo",
       allRightsReserved: 'All rights reserved.',
+    },
+    contact: {
+      heading: 'Have a question?',
+      subheading: 'Leave it here — our team will get back to you.',
+      nameLabel: 'Your name',
+      namePlaceholder: 'e.g. Akmal Umarov',
+      phoneLabel: 'Phone number',
+      phonePlaceholder: '+998 90 123 45 67',
+      messageLabel: 'Your question',
+      messagePlaceholder: 'e.g. Is there a limit on branches?',
+      submitBtn: 'Send',
+      sendingBtn: 'Sending…',
+      successTitle: 'Your question was sent',
+      successMessage: 'Thank you! We will contact you soon.',
+      errorPhone: 'Enter the full phone number: +998 90 123 45 67',
+      errorServer: 'Could not send. Please try again a bit later.',
     },
     demoModal: {
       personalizedWalkthrough: 'Personalized 1-on-1 Walkthrough',
@@ -1356,6 +1445,9 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
       ],
       backBtn: 'Back',
       confirmBtn: 'Confirm & Book Demo',
+      sendingBtn: 'Sending…',
+      errorPhone: 'Enter the full phone number: +998 90 123 45 67',
+      errorServer: 'Could not send the request. Please try again a bit later.',
       studentsOptions: [
         {
           value: 'Under 100',
@@ -1378,10 +1470,9 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
         },
         {
           value: '800+',
-          label: '800+ Students (Franchise)',
-          description: 'Enterprise network & franchise',
+          label: '800+ students',
+          description: 'Large network & franchise',
           icon: Building2,
-          badge: 'Enterprise',
         },
       ],
     },

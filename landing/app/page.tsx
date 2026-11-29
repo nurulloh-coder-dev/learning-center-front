@@ -8,6 +8,7 @@ import { TeamSection } from '@/components/landing/TeamSection'
 import { PricingSection } from '@/components/landing/PricingSection'
 import { FaqSection } from '@/components/landing/FaqSection'
 import { CtaSection } from '@/components/landing/CtaSection'
+import { ContactSection } from '@/components/landing/ContactSection'
 import { Footer } from '@/components/landing/Footer'
 import { DemoModal } from '@/components/landing/DemoModal'
 import { TRANSLATIONS } from '@/data/translations'
@@ -72,6 +73,7 @@ export default function Home() {
           <PricingSection />
           <FaqSection />
           <CtaSection />
+          <ContactSection />
         </main>
         <Footer />
         <DemoModal />

@@ -9,7 +9,7 @@ import { useGroupTeacherOptions } from '../hooks/useGroupTeacherOptions'
 import { usePhoneLookup } from '../hooks/usePhoneLookup'
 import { NoFieldsModal } from './NoFieldsModal'
 import { PhoneLookupHints } from './PhoneLookupHints'
-import { TimeSelect } from './TimeSelect'
+import { TimeWheel } from './TimeWheel'
 import type { EntityFormConfig, FormField, FormValues, ModalMode } from '../types'
 
 interface EntityFormModalProps {
@@ -205,7 +205,7 @@ export function EntityFormModal({
 
         if (field.type === 'time') {
             return (
-                <TimeSelect
+                <TimeWheel
                     label={t(field.labelKey)}
                     value={(values[field.key] as string | undefined) ?? ''}
                     onChange={(next) => setValue(field.key, next)}

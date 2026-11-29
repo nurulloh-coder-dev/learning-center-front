@@ -3,9 +3,13 @@
  *
  * Nega: hech bir dars 10:14 da boshlanmaydi; erkin `<input type="time">`
  * telefonda AM/PM bilan chiqib, 11:50 o'rniga 23:50 tanlab qo'yilgan
- * holatlar bo'ldi. Soat va daqiqa alohida ro'yxatdan tanlanadi.
+ * holatlar bo'ldi. Soat va daqiqa alohida g'ildirakdan tanlanadi (`TimeWheel`).
  */
 export const MINUTE_STEP = 10
+
+/** Yangi guruh uchun boshlang'ich jadval: eng ko'p uchraydigan 1,5 soatlik dars. */
+export const DEFAULT_START_TIME = '09:00'
+export const DEFAULT_END_TIME = '10:30'
 
 export const HOURS = Array.from({ length: 24 }, (_, hour) => String(hour).padStart(2, '0'))
 export const MINUTES = Array.from({ length: 60 / MINUTE_STEP }, (_, index) =>

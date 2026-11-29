@@ -4,7 +4,7 @@ import { useAuth, useSession } from '@/app/providers/useAuth'
 import { useTheme } from '@/app/providers/useTheme'
 import { errorMessage } from '@/shared/api'
 import { useT } from '@/shared/i18n'
-import { AppShell, Button, ErrorBox, Pagination, Panel, SearchInput, SegmentedControl } from '@/shared/ui'
+import { AppShell, Button, ErrorBox, Pagination, Panel, SearchInput } from '@/shared/ui'
 import { fetchOrganizationOptions } from '../api/developerApi'
 import { NewSubscriptionModal } from '../components/NewSubscriptionModal'
 import { OrganizationFormModal } from '../components/OrganizationFormModal'
@@ -13,12 +13,11 @@ import { SuperAdminFormModal } from '../components/SuperAdminFormModal'
 import { PlanFormModal } from '../components/PlanFormModal'
 import { PlanTable } from '../components/PlanTable'
 import { SubscriptionTable } from '../components/SubscriptionTable'
+import { useDeveloperNav, type DeveloperTab } from '../hooks/useDeveloperNav'
 import { usePlanMutations, usePlans } from '../hooks/usePlans'
 import { useOrganizationMutations } from '../hooks/useOrganizations'
 import { useSubscriptionMutations, useSubscriptions } from '../hooks/useSubscriptions'
 import type { OrganizationDto, PlanDto, SubscriptionDto } from '@/shared/types'
-
-type Tab = 'organizations' | 'plans' | 'subscriptions'
 
 /**
  * Dasturchi paneli.
@@ -34,7 +33,7 @@ export function DeveloperDashboardPage() {
     const { signOut } = useAuth()
     const { theme, toggleTheme } = useTheme()
 
-    const [tab, setTab] = useState<Tab>('organizations')
+    const [tab, setTab] = useState<DeveloperTab>('organizations')
     const [page, setPage] = useState(0)
     const [search, setSearch] = useState('')
     const [editingPlan, setEditingPlan] = useState<PlanDto | null>(null)
@@ -59,6 +58,14 @@ export function DeveloperDashboardPage() {
     })
     const organizationMutations = useOrganizationMutations(session.token)
 
+    const { nav, activeLabel } = useDeveloperNav(tab, (next) => {
+        // Qidiruv va sahifa bo'limga bog'liq — almashganda eski qidiruv
+        // yangi ro'yxatni bo'sh ko'rsatardi.
+        setTab(next)
+        setSearch('')
+        setPage(0)
+    })
+
     function closePlanForm() {
         setIsPlanFormOpen(false)
         setEditingPlan(null)
@@ -67,30 +74,15 @@ export function DeveloperDashboardPage() {
 
     return (
         <AppShell
-            subtitle={t('developer.title')}
+            subtitle={activeLabel}
+            nav={nav}
             onSignOut={signOut}
             token={session.token}
             theme={theme}
             toggleTheme={toggleTheme}
         >
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-                <SegmentedControl
-                    label={t('developer.title')}
-                    value={tab}
-                    onChange={(next) => {
-                        // Qidiruv va sahifa tab'ga bog'liq — almashganda
-                        // eski qidiruv yangi ro'yxatni bo'sh ko'rsatardi.
-                        setTab(next as Tab)
-                        setSearch('')
-                        setPage(0)
-                    }}
-                    options={[
-                        { value: 'organizations', label: t('developer.organizationsTab') },
-                        { value: 'subscriptions', label: t('developer.subscriptionsTab') },
-                        { value: 'plans', label: t('developer.plansTab') },
-                    ]}
-                />
-
+            {/* Bo'limlar chap menyuda — bu qatorda faqat bo'limning amali. */}
+            <div className="mb-5 flex justify-end">
                 {tab === 'organizations' && (
                     <Button variant="primary" size="sm" onClick={() => setIsOrganizationFormOpen(true)}>
                         {t('organization.new')}

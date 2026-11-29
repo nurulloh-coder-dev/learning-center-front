@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useT } from '@/shared/i18n'
 import { FolderIcon, LayersIcon, ShieldIcon, TargetIcon, WalletIcon } from '@/shared/ui'
-import type { SuperAdminSection } from '../SuperAdminSidebar'
+import type { SuperAdminSection } from '../../lib/sections'
 import { DashboardCard } from './DashboardCard'
 
 interface QuickLinksCardProps {

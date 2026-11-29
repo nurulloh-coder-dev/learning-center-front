@@ -72,7 +72,10 @@ Hamma sahifa `AppShell` ichida: chapda butun balandlikdagi menyu, o'ngda tepa
 panel va kontent; telefonda menyu gamburger tugmasi bilan yon tomondan chiqadi.
 
 - **Sahifaning o'z bo'limlari** — `AppShell` `nav` prop (admin:
-  `useAdminNav`, super-admin: `useSuperAdminNav`). Ular menyuning tepasida.
+  `useAdminNav`, super-admin: `useSuperAdminNav`, dasturchi:
+  `useDeveloperNav`). Ular menyuning tepasida. Bo'limlar **faqat** shu
+  menyuda turadi — sarlavha ostida tasma yoki tab qatori qo'shilmaydi
+  (telefonda ham drawer yetarli; bir ro'yxat ikki joyda chalkashtiradi).
 - **Umumiy havolalar** (Bosh sahifa, Darajalar, Lidlar, To'lovlar, Davomat,
   Sozlamalar) — `app/routes/AppNavigation.tsx`, rol va ruxsatga qarab,
   `AppNavContext` orqali. `shared` `app` dan import qilmaydi — shuning uchun

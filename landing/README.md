@@ -30,6 +30,9 @@ CI (`.github/workflows/ci.yml`, `landing` job) `lint` va `build` ni ishga tushir
 - Matnlar — `data/translations.ts` (uz / ru / en).
 - `AGENTS.md` dagi ogohlantirish: Next.js 16 API'lari eski versiyalardan farq
   qiladi, kod yozishdan oldin `node_modules/next/dist/docs/` ga qarang.
-- Demo so'rov formasi (`DemoModal`) hozircha hech qayerga yubormaydi —
-  backendning ochiq lid formasiga ulash rejalashtirilgan
-  (`../docs/lead-form.md`).
+- Demo so'rov formasi (`DemoModal`) va "Savol qoldirish" (`ContactSection`)
+  ALIA'ning o'z ochiq lid formasiga yuboradi (`lib/leadApi.ts`,
+  `POST /api/v1/public/lead-forms/{kalit}`, manba `WEBSITE`). Formada yo'q
+  maydonlar (markaz, sig'im, qulay vaqt, savol matni) lid izohiga yoziladi.
+  Lidlar sahifasida havola yangilansa — `ALIA_LEAD_FORM_KEY` ham
+  yangilanadi (`../docs/lead-form.md`).

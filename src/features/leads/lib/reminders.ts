@@ -26,6 +26,14 @@ export function dueReminders(leads: LeadDto[], now: Date, dismissed: ReadonlySet
         .sort((a, b) => new Date(a.callAt!).getTime() - new Date(b.callAt!).getTime())
 }
 
+/**
+ * Hali ovoz/bildirishnoma berilmagan eslatmalar. Ro'yxat har 30 soniyada
+ * qayta hisoblanadi — har safar chalinmasin, faqat yangi kelgani uchun.
+ */
+export function freshReminders(due: LeadDto[], announced: ReadonlySet<string>): LeadDto[] {
+    return due.filter((lead) => !announced.has(reminderKey(lead)))
+}
+
 export function readDismissedReminders(): Set<string> {
     try {
         const raw = localStorage.getItem(STORAGE_KEY)

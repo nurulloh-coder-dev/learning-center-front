@@ -22,6 +22,3 @@ export function parseAmountInput(value: string): number {
     const digits = value.replace(/\D/g, '')
     return digits === '' ? Number.NaN : Number(digits)
 }
-
-// Summa va telefon maydonlari bir xil kursor mantig'ini ishlatadi.
-export { caretAfterDigits } from '@/shared/lib'

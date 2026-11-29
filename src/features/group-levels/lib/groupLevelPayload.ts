@@ -23,8 +23,9 @@ export interface GroupLevelUpdatePayload {
     monthlyFee: number
 }
 
+// Narx maydoni `360 000` ko'rinishida keladi (`AmountInput`) — bo'shliqlar olib tashlanadi.
 function parsePositiveNumber(raw: string): number {
-    const sanitized = raw.trim()
+    const sanitized = raw.replace(/\s/g, '')
     if (sanitized === '') return 0
     const value = Number.parseInt(sanitized, 10)
     return Number.isFinite(value) ? value : 0

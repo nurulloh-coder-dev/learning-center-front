@@ -193,6 +193,11 @@ export function MenuIcon({ size = 20 }: { size?: number }) {
     return <Filled size={size} paths={MENUICON_PATHS} />
 }
 
+const CLOSEICON_PATHS = ['M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z']
+export function CloseIcon({ size = 20 }: { size?: number }) {
+    return <Filled size={size} paths={CLOSEICON_PATHS} />
+}
+
 const DASHBOARDICON_PATHS = ["M3 13h8V3H3zm0 8h8v-6H3zm10 0h8V11h-8zm0-18v6h8V3z"]
 export function DashboardIcon({ size = 20 }: { size?: number }) {
     return <Filled size={size} paths={DASHBOARDICON_PATHS} />

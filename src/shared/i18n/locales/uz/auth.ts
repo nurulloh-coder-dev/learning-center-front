@@ -20,6 +20,7 @@ export const auth = {
     'auth.signIn': 'Kirish',
     'auth.signingIn': 'Kirilmoqda…',
     'auth.notAMember': 'Bu markazga kirish huquqingiz yo‘q. Administratorga murojaat qiling.',
+    'auth.noSubscription': 'Telefon va parol to‘g‘ri, lekin markazingizda faol obuna yo‘q. Markaz rahbariga yoki ALIA jamoasiga murojaat qiling.',
     'auth.invalidCredentials': "Telefon raqami yoki parol noto'g'ri",
     'auth.roleMissing': "Kirildi, lekin tokendan rolni o'qib bo'lmadi.",
     'auth.stamp': 'Birinchi semestrdan beri',

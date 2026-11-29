@@ -5,6 +5,8 @@ export const teacher: Record<TeacherKeys, string> = {
     'teacher.role': 'Teacher',
     'teacher.startLesson': 'Start lesson',
     'teacher.starting': 'Starting…',
+    'teacher.warnNotLessonDay': 'This group has no lesson scheduled today. Start anyway?',
+    'teacher.warnAlreadyToday': 'This group already had a lesson today — a second one shifts the lesson number.',
     'teacher.newLesson': 'New lesson',
     'teacher.startLessonFor': 'Start lesson for {{group}}',
     'teacher.lessonName': 'Lesson name (optional)',

@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes, useMatch } from 'react-router-dom'
 import { useAuth } from '@/app/providers/useAuth'
+import { AdminDashboardPage } from '@/features/admin/pages/AdminDashboardPage'
 import { LoginPage } from '@/features/auth/pages/LoginPage'
 import { AttendancePage } from '@/features/attendance/pages/AttendancePage'
 import { GroupLevelsPage } from '@/features/group-levels/pages/GroupLevelsPage'
@@ -15,7 +16,7 @@ import { RequirePermission } from './RequirePermission'
 import { RequireRole } from './RequireRole'
 import { canManageLeads, PAYMENTS_ROLES } from './routeAccess'
 import { RoleDashboard } from './RoleDashboard'
-import { otherRoleHomes, roleHome } from './roleHome'
+import { extraPanels, otherRoleHomes, roleHome } from './roleHome'
 
 /**
  * Ilova marshrutlari.
@@ -120,6 +121,7 @@ export function AppRoutes() {
                     ilova ichidagi `navigate('/')` lar ham shu yo'l bilan to'g'ri
                     joyga tushadi (sahifa qayta yuklanmaydi, landing ochilmaydi). */}
                 <Route path={roleHome(session.role)} element={<RoleDashboard />} />
+                {extraPanels(session.role).includes('/admin') && <Route path="/admin" element={<AdminDashboardPage />} />}
                 <Route path="/" element={<Navigate to={roleHome(session.role)} replace />} />
                 <Route path="/login" element={<Navigate to={roleHome(session.role)} replace />} />
                 {/* Boshqa akkauntga kirilganda manzil eskisicha qoladi — o'z paneliga */}

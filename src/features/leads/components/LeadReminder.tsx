@@ -1,18 +1,25 @@
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useT } from '@/shared/i18n'
 import { Button, TargetIcon } from '@/shared/ui'
 import { useCallReminders } from '../hooks/useCallReminders'
+import { useReminderSignals } from '../hooks/useReminderSignals'
+import { notificationState, requestNotificationPermission } from '../lib/reminderSignals'
 import { formatCallAt } from '../lib/schedule'
 
 /**
  * "Keyinroq qo'ng'iroq" vaqti kelganda istalgan sahifada chiqadigan oyna.
  * "Lidni ko'rish" Lidlar sahifasiga olib boradi va kartani yondiradi
  * (`?lead=<id>` → `useLeadHighlight`). Bir vaqtda bitta eslatma, qolgani soni.
+ * Yangi eslatmada ovoz va, boshqa tabda bo'lsa, brauzer bildirishnomasi
+ * (`useReminderSignals`).
  */
 export function LeadReminder({ token }: { token: string }) {
     const { t, locale } = useT()
     const navigate = useNavigate()
     const { due, dismiss } = useCallReminders(token)
+    useReminderSignals(due)
+    const [permission, setPermission] = useState(notificationState)
     const lead = due[0]
     if (!lead) return null
 
@@ -40,6 +47,15 @@ export function LeadReminder({ token }: { token: string }) {
                     </p>
                     {due.length > 1 && (
                         <p className="mt-1 text-xs text-fg-muted">{t('lead.reminder.more', { count: due.length - 1 })}</p>
+                    )}
+                    {permission === 'default' && (
+                        <button
+                            type="button"
+                            onClick={() => void requestNotificationPermission().then(setPermission)}
+                            className="mt-2 cursor-pointer text-xs font-medium text-accent-fg underline-offset-2 hover:underline"
+                        >
+                            {t('lead.reminder.enableNotifications')}
+                        </button>
                     )}
                 </div>
             </div>

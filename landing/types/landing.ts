@@ -43,7 +43,10 @@ export interface TeamMember {
   id: string
   name: string
   role: string
-  image: string
+  /** Yo'q bo'lsa — rasm o'rniga ism harflari (haqiqiy rasm bo'lmasa, begona rasm qo'yilmaydi). */
+  image?: string
+  /** Shaxsiy sayt — berilsa GitHub'dan chapda ikonka chiqadi. */
+  portfolio?: string
   github?: string
   linkedin?: string
   bio?: string

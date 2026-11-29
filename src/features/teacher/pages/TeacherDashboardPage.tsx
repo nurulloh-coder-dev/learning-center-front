@@ -21,6 +21,7 @@ import {
   groupMatchesFilter,
   type DayFilter,
 } from "../lib/dayParity";
+import { lessonStartWarnings } from "../lib/lessonStartWarning";
 import { useGroupInfo } from "../hooks/useGroupInfo";
 import { useStartLesson } from "../hooks/useStartLesson";
 import { useTeacherGroups } from "../hooks/useTeacherGroups";
@@ -205,6 +206,11 @@ export function TeacherDashboardPage() {
       {isLessonModalOpen && (
         <StartLessonModal
           groupName={group?.name}
+          warnings={lessonStartWarnings(
+            group?.timeTable?.dayType,
+            [...records.map((record) => record.date), activeLesson?.lessonDate],
+            new Date(),
+          )}
           isPending={startLesson.isPending}
           error={startLesson.error}
           onSubmit={(topic) =>

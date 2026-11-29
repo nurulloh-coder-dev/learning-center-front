@@ -1,7 +1,10 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
+import { useT } from '@/shared/i18n'
 import { DraftConfirm, DraftRestoredNotice } from './DraftPrompts'
 import { Eyebrow } from './Eyebrow'
+import { IconButton } from './IconButton'
+import { CloseIcon } from './icons'
 
 /** `useDraft` qaytaradigan holatning modalga kerakli qismi. */
 interface ModalDraft {
@@ -28,8 +31,9 @@ interface ModalProps {
 /**
  * Modal oyna.
  *
- * Uch xil yopilish yo'li bor va uchalasi ham kerak: Escape (klaviatura),
- * fon bosilishi (sichqoncha) va tugma. Ichki bosishlar `stopPropagation`
+ * To'rt xil yopilish yo'li bor: Escape (klaviatura), fon bosilishi
+ * (sichqoncha), formadagi tugma va burchakdagi ✕ — telefonda fon kichik,
+ * uzun formada esa pastdagi tugmagacha aylantirish kerak edi. Ichki bosishlar `stopPropagation`
  * bilan to'xtatiladi, aks holda formaning har bosilishi oynani yopib yuboradi.
  *
  * Qoralama bo'lsa, Escape va fon bosilishi darhol yopmaydi — so'raydi:
@@ -43,6 +47,7 @@ interface ModalProps {
  * fon 982×308 chiqqan).
  */
 export function Modal({ eyebrow, title, onClose, children, footer, maxWidth = 'max-w-md', draft }: ModalProps) {
+    const { t } = useT()
     const [confirming, setConfirming] = useState(false)
 
     function dismiss() {
@@ -73,8 +78,16 @@ export function Modal({ eyebrow, title, onClose, children, footer, maxWidth = 'm
                 className={`max-h-[88vh] w-full ${maxWidth} overflow-y-auto rounded-2xl border border-border-base bg-surface-card p-6 shadow-2xl`}
                 onClick={(event) => event.stopPropagation()}
             >
-                {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-                <h2 className="mt-1 mb-5 text-lg font-semibold text-fg">{title}</h2>
+                <div className="mb-5 flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                        {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+                        <h2 className="mt-1 text-lg font-semibold text-fg">{title}</h2>
+                    </div>
+                    {/* Fon bilan bir xil: qoralama bo'lsa avval so'raydi. */}
+                    <IconButton label={t('common.close')} onClick={dismiss} className="-mt-1 -mr-2 shrink-0">
+                        <CloseIcon />
+                    </IconButton>
+                </div>
                 {draft?.restored && <DraftRestoredNotice onReset={draft.reset} />}
                 {children}
                 {footer && <div className="mt-4 flex flex-wrap justify-end gap-2.5">{footer}</div>}

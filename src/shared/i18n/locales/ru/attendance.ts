@@ -7,6 +7,8 @@ export const attendance: Record<AttendanceKeys, string> = {
     'attendance.student': 'Ученик',
     'attendance.noStudents': 'В этой группе нет учеников',
     'attendance.noStudentsHint': 'Добавьте учеников в группу, чтобы отмечать посещаемость.',
+    'attendance.noGroups': 'Нет групп',
+    'attendance.noGroupsHint': 'Посещаемость ведётся по группам — пока ни одной группы не найдено.',
     'attendance.pastLessons': 'Прошедших занятий: {{count}}',
     'attendance.monthFilter': 'Месяц',
     'attendance.monthCurrent': 'Текущий месяц',

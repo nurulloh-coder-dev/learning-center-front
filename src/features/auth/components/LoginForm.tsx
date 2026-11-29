@@ -29,9 +29,13 @@ export function LoginForm({ onLoggedIn }: { onLoggedIn: (session: Session) => vo
     // tanlangan markazga tegishli emas. Bunda "parol noto'g'ri" deyish
     // chalg'itadi: odam parolini qayta-qayta terib ovora bo'ladi, holbuki
     // buni faqat administrator hal qiladi.
+    // `404` ham parol to'g'ri bo'lgandan keyin keladi: markazning obunasi yo'q
+    // yoki tugagan. Serverning qisqa "Obuna topilmadi" si odamga nima qilishni
+    // aytmasdi — tushuntirish bizniki, server matni qavsda o'zgarmasdan qoladi.
     function messageFor(cause: unknown) {
         if (cause instanceof Error && cause.message === 'ROLE_MISSING') return t('auth.roleMissing')
         if (cause instanceof ApiError && cause.status === 403) return t('auth.notAMember')
+        if (cause instanceof ApiError && cause.status === 404) return `${t('auth.noSubscription')} (${cause.message})`
         return errorMessage(cause, t('auth.invalidCredentials'))
     }
 

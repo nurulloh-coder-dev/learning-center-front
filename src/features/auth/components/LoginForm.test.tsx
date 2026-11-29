@@ -103,6 +103,22 @@ describe('LoginForm', () => {
         expect(await screen.findByRole('alert')).toHaveTextContent(/administrator/i)
     })
 
+    // Obunasiz markaz: server faqat "Obuna topilmadi" der, odam nima qilishni bilmasdi.
+    it('obuna yo‘q bo‘lsa parol to‘g‘riligini va kimga murojaat qilishni aytadi', async () => {
+        const user = userEvent.setup()
+        mockLoginResponse({ message: 'Obuna topilmadi.', errorCode: 'NotFound' }, false, 404)
+
+        renderWithProviders(<LoginForm onLoggedIn={vi.fn()} />)
+
+        await user.type(screen.getByLabelText(/telefon raqami/i), '+998901234567')
+        await user.type(screen.getByLabelText(/^parol$/i), 'secret')
+        await user.click(screen.getByRole('button', { name: /kirish/i }))
+
+        const alert = await screen.findByRole('alert')
+        expect(alert).toHaveTextContent(/faol obuna yo‘q/i)
+        expect(alert).toHaveTextContent('Obuna topilmadi.')
+    })
+
     /*
      * Backend hozir bitta a'zolikda ham ro'yxat qaytaryapti (undagi `return`
      * tushib qolgan). Bitta variantli ro'yxatdan tanlashni so'rash ma'nosiz,

@@ -10,6 +10,8 @@ export const attendance = {
     'attendance.student': "O'quvchi",
     'attendance.noStudents': "Bu guruhda o'quvchi yo'q",
     'attendance.noStudentsHint': "Davomatni boshlash uchun guruhga o'quvchi qo'shing.",
+    'attendance.noGroups': "Guruh yo'q",
+    'attendance.noGroupsHint': "Davomat guruh bo'yicha olinadi — hozircha birorta guruh topilmadi.",
     'attendance.pastLessons': "{{count}} ta o'tgan dars",
     'attendance.monthFilter': 'Oy',
     'attendance.monthCurrent': 'Joriy oy',

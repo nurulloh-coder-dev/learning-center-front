@@ -17,11 +17,31 @@ export function DemoModal() {
     demoForm,
     setDemoForm,
     demoSubmitted,
-    handleDemoSubmit,
+    demoSending,
+    demoError,
+    submitDemo,
   } = useDemoModal()
 
   const { language } = useLanguage()
   const t = TRANSLATIONS[language].demoModal
+
+  // Lid formasida bu maydonlar yo'q — administrator lid kartasidagi izohda o'qiydi.
+  // Kalitlar o'zbekcha (ALIA jamoasi uchun), qiymatlar tanlangan tilda.
+  function handleSubmit(event: React.FormEvent) {
+    event.preventDefault()
+    const students = t.studentsOptions.find((option) => option.value === demoForm.studentsCount)?.label
+    const note = [
+      'Demo so‘rovi (sayt)',
+      `Markaz: ${demoForm.centerName.trim()}`,
+      students && `O‘quvchilar soni: ${students}`,
+      demoForm.preferredTime && `Qulay vaqt: ${demoForm.preferredTime}`,
+    ]
+      .filter(Boolean)
+      .join('; ')
+    void submitDemo(note)
+  }
+
+  const errorText = demoError === 'phone' ? t.errorPhone : demoError === 'server' ? t.errorServer : null
 
   return (
     <Modal
@@ -55,7 +75,7 @@ export function DemoModal() {
           </p>
         </div>
       ) : (
-        <form onSubmit={handleDemoSubmit} className='space-y-4'>
+        <form onSubmit={handleSubmit} className='space-y-4'>
           {/* Step Indicator */}
           <div className='flex items-center gap-2 pb-2 border-b border-neutral-200 dark:border-neutral-800 text-xs font-semibold'>
             <button
@@ -88,6 +108,12 @@ export function DemoModal() {
               <span>{t.stepScale}</span>
             </button>
           </div>
+
+          {errorText && (
+            <p role='alert' className='rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300'>
+              {errorText}
+            </p>
+          )}
 
           {demoStep === 1 ? (
             <div className='space-y-4 animate-in fade-in duration-200'>
@@ -183,9 +209,10 @@ export function DemoModal() {
 
                 <button
                   type='submit'
-                  className='w-2/3 rounded-md bg-blue-600 hover:bg-blue-700 py-3 text-xs font-bold text-white shadow-xs transition-all cursor-pointer'
+                  disabled={demoSending}
+                  className='w-2/3 rounded-md bg-blue-600 hover:bg-blue-700 py-3 text-xs font-bold text-white shadow-xs transition-all cursor-pointer disabled:cursor-wait disabled:opacity-60'
                 >
-                  {t.confirmBtn}
+                  {demoSending ? t.sendingBtn : t.confirmBtn}
                 </button>
               </div>
             </div>

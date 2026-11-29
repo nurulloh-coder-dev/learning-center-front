@@ -5,6 +5,7 @@ import { REJECTION_REASONS } from '@/shared/types'
 import { useT } from '@/shared/i18n'
 import { Button, Field, Input, Modal, Select, type SelectOption } from '@/shared/ui'
 import { dayLabel, defaultSchedule, isFuture, timeLabel, toCallAt } from '../lib/schedule'
+import { requestNotificationPermission } from '../lib/reminderSignals'
 import { ScheduleWheel } from './ScheduleWheel'
 
 interface LeadActionModalProps {
@@ -52,6 +53,9 @@ export function LeadActionModal(props: LeadActionModalProps) {
         } else if (status === 'REJECTED') {
             onReject({ reason: rejectReason, note: rejectNote.trim() || undefined })
         } else if (status === 'CALL_LATER' && isScheduleValid) {
+            // Eslatma qo'yilayotgan payt — bildirishnomaga ruxsat so'rash uchun eng
+            // tabiiy joy (va brauzer so'rovni faqat bosish ichida ko'rsatadi).
+            void requestNotificationPermission()
             onCallLater(toCallAt(schedule))
         }
     }

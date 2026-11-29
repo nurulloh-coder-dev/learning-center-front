@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { caretAfterDigits, formatAmountInput, parseAmountInput } from './amountInput'
+import { formatAmountInput, parseAmountInput } from './amountInput'
+import { caretAfterDigits } from './caret'
 
 describe('formatAmountInput', () => {
     it('groups thousands with spaces', () => {

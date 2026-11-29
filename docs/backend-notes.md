@@ -1231,3 +1231,22 @@ qo'shilsa yaxshi.
 dagi `contacting` va `lastContactedBy` frontga tiplangan, lekin ekranda
 hali ko'rsatilmaydi — endpoint chiqqach qo'shiladi.
 
+
+## Rollar bo'yicha test — 2026-11-29 (`main` 2390335)
+
+### 34. 🟠 Dars boshlashda kun va takror tekshirilmaydi
+
+`POST /lesson` guruh jadval turini (`ODD`/`EVEN`) ham, shu kuni dars
+allaqachon ochilganini ham tekshirmaydi. O'qituvchi adashib ikkinchi darsni
+ochsa, dars raqami siljiydi (2.4 → 2.5) va oy oldinroq yopiladi. Front
+endi ogohlantiradi (`teacher/lib/lessonStartWarning.ts`), lekin taqiqlamaydi —
+qaror backendda bo'lishi kerak (masalan, bir kunda bittadan ortiq dars faqat
+tasdiq bilan).
+
+### 35. 🟡 Kirishda obuna xatolari umumiy `NotFound` bilan keladi
+
+`AuthService` `SUBSCRIPTION_NOT_FOUND`, `ACTIVE_SUBSCRIPTION_NOT_FOUND` va
+`ORGANIZATION_NOT_FOUND` ni bitta `errorCode: "NotFound"` (404) bilan
+qaytaradi. Front hozir login'dagi har 404 ni "parol to'g'ri, faol obuna yo'q"
+deb tushuntiradi. `errorCode` da `ErrorType` nomi kelsa, uchalasini alohida
+aytib bo'ladi.

@@ -27,6 +27,7 @@ export const common: Record<CommonKeys, string> = {
     'draft.save': 'Сохранить черновик',
     'draft.discard': 'Удалить',
     'nav.home': 'Главная',
+    'nav.academics': 'Учебный процесс',
     'nav.attendance': 'Посещаемость',
     'nav.settings': 'Настройки',
     'nav.menu': 'Меню',

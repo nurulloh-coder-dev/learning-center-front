@@ -156,7 +156,8 @@ describe('AttendancePrintModal', () => {
             />
         )
 
-        const closeButton = screen.getByRole('button', { name: /yopish/i })
+        // Ikkitasi bor: burchakdagi ✕ (Modal) va pastdagi tugma — pastdagisi tekshiriladi.
+        const closeButton = screen.getAllByRole('button', { name: /yopish/i }).at(-1)!
         await userEvent.click(closeButton)
 
         expect(onClose).toHaveBeenCalledTimes(1)

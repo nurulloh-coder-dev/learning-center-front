@@ -36,6 +36,7 @@ export const leads: Record<LeadsKeys, string> = {
     'lead.reminder.more': '{{count}} more lead(s) waiting',
     'lead.reminder.dismiss': 'Dismiss',
     'lead.reminder.open': 'Open lead',
+    'lead.reminder.enableNotifications': 'Notify me even in another tab',
     'lead.versionConflict': 'Another staff member just changed this lead. The list was refreshed — please repeat the action.',
     'lead.loadFailed': 'Could not load leads: {{message}}',
     'lead.deleteConfirm': 'Delete {{name}}? This cannot be undone.',

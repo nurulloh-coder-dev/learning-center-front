@@ -34,6 +34,7 @@ export const admin = {
         "O'quvchi biriktirish hali ulanmagan — endpoint berilgach, bu yerda tanlash oynasi bo'ladi.",
     'admin.initialPasswordHint': 'Parol avtomatik yaratiladi va saqlangandan keyin bir marta ko‘rsatiladi — yozib oling.',
     'admin.filterStatus': 'Status bo’yicha filtr',
+    'admin.allStatuses': 'Hammasi',
     'credentials.eyebrow': "Kirish ma'lumotlari",
     'credentials.title': 'Parolni yozib oling',
     'credentials.warning': 'Bu parol boshqa ko‘rsatilmaydi — u hech qayerda saqlanmaydi. Oynani yopishdan oldin ko‘chirib oling yoki egasiga ayting. Yo‘qolsa, yangisini administrator beradi.',

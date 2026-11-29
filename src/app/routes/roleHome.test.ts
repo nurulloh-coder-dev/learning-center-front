@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { FALLBACK_HOME, otherRoleHomes, roleHome } from './roleHome'
+import { extraPanels, FALLBACK_HOME, otherRoleHomes, roleHome } from './roleHome'
 
 describe('roleHome', () => {
     it('har rolga o‘z manzili', () => {
@@ -18,5 +18,12 @@ describe('roleHome', () => {
         const others = otherRoleHomes('ADMINISTRATOR')
         expect(others).not.toContain('/admin')
         expect(others).toEqual(expect.arrayContaining(['/developer', '/teacher', '/student', '/super-admin', FALLBACK_HOME]))
+    })
+
+    // Super admin o'quvchi/o'qituvchi qo'shishi uchun administrator panelini ochadi.
+    it('super admin uchun /admin yo‘naltirilmaydi', () => {
+        expect(extraPanels('SUPER_ADMIN')).toEqual(['/admin'])
+        expect(otherRoleHomes('SUPER_ADMIN')).not.toContain('/admin')
+        expect(extraPanels('TEACHER')).toEqual([])
     })
 })

@@ -8,6 +8,8 @@ export const teacher = {
     'teacher.role': "O'qituvchi",
     'teacher.startLesson': 'Darsni boshlash',
     'teacher.starting': 'Boshlanmoqda…',
+    'teacher.warnNotLessonDay': "Bugun bu guruhning dars kuni emas. Baribir boshlaysizmi?",
+    'teacher.warnAlreadyToday': "Bu guruhda bugun dars allaqachon bo'lgan — ikkinchi dars dars raqamini siljitadi.",
     'teacher.newLesson': 'Yangi dars',
     'teacher.startLessonFor': '{{group}} uchun darsni boshlash',
     'teacher.lessonName': 'Dars nomi (ixtiyoriy)',

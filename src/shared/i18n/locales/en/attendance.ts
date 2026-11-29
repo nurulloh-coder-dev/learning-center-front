@@ -7,6 +7,8 @@ export const attendance: Record<AttendanceKeys, string> = {
     'attendance.student': 'Student',
     'attendance.noStudents': 'No students in this group',
     'attendance.noStudentsHint': 'Add students to the group to start taking attendance.',
+    'attendance.noGroups': 'No groups',
+    'attendance.noGroupsHint': 'Attendance is kept per group — no groups were found yet.',
     'attendance.pastLessons': '{{count}} past lessons',
     'attendance.monthFilter': 'Month',
     'attendance.monthCurrent': 'Current month',

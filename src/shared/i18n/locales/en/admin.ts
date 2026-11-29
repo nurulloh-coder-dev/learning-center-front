@@ -31,6 +31,7 @@ export const admin: Record<AdminKeys, string> = {
         "Student assignment isn't wired up yet — once the endpoint is shared, this becomes a picker.",
     'admin.initialPasswordHint': 'The password is generated automatically and shown once after saving - write it down.',
     'admin.filterStatus': 'Filter by status',
+    'admin.allStatuses': 'All',
     'credentials.eyebrow': 'Sign-in details',
     'credentials.title': 'Write the password down',
     'credentials.warning': 'This password will not be shown again - it is not stored anywhere. Copy it before closing, or pass it to its owner. If it is lost, an administrator issues a new one.',

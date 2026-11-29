@@ -40,10 +40,11 @@ export function EntityListHeader({
                     <Select
                         aria-label={t('admin.filterStatus')}
                         className="w-full sm:w-auto"
-                        options={GROUP_STATUSES.map((status) => ({
-                            value: status,
-                            label: t(`status.${status}`),
-                        }))}
+                        // Bo'sh qiymat — filtrsiz: backend `status` siz hammasini beradi.
+                        options={[
+                            { value: '', label: t('admin.allStatuses') },
+                            ...GROUP_STATUSES.map((status) => ({ value: status, label: t(`status.${status}`) })),
+                        ]}
                         value={statusFilter}
                         onChange={(event) => onStatusChange(event.target.value)}
                     />

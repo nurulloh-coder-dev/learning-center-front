@@ -4,6 +4,7 @@ import { useAuth, useSession } from '@/app/providers/useAuth'
 import { useTheme } from '@/app/providers/useTheme'
 import { errorMessage } from '@/shared/api'
 import { useT } from '@/shared/i18n'
+import { formatAmountInput } from '@/shared/lib'
 import type { GroupLevelDto } from '@/shared/types'
 import { AppShell, BackIcon, Button, ErrorBox, IconButton, Panel } from '@/shared/ui'
 import { GroupLevelFormModal, type GroupLevelFormValues } from '../components/GroupLevelFormModal'
@@ -42,7 +43,7 @@ export function GroupLevelsPage() {
             orderNumber: String(modal.row.orderNumber ?? ''),
             durationInMonths: String(modal.row.durationInMonths ?? ''),
             // Backend hozircha `MonthlyFee` deb bosh harf bilan qaytaradi.
-            monthlyFee: String(modal.row.monthlyFee ?? modal.row.MonthlyFee ?? ''),
+            monthlyFee: formatAmountInput(String(modal.row.monthlyFee ?? modal.row.MonthlyFee ?? '')),
         }
     }, [modal])
 

@@ -70,9 +70,13 @@ export function OrganizationFormModal({
                 </Field>
 
                 <Field label={t('organization.daysBeforeDebt')}>
+                    {/* Backendda `Integer`: chegarasiz maydonga 10 xonali son yozilib,
+                        saqlash xato bilan yiqilardi. 90 kun — amalda yetarli yuqori chegara. */}
                     <Input
                         type="number"
                         min="0"
+                        max="90"
+                        step="1"
                         required
                         value={daysBeforeDebt}
                         onChange={(event) => setDaysBeforeDebt(event.target.value)}

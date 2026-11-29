@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from 'react'
 import { errorMessage } from '@/shared/api'
 import { useT } from '@/shared/i18n'
-import { Button, ErrorBox, Field, Input, Modal } from '@/shared/ui'
+import { formatAmountInput, parseAmountInput } from '@/shared/lib'
+import { AmountInput, Button, ErrorBox, Field, Input, Modal } from '@/shared/ui'
 import { FEATURE_KEYS, type PlanDto, type PlanPayload } from '@/shared/types'
 
 interface PlanFormModalProps {
@@ -26,7 +27,7 @@ export function PlanFormModal({ plan, isSaving, error, onSubmit, onClose }: Plan
     const [code, setCode] = useState(plan?.code ?? '')
     const [name, setName] = useState(plan?.name ?? '')
     const [description, setDescription] = useState(plan?.description ?? '')
-    const [price, setPrice] = useState(String(plan?.price ?? ''))
+    const [price, setPrice] = useState(formatAmountInput(String(plan?.price ?? '')))
     const [currency, setCurrency] = useState(plan?.currency ?? 'UZS')
     const [durationMonths, setDurationMonths] = useState(String(plan?.durationMonths ?? '1'))
     const [sortOrder, setSortOrder] = useState(String(plan?.sortOrder ?? ''))
@@ -41,7 +42,7 @@ export function PlanFormModal({ plan, isSaving, error, onSubmit, onClose }: Plan
             code: code.trim(),
             name: name.trim(),
             description: description.trim() || undefined,
-            price: Number(price),
+            price: parseAmountInput(price),
             currency: currency.trim().toUpperCase(),
             durationMonths: Number(durationMonths),
             sortOrder: toLimit(sortOrder),
@@ -81,13 +82,7 @@ export function PlanFormModal({ plan, isSaving, error, onSubmit, onClose }: Plan
 
                 <div className="grid grid-cols-2 gap-3">
                     <Field label={t('plan.price')}>
-                        <Input
-                            type="number"
-                            min="0"
-                            required
-                            value={price}
-                            onChange={(event) => setPrice(event.target.value)}
-                        />
+                        <AmountInput required value={price} suffix={currency.trim().toUpperCase()} onChange={setPrice} />
                     </Field>
                     <Field label={t('plan.currency')}>
                         <Input
@@ -104,6 +99,8 @@ export function PlanFormModal({ plan, isSaving, error, onSubmit, onClose }: Plan
                         <Input
                             type="number"
                             min="1"
+                            max="60"
+                            step="1"
                             required
                             value={durationMonths}
                             onChange={(event) => setDurationMonths(event.target.value)}

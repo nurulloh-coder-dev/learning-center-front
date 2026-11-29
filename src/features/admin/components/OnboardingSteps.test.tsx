@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderWithProviders } from '@/test/renderWithProviders'
+import type { EntityKey } from '../types'
 import { OnboardingSteps } from './OnboardingSteps'
 
 const mockNavigate = vi.fn()
@@ -14,6 +15,8 @@ vi.mock('react-router-dom', async () => {
     }
 })
 
+const ALL_TABS: EntityKey[] = ['groups', 'lessons', 'students', 'teachers']
+
 describe('OnboardingSteps', () => {
     it('tizim bo‘sh bo‘lganda (barcha sonlar 0) onboarding blokini va 4 ta qadamni ko‘rsatadi', () => {
         const onTabChange = vi.fn()
@@ -24,6 +27,7 @@ describe('OnboardingSteps', () => {
                 teacherCount={0}
                 groupCount={0}
                 studentCount={0}
+                visibleTabs={ALL_TABS}
                 onTabChange={onTabChange}
             />
         )
@@ -44,6 +48,7 @@ describe('OnboardingSteps', () => {
                 teacherCount={0}
                 groupCount={0}
                 studentCount={0}
+                visibleTabs={ALL_TABS}
                 onTabChange={onTabChange}
             />
         )
@@ -65,6 +70,7 @@ describe('OnboardingSteps', () => {
                 teacherCount={0}
                 groupCount={0}
                 studentCount={0}
+                visibleTabs={ALL_TABS}
                 onTabChange={onTabChange}
             />
         )
@@ -91,10 +97,28 @@ describe('OnboardingSteps', () => {
                 teacherCount={3}
                 groupCount={1}
                 studentCount={10}
+                visibleTabs={ALL_TABS}
                 onTabChange={onTabChange}
             />
         )
 
         expect(screen.queryByText(/boshlang‘ich sozlash qadamlari/i)).not.toBeInTheDocument()
+    })
+
+    // Yarim ruxsatli administrator: o'qituvchi qo'shish huquqi yo'q.
+    it('ruxsati yo‘q bo‘lim qadamini ko‘rsatmaydi', () => {
+        renderWithProviders(
+            <OnboardingSteps
+                levelCount={0}
+                teacherCount={0}
+                groupCount={0}
+                studentCount={0}
+                visibleTabs={['groups', 'lessons', 'students']}
+                onTabChange={vi.fn()}
+            />
+        )
+
+        expect(screen.queryByText(/o‘qituvchi qo‘shish/i)).not.toBeInTheDocument()
+        expect(screen.getByText(/o‘quvchi qo‘shish/i)).toBeInTheDocument()
     })
 })

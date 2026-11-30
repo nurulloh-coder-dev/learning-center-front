@@ -38,7 +38,8 @@ export function LeadCard({
             onDragEnd={onDragEnd}
             id={`lead-${lead.id}`}
             className={cn(
-                'cursor-grab scroll-mt-24 rounded-xl border bg-surface-card p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md active:cursor-grabbing',
+                // Soya va "ko'tarilish" yo'q (kartasiz uslub); ramka qoladi — kartochka sudraladi.
+                'cursor-grab scroll-mt-24 rounded-lg border bg-surface-card p-4 transition-colors hover:border-border-strong active:cursor-grabbing',
                 highlighted ? 'border-accent ring-4 ring-accent/40' : 'border-border-base'
             )}
         >

@@ -42,7 +42,8 @@ export function GroupInvoicePanel({
               : null
 
     return (
-        <div className="mt-5 flex flex-wrap items-end gap-2 rounded-lg border border-border-base p-3">
+        // Kartasiz: ramkali quti o'rniga ustidagi chiziq.
+        <div className="mt-6 flex flex-wrap items-end gap-2 border-t border-border-base pt-5">
             <Field label={t('invoice.createForGroup')}>
                 <Select
                     className="sm:w-56"

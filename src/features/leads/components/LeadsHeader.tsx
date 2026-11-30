@@ -1,7 +1,7 @@
 import type { LeadStatus } from '@/shared/types'
 import { LEAD_STATUSES } from '@/shared/types'
 import { useT } from '@/shared/i18n'
-import { Badge, Panel, SearchInput, Select } from '@/shared/ui'
+import { Panel, SearchInput, Select } from '@/shared/ui'
 
 interface LeadsHeaderProps {
     total: number
@@ -23,19 +23,17 @@ export function LeadsHeader({
     return (
         <Panel>
             <div className="flex flex-wrap items-end justify-between gap-4">
+                {/* Kartasiz: rangli belgi va "Jami" qutisi o'rniga oddiy matn. */}
                 <div>
-                    <Badge tone="accent">{t('lead.eyebrow')}</Badge>
-                    <h1 className="mt-3 font-display text-3xl font-semibold text-fg">
-                        {t('lead.title')}
-                    </h1>
+                    <p className="text-xs text-fg-muted">{t('lead.eyebrow')}</p>
+                    <h1 className="mt-1 text-2xl font-semibold tracking-tight text-fg">{t('lead.title')}</h1>
                     <p className="mt-1 text-sm text-fg-muted">{t('lead.description')}</p>
                 </div>
-                <div className="rounded-xl border border-border-base bg-surface-card px-4 py-3 text-right">
-                    <p className="text-xs text-fg-muted">{t('lead.total')}</p>
-                    <p className="font-display text-2xl font-semibold text-fg">{total}</p>
-                </div>
+                <p className="text-sm text-fg-muted">
+                    {t('lead.total')} <span className="text-xl font-bold text-fg tabular-nums">{total}</span>
+                </p>
             </div>
-            <div className="mt-6 flex flex-col gap-2 md:flex-row">
+            <div className="mt-5 flex flex-col gap-2 md:flex-row">
                 <SearchInput
                     aria-label={t('lead.search')}
                     placeholder={t('lead.search')}

@@ -24,10 +24,10 @@ export default function AnalyticsPanel({ token, onOpenSection = () => {} }: Anal
     const payments = useRecentPayments(token)
 
     return (
-        <div className="space-y-5">
+        <div className="space-y-8">
             <AnalyticsStatsRow items={analytics.items} />
 
-            <div className="grid gap-5 lg:grid-cols-3">
+            <div className="grid gap-x-10 gap-y-8 lg:grid-cols-3">
                 <RevenueChartCard
                     className="lg:col-span-2"
                     data={revenue.chartData}
@@ -37,7 +37,7 @@ export default function AnalyticsPanel({ token, onOpenSection = () => {} }: Anal
                 <LeadFunnelCard counts={leads.counts} isLoading={leads.isLoading} hasError={leads.error != null} />
             </div>
 
-            <div className="grid gap-5 lg:grid-cols-3">
+            <div className="grid gap-x-10 gap-y-8 lg:grid-cols-3">
                 <RecentPaymentsCard
                     className="lg:col-span-2"
                     rows={payments.rows}

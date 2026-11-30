@@ -38,7 +38,7 @@ export function QuickLinksCard({ leadCount, branchCount, enrollmentCount, onOpen
 
     return (
         <DashboardCard title={t('analytics.quickLinks')}>
-            <ul className="flex flex-col gap-2">
+            <ul className="flex flex-col">
                 {rows.map((row) => {
                     const content = (
                         <>
@@ -53,12 +53,12 @@ export function QuickLinksCard({ leadCount, branchCount, enrollmentCount, onOpen
                                 <button
                                     type="button"
                                     onClick={row.onClick}
-                                    className="flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-xl border border-border-base px-3 text-left transition-colors hover:border-border-strong hover:bg-surface-hover"
+                                    className="flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-lg px-2 text-left transition-colors hover:bg-surface-hover"
                                 >
                                     {content}
                                 </button>
                             ) : (
-                                <div className="flex min-h-11 items-center gap-3 rounded-xl bg-surface-muted px-3">{content}</div>
+                                <div className="flex min-h-11 items-center gap-3 px-2">{content}</div>
                             )}
                         </li>
                     )

@@ -27,7 +27,7 @@
 	# Ilova yo'llari. `src/app/routes/AppRoutes.tsx` va `roleHome.ts` bilan
 	# BIR XIL bo'lishi shart: bu yerda yo'q yo'l sahifa yangilanganda
 	# landing'ning 404 sahifasiga tushadi.
-	@app path /login /login/* /admin /admin/* /teacher /teacher/* /student /student/* /super-admin /super-admin/* /developer /developer/* /dashboard /dashboard/* /attendance /attendance/* /payments /payments/* /group-levels /group-levels/* /leads /leads/* /settings /settings/* /import /import/* /f/* /assets/* /icons.svg /app-logo.png /app-favicon.png /app-apple-touch-icon.png
+	@app path /login /login/* /admin /admin/* /teacher /teacher/* /student /student/* /super-admin /super-admin/* /developer /developer/* /dashboard /dashboard/* /attendance /attendance/* /payments /payments/* /group-levels /group-levels/* /leads /leads/* /settings /settings/* /import /import/* /f/* /assets/* /icons.svg /app-logo.png /app-favicon.png /app-apple-touch-icon.png /app.webmanifest /sw.js /app-icon-192.png /app-icon-512.png /app-icon-maskable-512.png
 
 	handle @app {
 		root * /srv/app
@@ -40,6 +40,10 @@
 		# keyin ham eski ilovani ko'rib turaveradi.
 		@entry not path /assets/*
 		header @entry Cache-Control "no-cache"
+
+		# Go'ning MIME jadvalida `.webmanifest` yo'q — aks holda octet-stream ketadi.
+		@manifest path /app.webmanifest
+		header @manifest Content-Type "application/manifest+json"
 
 		# SPA fallback: `/admin` ni to'g'ridan-to'g'ri ochganda ham
 		# index.html qaytsin, aks holda 404 bo'ladi.

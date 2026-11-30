@@ -124,6 +124,18 @@ Ikkinchi (landing) xizmat **ochilmaydi**. Ilovaga yangi yo'l qo'shilsa —
 `Caddyfile` dagi `@app` ro'yxatiga ham qo'shiladi, aks holda sahifa
 yangilanganda landing'ning 404 sahifasi chiqadi.
 
+### O'rnatiladigan ilova (PWA)
+
+Manifest bitta — ilovaniki (`public/app.webmanifest`, `start_url: /login`,
+`display: standalone`). Landing ham shunga ishora qiladi, ya'ni `alia.uz`
+dan "O'rnatish" bosilsa ham panel o'rnatiladi va brauzer panelisiz ochiladi.
+Manifest, `sw.js` va `app-icon-*.png` `@app` ro'yxatida turadi.
+
+`public/sw.js` ataylab hech narsani keshlamaydi (`fetch` tinglovchisi yo'q):
+u faqat Android'dagi bildirishnoma va bildirishnoma bosilganda oynani ochish
+uchun. Shuning uchun yangi deploy darhol ko'rinadi, "yangilash" so'rovi kerak
+emas. Kesh qo'shilsa — avval yangilanish oqimini o'ylash kerak.
+
 Railway'da qilinadigan yagona ish: `frontend` → **Settings → Networking →
 Custom Domain** → `alia.uz`. Railway ko'rsatgan DNS yozuvini registratorda
 qo'ying; asosiy domenga CNAME qo'yib bo'lmasa — DNS'ni Cloudflare'ga

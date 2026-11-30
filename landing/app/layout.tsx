@@ -69,7 +69,9 @@ export const metadata: Metadata = {
   publisher: "A.L.I.A",
   category: "Education & Business Management Software",
   applicationName: "A.L.I.A",
-  manifest: "/manifest.webmanifest",
+  // Ilovaning manifesti (ildizdagi `public/app.webmanifest`, Caddy uzatadi): saytdan
+  // "O'rnatish" bosilsa ham ilova — /login — o'rnatiladi, landing emas.
+  manifest: "/app.webmanifest",
   alternates: {
     canonical: "/",
     languages: {

@@ -23,9 +23,6 @@ export const auth = {
     'auth.noSubscription': 'Telefon va parol to‘g‘ri, lekin markazingizda faol obuna yo‘q. Markaz rahbariga yoki ALIA jamoasiga murojaat qiling.',
     'auth.invalidCredentials': "Telefon raqami yoki parol noto'g'ri",
     'auth.roleMissing': "Kirildi, lekin tokendan rolni o'qib bo'lmadi.",
-    'auth.stamp': 'Birinchi semestrdan beri',
-    'auth.quote':
-        "“Har bir kurs, har bir guruh, har bir kichik yutuq — yaxshi registrator daftar yuritganday yozib boriladi.”",
 } as const
 
 export type AuthKeys = keyof typeof auth

@@ -20,7 +20,4 @@ export const auth: Record<AuthKeys, string> = {
     'auth.noSubscription': 'Your phone and password are correct, but your centre has no active subscription. Please contact the centre owner or the ALIA team.',
     'auth.invalidCredentials': 'Invalid phone number or password',
     'auth.roleMissing': "Logged in, but couldn't read your role from the token.",
-    'auth.stamp': 'Est. semester one',
-    'auth.quote':
-        '“A record of every course, every cohort, every quiet bit of progress — kept the way a good registrar keeps a ledger.”',
 }

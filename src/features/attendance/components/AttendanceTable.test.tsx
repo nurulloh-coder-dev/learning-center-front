@@ -35,7 +35,7 @@ describe('AttendanceTable', () => {
         const row = screen.getByRole('row', { name: /aziza karimova/i })
         const cells = within(row).getAllByRole('cell')
 
-        expect(cells[1]).toHaveTextContent('A')
+        expect(cells[1]).toHaveTextContent('−')
     })
 
     it("xaritada bo'lmagan o'quvchining katagi bo'sh qoladi", () => {

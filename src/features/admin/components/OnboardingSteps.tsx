@@ -1,7 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { useT } from '@/shared/i18n'
 import { cn } from '@/shared/lib'
-import { Panel } from '@/shared/ui'
 import type { EntityKey } from '../types'
 
 interface OnboardingStepsProps {
@@ -90,13 +89,14 @@ export function OnboardingSteps({
     const nextIncompleteIndex = steps.findIndex((s) => !s.isCompleted)
 
     return (
-        <Panel className="mb-6 border-brand/30 bg-brand/5 dark:bg-brand/10">
-            <div className="mb-4">
-                <h2 className="font-display text-lg font-semibold text-fg">{t('onboarding.title')}</h2>
-                <p className="mt-1 text-xs text-fg-muted">{t('onboarding.description')}</p>
+        // Kartasiz: rangli quti o'rniga sarlavha va bir qator qadamlar.
+        <section className="mb-6">
+            <div className="mb-2">
+                <h2 className="text-base font-semibold text-fg">{t('onboarding.title')}</h2>
+                <p className="mt-0.5 text-xs text-fg-muted">{t('onboarding.description')}</p>
             </div>
 
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="flex flex-wrap gap-x-2 gap-y-1">
                 {steps.map((step, index) => {
                     const isNext = index === nextIncompleteIndex
 
@@ -106,14 +106,7 @@ export function OnboardingSteps({
                             type="button"
                             onClick={step.onClick}
                             className={cn(
-                                'flex items-center gap-3 rounded-lg border p-3 text-left transition-all cursor-pointer max-sm:min-h-11',
-                                step.isCompleted &&
-                                    'border-border-base/50 bg-surface/50 text-fg-muted hover:bg-surface',
-                                isNext &&
-                                    'border-brand bg-surface font-medium shadow-sm ring-2 ring-brand/30 text-fg hover:border-brand',
-                                !step.isCompleted &&
-                                    !isNext &&
-                                    'border-border-base bg-surface/80 text-fg-muted opacity-75 hover:opacity-100 hover:bg-surface'
+                                'flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-surface-hover max-sm:min-h-11'
                             )}
                         >
                             <span
@@ -147,6 +140,6 @@ export function OnboardingSteps({
                     )
                 })}
             </div>
-        </Panel>
+        </section>
     )
 }

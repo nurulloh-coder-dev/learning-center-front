@@ -136,16 +136,6 @@ export function AttendancePage() {
             toggleTheme={toggleTheme}
             actions={
                 <>
-                    <SegmentedControl<MonthOption>
-                        label={t('attendance.monthFilter')}
-                        value={month}
-                        onChange={setMonth}
-                        options={[
-                            { value: '1', label: t('attendance.monthCurrent') },
-                            { value: '2', label: t('attendance.monthPrevious') },
-                            { value: '3', label: t('attendance.monthTwoAgo') },
-                        ]}
-                    />
                     <Button size="sm" onClick={handleExportCsv} disabled={isLoading || students.length === 0}>
                         {t('common.exportCsv')}
                     </Button>
@@ -159,16 +149,29 @@ export function AttendancePage() {
                 </>
             }
         >
-            {/* Sahifa ichida, sarlavhada emas: u yerda joy yo'q — profil ikkinchi qatorga tushardi. */}
-            {!activeLesson && groupOptions.options.length > 0 && (
-                <Select
-                    aria-label={t('attendance.groupLabel')}
-                    className="mb-4 w-full sm:w-72"
-                    options={groupOptions.options}
-                    value={groupId}
-                    onChange={(event) => handleGroupChange(event.target.value)}
+            {/* Filtrlar sahifa ichida, sarlavhada emas: u yerda joy yo'q — profil
+                ikkinchi qatorga tushardi. */}
+            <div className="mb-4 flex flex-wrap items-center gap-3">
+                {!activeLesson && groupOptions.options.length > 0 && (
+                    <Select
+                        aria-label={t('attendance.groupLabel')}
+                        className="w-full sm:w-72"
+                        options={groupOptions.options}
+                        value={groupId}
+                        onChange={(event) => handleGroupChange(event.target.value)}
+                    />
+                )}
+                <SegmentedControl<MonthOption>
+                    label={t('attendance.monthFilter')}
+                    value={month}
+                    onChange={setMonth}
+                    options={[
+                        { value: '1', label: t('attendance.monthCurrent') },
+                        { value: '2', label: t('attendance.monthPrevious') },
+                        { value: '3', label: t('attendance.monthTwoAgo') },
+                    ]}
                 />
-            )}
+            </div>
 
             {failure && (
                 <div className="mb-5">

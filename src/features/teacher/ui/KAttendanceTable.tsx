@@ -1,7 +1,7 @@
-import { useT, type TranslationKey } from '@/shared/i18n'
+import { useT } from '@/shared/i18n'
 import { cn, formatDayMonth } from '@/shared/lib'
-import { STATUS_TONE } from '@/shared/lib/attendanceStatus'
-import type { AttendanceStatus, StudentDto } from '@/shared/types'
+import { STATUS_SYMBOL_KEY, STATUS_TONE } from '@/shared/lib/attendanceStatus'
+import type { StudentDto } from '@/shared/types'
 import { Avatar, type PastLessonColumn } from '@/shared/ui'
 import { badgeToneClasses } from '@/shared/ui/badgeClasses'
 import { attendanceSummary } from '../lib/attendanceSummary'
@@ -11,13 +11,6 @@ interface KAttendanceTableProps {
     students: StudentDto[]
     pastColumns: PastLessonColumn[]
     onSelectStudent: (student: StudentDto) => void
-}
-
-/** Davomat ekranidagi belgilar bilan bir xil (+ / − / S) — o'qituvchi ikki xil belgini o'rganmasin. */
-const SYMBOL_KEY: Record<AttendanceStatus, TranslationKey> = {
-    PRESENT: 'attendance.presentSymbol',
-    ABSENT: 'attendance.absentSymbol',
-    EXCUSED: 'attendance.excusedSymbol',
 }
 
 /** 80% dan yuqori — yaxshi, 50% dan past — e'tibor kerak. */
@@ -85,7 +78,7 @@ export function KAttendanceTable({ students, pastColumns, onSelectStudent }: KAt
                                                         badgeToneClasses[STATUS_TONE[entry.status]]
                                                     )}
                                                 >
-                                                    {t(SYMBOL_KEY[entry.status])}
+                                                    {t(STATUS_SYMBOL_KEY[entry.status])}
                                                 </span>
                                             )}
                                         </td>

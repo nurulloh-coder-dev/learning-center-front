@@ -39,6 +39,9 @@ Manba fayllar: `app/components/dashboard/{styles.ts, DashboardClient, Sidebar, N
 | Izoh | 12–14px, slate-500 (dark: slate-400) |
 
 ### Ierarxiya (bizda — kartasiz)
+Boshqa ekranlar ham shu uslubga o'tkazilmoqda: umumiy `Panel`, `StatCard`,
+`EmptyState` va jadval klasslari kartasiz (`docs/styling.md`).
+
 Kompasdagi kartalar olib tashlandi (foydalanuvchi qarori: "kartalar kerak emas,
 oddiy bo'lsin"). Bo'limlar faqat bo'sh joy va ingichka chiziq bilan ajraladi:
 1. Salom qatori, guruh tanlash ("pill"; guruh bitta bo'lsa chiqmaydi), chiziq.

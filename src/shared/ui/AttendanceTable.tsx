@@ -3,7 +3,7 @@ import { Avatar } from './Avatar'
 import { DotBadge } from './Badge'
 import { cn, formatDayMonth } from '@/shared/lib'
 import type { AttendanceStatus, StatusReasonDto, StudentDto } from '@/shared/types'
-import { STATUS_TONE } from '@/shared/lib/attendanceStatus'
+import { STATUS_SYMBOL_KEY, STATUS_TONE } from '@/shared/lib/attendanceStatus'
 import { AttendanceCell } from './AttendanceCell'
 
 export interface PastLessonColumn {
@@ -79,11 +79,12 @@ export function AttendanceTable({
     const emptyColumnKeys = Array.from({ length: emptyColumnsCount }, (_, index) => `empty-${index}`)
 
     return (
-        <div className="overflow-x-auto rounded-lg border border-border-base bg-surface-card">
+        // Kartasiz: tashqi ramka yo'q, qatorlar orasidagi chiziq qoladi.
+        <div className="overflow-x-auto">
             <table className="min-w-full border-collapse text-sm">
                 <thead>
                     <tr>
-                        <th className="text-xs sticky left-0 z-20 border-b border-border-base bg-surface px-4 py-2 text-left whitespace-nowrap text-fg-faint">
+                        <th className="text-xs sticky left-0 z-20 border-b border-border-base bg-surface py-2 pr-3 text-left whitespace-nowrap text-fg-faint">
                             {t('attendance.student')}
                         </th>
                         {pastColumns.map((column) => {
@@ -146,7 +147,7 @@ export function AttendanceTable({
                 <tbody>
                     {students.map((student, index) => (
                         <tr key={student.id} className="group hover:bg-surface-hover">
-                            <td className="sticky left-0 z-10 border-b border-border-base bg-surface-card px-4 py-2.5 max-sm:py-3 whitespace-nowrap group-hover:bg-surface-hover">
+                            <td className="sticky left-0 z-10 border-b border-border-base bg-surface py-2.5 pr-3 max-sm:py-3 whitespace-nowrap group-hover:bg-surface-hover">
                                 <div className="flex items-center gap-2.5">
                                     <span className="w-5 shrink-0 font-mono text-xs font-bold tabular-nums text-accent-fg">
                                         {index + 1}
@@ -204,7 +205,7 @@ export function AttendanceTable({
                                             "kelmadi" bilan chalkashmasligi kerak. */}
                                         {entry && (
                                             <DotBadge tone={STATUS_TONE[entry.status]} title={entry.reason}>
-                                                {entry.status.charAt(0)}
+                                                {t(STATUS_SYMBOL_KEY[entry.status])}
                                             </DotBadge>
                                         )}
                                     </td>

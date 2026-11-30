@@ -41,6 +41,12 @@ uni yuqoridagidek qo'shing.
 
 Nurulloh ikki namuna tanladi: **light — "ERP" uslubi**, **dark — "PulseBoard"**.
 
+
+**Kartasiz uslub (2026-11-30).** Sahifalarda karta yo'q: `Panel` — ramkasiz bo'lim
+(ustida yupqa chiziq, birinchisida yo'q), `StatCard` va admin `StatsRow` — ramkasiz
+raqamlar qatori, `EmptyState` — faqat matn, jadvallar sahifa fonida, qatorlar
+orasida chiziq. Andoza — `src/features/teacher/DESIGN.md` ("Ierarxiya").
+Ramka faqat bosiladigan narsada qoladi (tugma, input, oyna, lid kartochkasi).
 - **Light:** och kulrang-ko'k fon `#eef2f7`, oq kartalar, bitta ko'k aksent
   `#2563eb`. Chap menyu ham oq (`--sidebar`), faol band — to'liq ko'k kapsula.
 - **Dark:** chuqur navy fon `#070b16`, karta `#0d1426`, chegaralar ko'rinadigan

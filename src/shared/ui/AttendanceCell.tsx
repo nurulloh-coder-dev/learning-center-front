@@ -4,7 +4,7 @@ import { useT } from '@/shared/i18n'
 import { cn } from '@/shared/lib'
 import { Button } from './Button'
 import type { AttendanceStatus } from '@/shared/types'
-import { STATUS_SQUARE } from '../lib/attendanceStatus'
+import { STATUS_SQUARE, STATUS_SYMBOL_KEY } from '../lib/attendanceStatus'
 
 interface AttendanceCellProps {
     studentName: string
@@ -89,7 +89,7 @@ export function AttendanceCell({ studentName, status, reason, onChange }: Attend
                     STATUS_SQUARE[status]
                 )}
             >
-                {t(`attendance.${status}`).charAt(0)}
+                {t(STATUS_SYMBOL_KEY[status])}
             </button>
 
             {/* Burchakdagi tugma — sababli qilish */}

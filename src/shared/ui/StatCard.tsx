@@ -27,8 +27,9 @@ export function StatCard({ label, value, icon, hint, muted = false }: StatCardPr
     return (
         <div
             className={cn(
-                // Kompas KPI kartasi: bitta o'lcham (padding 20px); `compact` endi faqat moslik uchun.
-                'flex items-start justify-between gap-3 rounded-2xl border border-border-base bg-surface-card/90 p-5'
+                // Kartasiz: ramka va fon yo'q — raqamlar qatori sahifaning o'zida turadi.
+                // `compact` endi faqat moslik uchun.
+                'flex items-start justify-between gap-3'
             )}
         >
             <div className="min-w-0">

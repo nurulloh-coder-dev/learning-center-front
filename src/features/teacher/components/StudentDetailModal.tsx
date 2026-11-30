@@ -1,7 +1,9 @@
 import { useT } from '@/shared/i18n'
+import { cn } from '@/shared/lib'
 import { Avatar, Button, Modal } from '@/shared/ui'
 import type { TranslationKey } from '@/shared/i18n'
 import type { StudentDto } from '@/shared/types'
+import type { AttendanceSummary } from '../lib/attendanceSummary'
 
 const ROWS: { labelKey: TranslationKey; get: (student: StudentDto) => string | undefined }[] = [
     { labelKey: 'field.phone', get: (student) => student.userDto?.phone },
@@ -9,30 +11,48 @@ const ROWS: { labelKey: TranslationKey; get: (student: StudentDto) => string | u
     { labelKey: 'field.parentPhone', get: (student) => student.parentPhone },
 ]
 
-export function StudentDetailModal({ student, onClose }: { student: StudentDto; onClose: () => void }) {
+interface StudentDetailModalProps {
+    student: StudentDto
+    /** Shu oydagi davomat — jadvaldagi foiz qayerdan kelganini ko'rsatadi. */
+    summary?: AttendanceSummary
+    onClose: () => void
+}
+
+export function StudentDetailModal({ student, summary, onClose }: StudentDetailModalProps) {
     const { t } = useT()
+    const counts = summary && [
+        { label: t('attendance.PRESENT'), value: summary.present, tone: 'text-success-fg' },
+        { label: t('attendance.ABSENT'), value: summary.absent, tone: 'text-danger-fg' },
+        { label: t('attendance.EXCUSED'), value: summary.excused, tone: 'text-fg' },
+    ]
 
     return (
         <Modal
             title={
                 <span className="flex items-center gap-3">
-                    <Avatar name={student.userDto?.fullName} src={student.userDto?.imageUrl} size="lg" />
+                    <Avatar name={student.userDto?.fullName} src={student.userDto?.imageUrl} size="lg" colorful />
                     <span className="min-w-0 truncate">{student.userDto?.fullName || '—'}</span>
                 </span>
             }
             onClose={onClose}
             footer={<Button onClick={onClose}>{t('common.close')}</Button>}
         >
-            <dl className="divide-y divide-border-base rounded-lg border border-border-base bg-surface p-2 sm:p-3">
+            {counts && summary?.rate != null && (
+                <div className="mb-5 grid grid-cols-3 gap-3">
+                    {counts.map((count) => (
+                        <div key={count.label} className="rounded-xl bg-surface-muted px-3 py-2.5">
+                            <p className="text-xs text-fg-muted">{count.label}</p>
+                            <p className={cn('mt-0.5 text-lg font-semibold tabular-nums', count.tone)}>{count.value}</p>
+                        </div>
+                    ))}
+                </div>
+            )}
+
+            <dl className="divide-y divide-border-base">
                 {ROWS.map((row) => (
-                    <div
-                        key={row.labelKey}
-                        className="flex flex-col gap-1 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:py-3 text-sm"
-                    >
-                        <dt className="text-xs font-semibold text-fg-faint">
-                            {t(row.labelKey)}
-                        </dt>
-                        <dd className="font-medium text-fg break-all sm:truncate">{row.get(student) || '—'}</dd>
+                    <div key={row.labelKey} className="flex items-center justify-between gap-3 py-3 text-sm">
+                        <dt className="text-fg-muted">{t(row.labelKey)}</dt>
+                        <dd className="truncate font-medium text-fg tabular-nums">{row.get(student) || '—'}</dd>
                     </div>
                 ))}
             </dl>

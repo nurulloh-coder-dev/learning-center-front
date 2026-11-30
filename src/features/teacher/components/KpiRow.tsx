@@ -1,37 +1,7 @@
 import { useT } from '@/shared/i18n'
 import { StatCard } from '@/shared/ui'
-import type { TranslationKey } from '@/shared/i18n'
 import type { GroupStatsDto } from '@/shared/types'
-
-interface Kpi {
-    labelKey: TranslationKey
-    value: (stats: GroupStatsDto) => number | undefined
-}
-
-const KPIS: Kpi[] = [
-    { labelKey: 'kpi.total', value: (s) => s.totalStudents },
-    { labelKey: 'kpi.active', value: (s) => s.activeStudents },
-    { labelKey: 'kpi.new', value: (s) => s.newStudents },
-    { labelKey: 'kpi.lost', value: (s) => s.lostStudents },
-    {
-        labelKey: 'kpi.potentialFail',
-        value: (s) => s.potentialFailStudents,
-    },
-]
-
-/**
- * Qizil va qora ro'yxat ALOHIDA turadi, chunki ular hali hisoblanmaydi:
- * backend so'rovida ikkalasi ham `CAST(0 AS BIGINT)`. Birinchisi uy
- * vazifasi imkoniyatini, ikkinchisi bloklangan o'quvchi statusini kutyapti.
- *
- * Ularni qolganlari bilan birga "0" qilib ko'rsatish yaramaydi: o'qituvchi
- * "muammoli o'quvchi yo'q" deb tushunadi, holbuki hech kim sanamagan.
- * Shuning uchun raqam o'rnida "—" va "endpoint yo'q" belgisi turadi.
- */
-const PENDING_KPIS: { labelKey: TranslationKey }[] = [
-    { labelKey: 'kpi.redList' },
-    { labelKey: 'kpi.blackList' },
-]
+import { KPIS, PENDING_KPIS } from '../lib/kpis'
 
 function KpiCard({ label, value }: { label: string; value: number | undefined }) {
     return <StatCard compact label={label} value={value ?? '—'} muted={value === undefined} />

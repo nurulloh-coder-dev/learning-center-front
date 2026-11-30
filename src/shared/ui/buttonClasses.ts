@@ -10,12 +10,14 @@ export const buttonVariantClasses: Record<ButtonVariant, string> = {
     // chegarali kapsula. Ilgari binafsha gradient edi va asosiy tugma bilan
     // yonma-yon turganda qaysi biri muhimligi bilinmasdi.
     purple: 'rounded-lg border border-accent/40 bg-surface-card text-accent-fg font-medium hover:bg-accent-soft',
-    secondary: 'rounded-lg border border-border-base bg-surface-card text-fg font-medium hover:border-border-strong hover:bg-surface-hover',
+    // Kompas: border slate-300 (border-strong), 14px/500 (DESIGN.md → Zichlik).
+    secondary: 'rounded-lg border border-border-strong bg-surface-card text-fg font-medium hover:bg-surface-hover',
     ghost: 'rounded-lg border border-transparent text-fg-muted hover:bg-surface-hover hover:text-fg',
     danger: 'rounded-lg border border-danger-soft bg-danger-soft text-danger-fg hover:bg-danger hover:text-white',
 }
 
 export const buttonSizeClasses: Record<ButtonSize, string> = {
-    sm: 'min-h-9 max-sm:min-h-11 px-3.5 text-xs',
-    md: 'min-h-11 px-5 text-sm',
+    // Kompas: ≈36px, 14px matn. Telefonda 44px qoladi — barmoq uchun eng kam o'lcham.
+    sm: 'min-h-9 max-sm:min-h-11 px-3.5 text-sm',
+    md: 'min-h-9 max-sm:min-h-11 px-4 text-sm',
 }

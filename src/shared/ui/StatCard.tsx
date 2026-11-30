@@ -23,20 +23,19 @@ interface StatCardProps {
  * yozuvi. Ikonka o'ngda — chapda bo'lsa raqamni o'ngga surib, tor
  * kartada pul summasi sig'masdi.
  */
-export function StatCard({ label, value, icon, hint, muted = false, compact = false }: StatCardProps) {
+export function StatCard({ label, value, icon, hint, muted = false }: StatCardProps) {
     return (
         <div
             className={cn(
-                'flex items-start justify-between gap-3 rounded-xl border border-border-base bg-surface-card',
-                compact ? 'p-3.5' : 'p-4 sm:p-5'
+                // Kompas KPI kartasi: bitta o'lcham (padding 20px); `compact` endi faqat moslik uchun.
+                'flex items-start justify-between gap-3 rounded-2xl border border-border-base bg-surface-card/90 p-5'
             )}
         >
             <div className="min-w-0">
                 <div className="truncate text-sm text-fg-muted">{label}</div>
                 <div
                     className={cn(
-                        'mt-1 font-display font-semibold tracking-tight tabular-nums',
-                        compact ? 'text-xl' : 'text-2xl',
+                        'mt-2 text-2xl font-bold tracking-tight tabular-nums',
                         muted ? 'text-fg-faint' : 'text-fg'
                     )}
                 >

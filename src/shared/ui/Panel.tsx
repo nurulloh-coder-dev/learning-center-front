@@ -6,9 +6,8 @@ export function Panel({ children, className }: { children: ReactNode; className?
     return (
         <section
             className={cn(
-                // To'liq rangli karta + ingichka qirra (2026-10 palitra): light'da och
-                // fonda oq, dark'da navy fonda biroz ochroq — shishasiz, sokin.
-                'rounded-xl border border-border-base bg-surface-card p-5 sm:p-6',
+                // Kompas kartasi (DESIGN.md): radius 16px, padding 24px, yupqa qirra.
+                'rounded-2xl border border-border-base bg-surface-card/90 p-6',
                 className
             )}
         >

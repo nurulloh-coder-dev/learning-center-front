@@ -9,6 +9,7 @@ export const common = {
     'common.saving': 'Saqlanmoqda…',
     'common.cancel': 'Bekor qilish',
     'common.print': 'Chop etish',
+    'shell.eyebrow': 'Boshqaruv paneli',
     'common.close': 'Yopish',
     'common.edit': 'Tahrirlash',
     'common.delete': "O'chirish",

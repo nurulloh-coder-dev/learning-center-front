@@ -75,13 +75,13 @@ export function Modal({ eyebrow, title, onClose, children, footer, maxWidth = 'm
             <div
                 role="dialog"
                 aria-modal="true"
-                className={`max-h-[88vh] w-full ${maxWidth} overflow-y-auto rounded-xl border border-border-base bg-surface-card/88 p-5 sm:p-7 shadow-[var(--shadow-pop)] backdrop-blur-xl`}
+                className={`max-h-[88vh] w-full ${maxWidth} overflow-y-auto rounded-2xl border border-border-base bg-surface-card p-6 shadow-2xl`}
                 onClick={(event) => event.stopPropagation()}
             >
-                <div className="mb-4 flex items-start justify-between gap-3">
+                <div className="mb-5 flex items-start justify-between gap-3">
                     <div className="min-w-0">
                         {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-                        <h2 className="mt-1 font-display text-xl font-semibold text-fg">{title}</h2>
+                        <h2 className="mt-1 text-lg font-semibold text-fg">{title}</h2>
                     </div>
                     {/* Fon bilan bir xil: qoralama bo'lsa avval so'raydi. */}
                     <IconButton label={t('common.close')} onClick={dismiss} className="-mt-1 -mr-2 shrink-0">

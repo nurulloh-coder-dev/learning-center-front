@@ -4,8 +4,10 @@ import { cn } from '@/shared/lib'
 import { AppSidebar } from './AppSidebar'
 import { Brand } from './Brand'
 import { MenuIcon } from './icons'
+import { LocaleSwitch } from './LocaleSwitch'
 import { AppNavContext, type NavSection } from './navTypes'
 import { ProfileMenu } from './ProfileMenu'
+import { ThemeToggle } from './ThemeToggle'
 
 interface AppShellProps {
     subtitle: string
@@ -27,6 +29,8 @@ interface AppShellProps {
     nav?: NavSection[]
     /** `main` uchun qo'shimcha klasslar (fon gradienti va h.k.). */
     mainClassName?: string
+    /** Chap menyu ostidagi kartochka (telefonda drawer ichida ham). */
+    sidebarFooter?: ReactNode
     children: ReactNode
 }
 
@@ -48,6 +52,7 @@ export function AppShell({
     secondary,
     nav,
     mainClassName,
+    sidebarFooter,
     children,
 }: AppShellProps) {
     const { t } = useT()
@@ -66,10 +71,12 @@ export function AppShell({
     const hasSidebar = sections.length > 0
 
     return (
+        // Fon bir tekis: kartasiz sahifada rangli dog'lar jadvalning yopishqoq
+        // ustuni ostidan alohida to'rtburchak bo'lib ko'rinardi.
         <div className="flex min-h-screen bg-surface">
             {hasSidebar && (
-                <aside className="sticky top-0 hidden h-screen w-64 shrink-0 border-r border-border-base bg-sidebar/70 backdrop-blur-xl lg:block">
-                    <AppSidebar sections={sections} />
+                <aside className="sticky top-0 hidden h-screen w-70 shrink-0 border-r border-border-base bg-sidebar/70 backdrop-blur-xl lg:block">
+                    <AppSidebar sections={sections} footer={sidebarFooter} />
                 </aside>
             )}
 
@@ -82,7 +89,11 @@ export function AppShell({
                         className="absolute inset-0 cursor-default bg-black/45"
                     />
                     <aside className="absolute inset-y-0 left-0 w-72 max-w-[85vw] bg-sidebar shadow-[var(--shadow-pop)]">
-                        <AppSidebar sections={sections} onNavigate={() => setDrawerOpen(false)} />
+                        <AppSidebar
+                            sections={sections}
+                            footer={sidebarFooter}
+                            onNavigate={() => setDrawerOpen(false)}
+                        />
                     </aside>
                 </div>
             )}
@@ -90,7 +101,7 @@ export function AppShell({
             {/* `min-w-0` shart: busiz keng jadval flex elementni cho'zib yuboradi */}
             <div className="flex min-w-0 flex-1 flex-col">
                 <header className="sticky top-0 z-30 border-b border-border-base bg-surface-card/80 backdrop-blur-xl">
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 px-4 py-3 sm:px-8">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 px-4 py-3 sm:px-7 sm:py-4 lg:px-10">
                         <div className="flex min-w-0 items-center gap-3">
                             {hasSidebar && (
                                 <button
@@ -107,7 +118,11 @@ export function AppShell({
                             {/* Kompyuterda logotip chap menyuda — tepada takrorlanmaydi */}
                             {!hasSidebar && <Brand />}
                             {!hasSidebar && <span aria-hidden="true" className="h-5 w-px bg-border-base" />}
-                            <span className="truncate font-display text-lg font-bold text-fg">{subtitle}</span>
+                            <div className="min-w-0">
+                                {/* Kompas: kichik ustki yozuv + katta sarlavha. */}
+                                <p className="hidden text-xs tracking-wide text-fg-muted uppercase sm:block">{t('shell.eyebrow')}</p>
+                                <p className="truncate text-lg font-semibold tracking-tight text-fg sm:text-2xl">{subtitle}</p>
+                            </div>
                         </div>
 
                         {actions && (
@@ -116,16 +131,21 @@ export function AppShell({
                             </div>
                         )}
 
-                        {/* Tugmalar bo'lsa kompyuterda o'ngga ular suriladi, profil yonida turadi */}
-                        <div className={cn('ml-auto flex shrink-0 items-center gap-1.5', actions != null && 'lg:ml-0')}>
-                            <ProfileMenu token={token} theme={theme} toggleTheme={toggleTheme} onSignOut={onSignOut} />
+                        {/* Kompasdagidek: til, tema, profil. Telefonda til profil
+                            menyusiga o'tadi — sarlavhaga joy qolsin. */}
+                        <div className={cn('ml-auto flex shrink-0 items-center gap-2', actions != null && 'lg:ml-0')}>
+                            <div className="hidden sm:block">
+                                <LocaleSwitch />
+                            </div>
+                            {toggleTheme && <ThemeToggle theme={theme} toggleTheme={toggleTheme} />}
+                            <ProfileMenu token={token} onSignOut={onSignOut} />
                         </div>
                     </div>
 
-                    {secondary && <div className="px-4 pb-2.5 sm:px-8">{secondary}</div>}
+                    {secondary && <div className="px-4 pb-2.5 sm:px-7 lg:px-10">{secondary}</div>}
                 </header>
 
-                <main className={cn('flex-1 bg-surface px-4 py-6 pb-16 sm:px-8', mainClassName)}>{children}</main>
+                <main className={cn('flex-1 p-4 pb-16 sm:p-7 lg:p-10', mainClassName)}>{children}</main>
             </div>
         </div>
     )

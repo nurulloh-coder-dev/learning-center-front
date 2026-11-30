@@ -3,21 +3,17 @@ import { useNavigate } from "react-router-dom";
 import { useAuth, useSession } from "@/app/providers/useAuth";
 import { useTheme } from "@/app/providers/useTheme";
 import { errorMessage } from "@/shared/api";
-import { useAttendanceRecords } from "@/shared/hooks";
+import { useAttendanceRecords, useMe } from "@/shared/hooks";
 import { useT } from "@/shared/i18n";
-import {
-  AppShell,
-  AttendanceTable,
-  Button,
-  EmptyState,
-  ErrorBox,
-  type PastLessonColumn,
-} from "@/shared/ui";
-import { GroupSidebar, GroupTabs } from "../components/GroupTabs";
-import { KpiRow } from "../components/KpiRow";
+import { AppShell, ErrorBox, type PastLessonColumn } from "@/shared/ui";
 import { useGroupStats } from "../hooks/useGroupStats";
-import { LessonBanner } from "../components/LessonBanner";
-import { LessonStrip } from "../components/LessonStrip";
+import { useTodayLessons } from "../hooks/useTodayLessons";
+import { attendanceSummary } from "../lib/attendanceSummary";
+import { KAttendanceTable } from "../ui/KAttendanceTable";
+import { KGroupList } from "../ui/KGroupList";
+import { KLessonHero } from "../ui/KLessonHero";
+import { KStatsSection } from "../ui/KStatsSection";
+import { KTodayLessons } from "../ui/KTodayLessons";
 import { StartLessonModal } from "../components/StartLessonModal";
 import { StudentDetailModal } from "../components/StudentDetailModal";
 import {
@@ -48,12 +44,18 @@ export function TeacherDashboardPage() {
   );
   const [isLessonModalOpen, setIsLessonModalOpen] = useState(false);
 
+  const { data: me } = useMe(session.token);
   const groupsQuery = useTeacherGroups(session.token);
   const allGroups = useMemo(() => groupsQuery.data ?? [], [groupsQuery.data]);
+  // Bir render ichida bitta "hozir" — karta va hisob bir vaqtga qarasin.
+  const now = new Date();
+  const todayLessons = useTodayLessons(session.token, allGroups, now);
 
+  // Guruh bitta bo'lsa tanlash qatori ortiqcha — nomi pastda sarlavhada bor.
+  const showGroupPicker = allGroups.length > 1;
   // Filtr faqat backend `dayType` bergandagina foydali — aks holda u
   // hamma guruhni yashirib qo'yardi, shuning uchun umuman ko'rsatilmaydi.
-  const showDayFilter = canFilterByDayType(allGroups);
+  const showDayFilter = showGroupPicker && canFilterByDayType(allGroups);
 
   const visibleGroups = useMemo(
     () =>
@@ -112,108 +114,94 @@ export function TeacherDashboardPage() {
   const isLoading = groupsQuery.isLoading || groupInfoQuery.isLoading;
   const loadError = groupsQuery.error ?? groupInfoQuery.error;
 
+  const emptyTitle = !group
+    ? allGroups.length === 0
+      ? t("teacher.noGroups")
+      : t("teacher.noGroupSelected")
+    : t("teacher.noStudents");
+  const emptyHint = !group
+    ? allGroups.length === 0
+      ? t("teacher.noGroupsHint")
+      : t("teacher.pickGroup")
+    : undefined;
+
   return (
     <AppShell
-      subtitle={t("teacher.role")}
+      subtitle={t("nav.home")}
       onSignOut={signOut}
       token={session.token}
       theme={theme}
       toggleTheme={toggleTheme}
-      actions={
-        <>
-          <Button variant="purple" size="sm" onClick={openAttendance}>
-            {t("attendance.title")}
-          </Button>
-          <Button
-            variant="brand"
-            size="sm"
-            disabled={!selectedGroupId}
-            onClick={() => setIsLessonModalOpen(true)}
-          >
-            ▶ {t("teacher.startLesson")}
-          </Button>
-        </>
+      sidebarFooter={
+        <KTodayLessons
+          lessons={todayLessons}
+          selectedId={selectedGroupId}
+          now={now}
+          onSelect={switchGroup}
+        />
       }
     >
-      <KpiRow stats={stats} />
+      {/* Kartasiz: bo'limlar faqat bo'sh joy va ingichka chiziq bilan
+          ajraladi. Tartib — o'qituvchining ish ketma-ketligi: guruhni tanla,
+          darsni boshla, ro'yxatga qara. */}
+      {me?.fullName && (
+        <p className="mb-4 text-sm text-fg-muted">
+          {t("teacher.welcome", { name: me.fullName })}
+        </p>
+      )}
 
-      {/* Tor ekranda tasma, kengida chap ustun — administrator va
-                super-admin panellaridagi bilan bir xil tuzilma. */}
-      <GroupTabs
-        groups={visibleGroups}
-        selectedId={selectedGroupId}
-        onSelect={switchGroup}
-        dayFilter={showDayFilter ? dayFilter : undefined}
-        onDayFilterChange={showDayFilter ? setDayFilter : undefined}
+      {showGroupPicker && (
+        <>
+          <KGroupList
+            groups={visibleGroups}
+            selectedId={selectedGroupId}
+            onSelect={switchGroup}
+            dayFilter={showDayFilter ? dayFilter : undefined}
+            onDayFilterChange={showDayFilter ? setDayFilter : undefined}
+          />
+          <div className="my-6 border-t border-border-base" />
+        </>
+      )}
+
+      <KLessonHero
+        group={group}
+        activeLesson={activeLesson}
+        canStart={Boolean(selectedGroupId)}
+        onStart={() => setIsLessonModalOpen(true)}
+        onOpenAttendance={openAttendance}
       />
 
-      <div className="flex gap-6">
-        <GroupSidebar
-          groups={visibleGroups}
-          selectedId={selectedGroupId}
-          onSelect={switchGroup}
-          dayFilter={showDayFilter ? dayFilter : undefined}
-          onDayFilterChange={showDayFilter ? setDayFilter : undefined}
-        />
+      <section className="mt-8 mb-10 min-w-0">
+        {/* Ro'yxat bo'sh bo'lsa sarlavha ham kerak emas — pastdagi matn yetarli. */}
+        {students.length > 0 && (
+          <h3 className="mb-2 text-sm font-semibold text-fg">
+            {t("teacher.studentsCount", { count: students.length })}
+          </h3>
+        )}
+        {isLoading && (
+          <p className="text-sm text-fg-muted">{t("teacher.loadingGroup")}</p>
+        )}
+        {loadError && (
+          <ErrorBox>
+            {t("teacher.loadFailed", { message: errorMessage(loadError) })}
+          </ErrorBox>
+        )}
+        {!isLoading && !loadError && group && students.length > 0 && (
+          <KAttendanceTable
+            students={students}
+            pastColumns={pastColumns}
+            onSelectStudent={setSelectedStudent}
+          />
+        )}
+        {!isLoading && !loadError && (!group || students.length === 0) && (
+          <div className="py-2">
+            <p className="text-sm font-medium text-fg">{emptyTitle}</p>
+            {emptyHint && <p className="mt-1 text-sm text-fg-muted">{emptyHint}</p>}
+          </div>
+        )}
+      </section>
 
-        <div className="min-w-0 flex-1">
-          <LessonStrip group={group} />
-
-          {activeLesson && (
-            <LessonBanner
-              lesson={activeLesson}
-              onMarkAttendance={openAttendance}
-            />
-          )}
-
-          {isLoading && (
-            <p className="font-mono text-sm text-fg-faint">
-              {t("teacher.loadingGroup")}
-            </p>
-          )}
-
-          {loadError && (
-            <div className="mb-5">
-              <ErrorBox>
-                {t("teacher.loadFailed", { message: errorMessage(loadError) })}
-              </ErrorBox>
-            </div>
-          )}
-
-          {!isLoading && !loadError && group && students.length > 0 && (
-            <section>
-              <h2 className="mb-3 font-display text-lg font-semibold text-fg">
-                {t("teacher.studentsCount", { count: students.length })}
-              </h2>
-              <AttendanceTable
-                students={students}
-                pastColumns={pastColumns}
-                plannedLessonCount={group.level?.lessonCount}
-                onSelectStudent={setSelectedStudent}
-              />
-            </section>
-          )}
-
-          {!isLoading && !loadError && group && students.length === 0 && (
-            <EmptyState title={t("teacher.noStudents")} />
-          )}
-
-          {!isLoading && !loadError && !group && (
-            <EmptyState
-              title={
-                allGroups.length === 0
-                  ? t("teacher.noGroups")
-                  : t("teacher.noGroupSelected")
-              }
-              description={
-                allGroups.length === 0
-                  ? t("teacher.noGroupsHint")
-                  : t("teacher.pickGroup")
-              }
-            />
-          )}
-        </div>
-      </div>
+      <KStatsSection stats={stats} />
 
       {isLessonModalOpen && (
         <StartLessonModal
@@ -235,6 +223,7 @@ export function TeacherDashboardPage() {
       {selectedStudent && (
         <StudentDetailModal
           student={selectedStudent}
+          summary={attendanceSummary(selectedStudent.id, pastColumns)}
           onClose={() => setSelectedStudent(null)}
         />
       )}

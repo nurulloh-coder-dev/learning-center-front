@@ -6,6 +6,7 @@ export const common: Record<CommonKeys, string> = {
     'common.saving': 'Сохранение…',
     'common.cancel': 'Отмена',
     'common.print': 'Печать',
+    'shell.eyebrow': 'Панель управления',
     'common.close': 'Закрыть',
     'common.edit': 'Изменить',
     'common.delete': 'Удалить',

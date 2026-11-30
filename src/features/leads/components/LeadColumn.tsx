@@ -54,11 +54,12 @@ export function LeadColumn({
 
     return (
         <section
-            className="flex flex-col sm:min-h-110 rounded-2xl border border-border-base bg-surface-muted/70 p-3.5"
+            // Kartasiz: ustun qutisi yo'q — sarlavha ostidagi chiziq va ro'yxat.
+            className="flex flex-col sm:min-h-110"
             onDragOver={(event) => event.preventDefault()}
             onDrop={() => onDrop(status)}
         >
-            <header className="mb-3 flex items-start justify-between gap-2 px-1">
+            <header className="mb-3 flex items-start justify-between gap-2 border-b border-border-base pb-2.5">
                 <div className="min-w-0">
                     <h2 className="flex items-center gap-2 font-display text-base font-semibold text-fg">
                         <span aria-hidden="true" className={`size-2.5 rounded-full ${COLUMN_DOT[status]}`} />
@@ -73,10 +74,7 @@ export function LeadColumn({
             <div className="flex flex-1 flex-col gap-3">
                 {isLoading ? (
                     <div
-                        className={
-                            'rounded-xl border border-dashed border-border-base ' +
-                            'bg-surface-card p-5 text-center text-sm text-fg-muted'
-                        }
+                        className="p-5 text-center text-sm text-fg-muted"
                     >
                         {t('common.loading')}
                     </div>
@@ -84,8 +82,8 @@ export function LeadColumn({
                     <div
                         className={
                             'flex min-h-32 flex-1 items-center justify-center ' +
-                            'rounded-xl border border-dashed border-border-base ' +
-                            'bg-surface-card/60 px-4 text-center text-xs text-fg-muted'
+                            // Punktir qoladi: bu sudrab tashlash joyi, bezak emas.
+                            'rounded-lg border border-dashed border-border-base px-4 text-center text-xs text-fg-muted'
                         }
                     >
                         {t('lead.dropHere')}

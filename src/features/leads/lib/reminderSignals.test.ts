@@ -19,7 +19,13 @@ function stubNotification(permission: NotificationPermission) {
 
 afterEach(() => vi.unstubAllGlobals())
 
-const reminder = (onClick = vi.fn()) => ({ title: 'Qo‘ng‘iroq vaqti', body: 'Ali · +998901234567', tag: 'lead-reminder-1', onClick })
+const reminder = (onClick = vi.fn()) => ({
+    title: 'Qo‘ng‘iroq vaqti',
+    body: 'Ali · +998901234567',
+    tag: 'lead-reminder-1',
+    url: '/leads?lead=1',
+    onClick,
+})
 
 describe('reminderSignals', () => {
     it('ruxsat berilgan bo‘lsa bildirishnoma chiqaradi va bosilganda lidga olib boradi', () => {

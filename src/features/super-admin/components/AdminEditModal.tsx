@@ -3,7 +3,9 @@ import { errorMessage } from '@/shared/api'
 import { useT } from '@/shared/i18n'
 import { isCompleteUzPhone, normalizePhone } from '@/shared/lib'
 import { Button, ErrorBox, Field, Input, Modal, PhoneInput } from '@/shared/ui'
-import type { UserDto, UserUpdatePayload } from '@/shared/types'
+import type { AdminPermission, UserDto, UserUpdatePayload } from '@/shared/types'
+import { PermissionCheckboxes } from './PermissionCheckboxes'
+import { buildAdminUpdatePayload } from '../lib/adminPayload'
 
 interface AdminEditModalProps {
     admin: UserDto
@@ -14,28 +16,39 @@ interface AdminEditModalProps {
 }
 
 /**
- * Administratorni tahrirlash.
+ * Administratorni tahrirlash: ism, telefon, tug'ilgan sana va ruxsatlar.
  *
- * Ruxsatlar bu yerda yo'q: `PUT /user/{id}` (`UserUpdateDto`) ularni qabul
- * qilmaydi va `UserDto` ularni qaytarmaydi — forma joriy holatni ko'rsata
- * olmasdi. Backend qo'shgach shu yerga qo'shiladi.
+ * Ruxsatlar `/user/admins` javobidan olinadi (backend `0887817` dan beri
+ * qaytaradi). O'z ruxsatini o'zgartirishni backend 403 bilan rad etadi —
+ * xato shu oynada ko'rinadi.
  */
 export function AdminEditModal({ admin, isSaving, error, onSubmit, onClose }: AdminEditModalProps) {
     const { t } = useT()
     const [fullName, setFullName] = useState(admin.fullName ?? '')
     const [phone, setPhone] = useState(admin.phone ?? '')
     const [birthDate, setBirthDate] = useState(admin.birthDate ?? '')
+    const [permissions, setPermissions] = useState<AdminPermission[]>(admin.permissions ?? [])
+    const [permissionsTouched, setPermissionsTouched] = useState(false)
+
+    function togglePermission(permission: AdminPermission) {
+        setPermissionsTouched(true)
+        setPermissions((current) =>
+            current.includes(permission) ? current.filter((item) => item !== permission) : [...current, permission]
+        )
+    }
 
     const isValid = fullName.trim() !== '' && isCompleteUzPhone(phone)
 
     function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault()
         if (!isValid) return
-        onSubmit({
-            fullName: fullName.trim(),
-            phone: normalizePhone(phone),
-            ...(birthDate ? { birthDate } : {}),
-        })
+        onSubmit(
+            buildAdminUpdatePayload(
+                { fullName: fullName.trim(), phone: normalizePhone(phone), birthDate, permissions },
+                Array.isArray(admin.permissions),
+                permissionsTouched
+            )
+        )
     }
 
     return (
@@ -52,6 +65,8 @@ export function AdminEditModal({ admin, isSaving, error, onSubmit, onClose }: Ad
                 <Field label={t('field.birthDate')}>
                     <Input type="date" value={birthDate} onChange={(event) => setBirthDate(event.target.value)} />
                 </Field>
+
+                <PermissionCheckboxes value={permissions} onToggle={togglePermission} />
 
                 {error != null && <ErrorBox>{errorMessage(error)}</ErrorBox>}
 

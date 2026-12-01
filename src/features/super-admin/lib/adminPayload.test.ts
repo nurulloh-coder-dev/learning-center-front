@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildAdminCreatePayload } from './adminPayload'
+import { buildAdminCreatePayload, buildAdminUpdatePayload } from './adminPayload'
 
 describe('buildAdminCreatePayload', () => {
     it('rolni ADMINISTRATOR qilib qo‘yadi va tanlangan ruxsatlarni yuboradi', () => {
@@ -38,5 +38,26 @@ describe('buildAdminCreatePayload', () => {
             undefined
         )
         expect(payload.branchId).toBeUndefined()
+    })
+})
+
+describe('buildAdminUpdatePayload', () => {
+    const values = { fullName: 'Kamola', phone: '+998901234567', birthDate: '', permissions: ['LEAD_MANAGEMENT' as const] }
+
+    it('ruxsatlar ma’lum bo’lsa ularni yuboradi, bo’sh sanani yubormaydi', () => {
+        expect(buildAdminUpdatePayload(values, true, false)).toEqual({
+            fullName: 'Kamola',
+            phone: '+998901234567',
+            permissions: ['LEAD_MANAGEMENT'],
+        })
+    })
+
+    // Backend ruxsatlarni qaytarmagan bo'lsa bo'sh ro'yxat yuborilsa hammasi o'chib ketardi.
+    it('ruxsatlar noma’lum va tegilmagan bo’lsa ularni yubormaydi', () => {
+        expect(buildAdminUpdatePayload({ ...values, permissions: [] }, false, false)).not.toHaveProperty('permissions')
+    })
+
+    it('ruxsatlar noma’lum bo’lsa ham, administrator o’zgartirsa yuboradi', () => {
+        expect(buildAdminUpdatePayload(values, false, true)).toMatchObject({ permissions: ['LEAD_MANAGEMENT'] })
     })
 })

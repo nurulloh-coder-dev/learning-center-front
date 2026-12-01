@@ -121,8 +121,8 @@ export const organizations: OrganizationDto[] = [
 
 // `GET /user/admins` — super-admin paneldagi administratorlar ro'yxati.
 export const administrators: UserDto[] = [
-    { id: 'a1', fullName: 'Kamola Rustamova', phone: '+998 90 500 10 01', birthDate: '1991-03-18', role: 'ADMINISTRATOR', branchId: 'b1' },
-    { id: 'a2', fullName: 'Sardor Mirzayev', phone: '+998 90 500 10 02', birthDate: '1989-10-02', role: 'ADMINISTRATOR', branchId: 'b2' },
+    { id: 'a1', fullName: 'Kamola Rustamova', phone: '+998 90 500 10 01', birthDate: '1991-03-18', role: 'ADMINISTRATOR', branchId: 'b1', permissions: ['LEAD_MANAGEMENT', 'STUDENT_MANAGEMENT', 'GROUP_MANAGEMENT'] },
+    { id: 'a2', fullName: 'Sardor Mirzayev', phone: '+998 90 500 10 02', birthDate: '1989-10-02', role: 'ADMINISTRATOR', branchId: 'b2', permissions: ['INVOICE_MANAGEMENT'] },
 ]
 
 export const branches: BranchDto[] = [

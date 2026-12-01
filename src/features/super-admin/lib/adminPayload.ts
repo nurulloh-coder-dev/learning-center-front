@@ -1,4 +1,4 @@
-import type { AdminPermission, UserCreatePayload } from '@/shared/types'
+import type { AdminPermission, UserCreatePayload, UserUpdatePayload } from '@/shared/types'
 
 export interface AdminFormValues {
     fullName: string
@@ -25,5 +25,33 @@ export function buildAdminCreatePayload(
         role: 'ADMINISTRATOR',
         branchId: soleBranchId ?? (values.branchId || undefined),
         permissions: values.permissions,
+    }
+}
+
+export interface AdminEditValues {
+    fullName: string
+    phone: string
+    birthDate: string
+    permissions: AdminPermission[]
+}
+
+/**
+ * `AdminEditModal` formasidan `PUT /user/{id}` tanasiga.
+ *
+ * `permissionsKnown` — backend administratorning ruxsatlarini qaytarganmi.
+ * Qaytarmagan bo'lsa (`null`) forma bo'sh ro'yxat ko'rsatadi; uni yuborsak
+ * backend barcha ruxsatlarni o'chirib yuborardi. Shuning uchun bunday holda
+ * ruxsatlar faqat administrator ularni o'zi o'zgartirgandagina ketadi.
+ */
+export function buildAdminUpdatePayload(
+    values: AdminEditValues,
+    permissionsKnown: boolean,
+    permissionsTouched: boolean
+): UserUpdatePayload {
+    return {
+        fullName: values.fullName,
+        phone: values.phone,
+        ...(values.birthDate ? { birthDate: values.birthDate } : {}),
+        ...(permissionsKnown || permissionsTouched ? { permissions: values.permissions } : {}),
     }
 }

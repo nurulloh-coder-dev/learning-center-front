@@ -1250,3 +1250,16 @@ tasdiq bilan).
 qaytaradi. Front hozir login'dagi har 404 ni "parol to'g'ri, faol obuna yo'q"
 deb tushuntiradi. `errorCode` da `ErrorType` nomi kelsa, uchalasini alohida
 aytib bo'ladi.
+
+## Test paytida topilganlar — backend `0887817` da tuzatildi, 2026-12-01
+
+- **O'quvchi paneli bo'sh edi.** `GroupRepository.getMyGroups` guruh holatini
+  `'ACTIVE'` bilan solishtirardi — `GroupStatus` da bunday qiymat yo'q. Endi
+  `STARTING` va `ONGOING`.
+- **Dars istalgan kuni boshlanardi.** `LessonService.create` endi guruh kuni
+  (toq/juft, Toshkent vaqti) bo'lmasa 400 `lesson.not.on.group.day`, shu kuni
+  dars allaqachon boshlangan bo'lsa 409 `lesson.already.started.today` qaytaradi.
+- **Administrator ruxsatlari tahrirlanmasdi.** `UserUpdateDto.permissions`
+  (ixtiyoriy, `null` — o'zgarmaydi) va `UserDto.permissions` qo'shildi; o'z
+  ruxsatini o'zgartirish 403. Front: `AdminEditModal` ruxsatlarni ko'rsatadi
+  va yuboradi (`buildAdminUpdatePayload`).

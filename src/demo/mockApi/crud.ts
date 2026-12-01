@@ -48,6 +48,7 @@ export function handleCrud(
             birthDate: body.birthDate as string | undefined,
             branchId: body.branchId as string | undefined,
             role: (body.role as UserDto['role']) ?? 'ADMINISTRATOR',
+            permissions: (body.permissions as UserDto['permissions']) ?? [],
         }
         db.administrators = [...db.administrators, created]
         return json({

@@ -11,6 +11,11 @@ export interface UserDto {
     /** `LocalDate` — "yyyy-MM-dd". */
     birthDate?: string
     role?: Role
+    /**
+     * Administrator ruxsatlari (`UserOrganization.permissions`). `/user/admins`
+     * va `/user/{id}` qaytaradi; `User` dan yasalgan javoblarda `null`.
+     */
+    permissions?: AdminPermission[] | null
 }
 
 /** `PUT /user/{id}` uchun. */
@@ -19,6 +24,11 @@ export interface UserUpdatePayload {
     phone: string
     /** Bo'sh bo'lsa yuborilmaydi — backend `null` ni "o'zgartirma" deb oladi. */
     birthDate?: string
+    /**
+     * Faqat administratorda. Yuborilmasa backend ruxsatlarni o'zgartirmaydi;
+     * yuborilsa ro'yxat to'liq almashtiriladi. O'z ruxsatini o'zgartirish 403.
+     */
+    permissions?: AdminPermission[]
 }
 
 /** `POST /auth/change-password` uchun. */

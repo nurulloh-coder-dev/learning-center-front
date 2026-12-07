@@ -53,3 +53,16 @@ export function callLaterLead(token: string, id: string, version: number, callAt
 export function deleteLead(token: string, id: string) {
     return apiFetch<void>(`${ENDPOINT}/${id}`, { method: 'DELETE', token })
 }
+
+/**
+ * "Bog'lanyapman" — xodim lid bilan gaplasha boshladi. Backend boshqalarga
+ * jonli oqim orqali xabar beradi va 3 daqiqadan keyin o'zi tugatadi.
+ * Maydonlar JSON tanada (`@RequestBody LeadContactingDto`, backend `c59af3a`).
+ */
+export function startContactingLead(token: string, id: string, version: number) {
+    return apiFetch<void>(`${ENDPOINT}/contact`, { method: 'POST', token, body: { leadId: id, version } })
+}
+
+export function endContactingLead(token: string, id: string) {
+    return apiFetch<void>(`${ENDPOINT}/endContacting/${id}`, { method: 'POST', token })
+}

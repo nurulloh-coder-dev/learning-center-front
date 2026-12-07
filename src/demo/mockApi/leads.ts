@@ -70,6 +70,20 @@ export function handleLeads(
         db.leads = db.leads.map((item) => (item.id === id ? updated : item))
         return json(updated)
     }
+    // "Bog'lanish": maydonlar tanada; demo'da kim gaplashayotgani — demo token'dagi ism.
+    if (path === '/leads/contact' && method === 'POST') {
+        const id = String(body.leadId ?? '')
+        const lead = db.leads.find((item) => item.id === id)
+        if (!lead) return json({ message: 'Lead not found' }, 404)
+        if (lead.contacting) return json({ message: `${lead.lastContactedBy ?? ''} allaqachon bog‘lanyapti` }, 409)
+        db.leads = db.leads.map((item) => (item.id === id ? { ...item, contacting: true, lastContactedBy: 'Demo Foydalanuvchi' } : item))
+        return noContent()
+    }
+    if (path.startsWith('/leads/endContacting/') && method === 'POST') {
+        const id = path.slice('/leads/endContacting/'.length)
+        db.leads = db.leads.map((item) => (item.id === id ? { ...item, contacting: false } : item))
+        return noContent()
+    }
     if (path.startsWith('/leads/') && method === 'DELETE') {
         const id = path.slice('/leads/'.length)
         db.leads = db.leads.filter((lead) => lead.id !== id)

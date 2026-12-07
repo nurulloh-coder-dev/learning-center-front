@@ -16,16 +16,21 @@ import { NewLeadModal } from '../components/NewLeadModal'
 import { useLeadGroupOptions, useLeadMutations, useLeads } from '../hooks/useLeads'
 import { useLeadHighlight } from '../hooks/useLeadHighlight'
 import { useLeadStream } from '../hooks/useLeadStream'
+import { useLeadContacting } from '../hooks/useLeadContacting'
 
 const PAGE_SIZE = 50
 const EMPTY_LEADS: LeadDto[] = []
+
+function claimString(value: unknown): string | undefined {
+    return typeof value === 'string' ? value : undefined
+}
 
 function asStatus(value?: LeadStatus): LeadStatus {
     return LEAD_STATUSES.includes(value as LeadStatus) ? (value as LeadStatus) : 'NEW'
 }
 
 export function LeadsPage() {
-    const { token } = useSession()
+    const { token, claims } = useSession()
     const { signOut } = useAuth()
     const { theme, toggleTheme } = useTheme()
     const navigate = useNavigate()
@@ -39,7 +44,9 @@ export function LeadsPage() {
     const [action, setAction] = useState<{ lead: LeadDto; status: LeadStatus } | null>(null)
 
     // Jonli oqim ulansa davriy so'rov to'xtaydi; ulanmasa u zaxira bo'lib qoladi.
-    const live = useLeadStream(token)
+    const contacting = useLeadContacting(token)
+    const live = useLeadStream(token, contacting.onLeadChanged)
+    const contact = { ...contacting, me: { userId: claimString(claims.userId), name: claimString(claims.fullName) } }
     const newLeads = useLeads(token, { size: PAGE_SIZE, search: search || undefined, status: 'NEW' }, live)
     const enrolledLeads = useLeads(token, { size: PAGE_SIZE, search: search || undefined, status: 'ENROLLED' }, live)
     const callLaterLeads = useLeads(token, { size: PAGE_SIZE, search: search || undefined, status: 'CALL_LATER' }, live)
@@ -193,6 +200,7 @@ export function LeadsPage() {
                                         }
                                     }}
                                     highlightedId={highlightedId}
+                                    contact={contact}
                                     onEdit={openEdit}
                                     onStatusChange={changeStatus}
                                     onDelete={deleteLead}

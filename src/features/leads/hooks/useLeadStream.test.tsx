@@ -22,7 +22,7 @@ function streamResponse(text: string) {
     }
 }
 
-function setup(responseText: string) {
+function setup(responseText: string, onLeadChanged?: (event: unknown) => void) {
     const fetchMock = vi.fn().mockResolvedValue(streamResponse(responseText))
     vi.stubGlobal('fetch', fetchMock)
     const client = new QueryClient()
@@ -30,7 +30,7 @@ function setup(responseText: string) {
     const wrapper = ({ children }: { children: ReactNode }) => (
         <QueryClientProvider client={client}>{children}</QueryClientProvider>
     )
-    const hook = renderHook(() => useLeadStream('tok'), { wrapper })
+    const hook = renderHook(() => useLeadStream('tok', onLeadChanged), { wrapper })
     return { fetchMock, invalidate, hook }
 }
 
@@ -78,5 +78,18 @@ describe('useLeadStream', () => {
 
         expect(result.current).toBe(false)
         unmount()
+    })
+
+    it('lid hodisasining tanasini chaqiruvchiga beradi (kim bog‘lanyapti)', async () => {
+        const onLeadChanged = vi.fn()
+        const { hook } = setup(
+            'id: 4\nevent: lead-changed\ndata: {"leadId":"l1","action":"LEAD_CONTACTING","changedByUserId":"u1"}\n\n',
+            onLeadChanged
+        )
+
+        await waitFor(() =>
+            expect(onLeadChanged).toHaveBeenCalledWith(expect.objectContaining({ leadId: 'l1', action: 'LEAD_CONTACTING', changedByUserId: 'u1' }))
+        )
+        hook.unmount()
     })
 })

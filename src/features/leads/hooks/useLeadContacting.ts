@@ -1,7 +1,9 @@
+import { useCallback, useState } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { showErrorToast } from '@/shared/ui'
 import type { LeadDto } from '@/shared/types'
 import { endContactingLead, startContactingLead } from '../api/leadsApi'
+import { applyContactEvent, type Contactors, type LeadChangeEvent } from '../lib/contacting'
 
 /**
  * "Bog'lanish" va "Tugatish" amallari.
@@ -13,6 +15,8 @@ import { endContactingLead, startContactingLead } from '../api/leadsApi'
  */
 export function useLeadContacting(token: string) {
     const client = useQueryClient()
+    const [contactors, setContactors] = useState<Contactors>({})
+    const onLeadChanged = useCallback((event: LeadChangeEvent) => setContactors((current) => applyContactEvent(current, event)), [])
     const invalidate = () => void client.invalidateQueries({ queryKey: ['lead'] })
     const options = {
         meta: { toast: false },
@@ -27,6 +31,8 @@ export function useLeadContacting(token: string) {
     return {
         start: (lead: LeadDto) => start.mutate(lead),
         end: (lead: LeadDto) => end.mutate(lead),
+        contactors,
+        onLeadChanged,
         busyId: (start.isPending ? start.variables?.id : end.isPending ? end.variables?.id : undefined) ?? null,
     }
 }

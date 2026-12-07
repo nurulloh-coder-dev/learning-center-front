@@ -1,10 +1,12 @@
 import type { LeadDto } from '@/shared/types'
 import { useT } from '@/shared/i18n'
-import { isContactedByMe } from '../lib/contacting'
+import { isContactedByMe, type Contactors, type Me } from '../lib/contacting'
 
 export interface LeadContactControls {
-    /** Kirgan xodimning ismi (JWT `fullName`) — "meniki"ni aniqlash uchun. */
-    myName?: string
+    /** Kirgan xodim — "meniki"ni aniqlash uchun. */
+    me: Me
+    /** Oqimdan kelgan leadId → xodim id. */
+    contactors: Contactors
     busyId: string | null
     start: (lead: LeadDto) => void
     end: (lead: LeadDto) => void
@@ -21,10 +23,10 @@ interface LeadContactRowProps extends LeadContactControls {
  * sakramasin, kanban ustuni "titramasin". Kim gaplashayotgani jonli oqim
  * yangilagan `lastContactedBy` dan olinadi.
  */
-export function LeadContactRow({ lead, myName, busyId, start, end }: LeadContactRowProps) {
+export function LeadContactRow({ lead, me, contactors, busyId, start, end }: LeadContactRowProps) {
     const { t } = useT()
     const busy = busyId === lead.id
-    const mine = isContactedByMe(lead, myName)
+    const mine = isContactedByMe(lead, me, contactors)
 
     if (lead.contacting) {
         return (

@@ -1272,9 +1272,8 @@ oqimga `lead-changed` yuboradi. Front kartochkada "Bog'lanish" tugmasi,
 suhbat paytida ko'k qatorda "<ism> bog'lanyapti" (o'zi bo'lsa "Siz
 bog'lanyapsiz" va "Tugatish"), keyin "Oxirgi aloqa: <ism>" ko'rsatadi.
 
-- 🟡 `contact(LeadContactingDto)` da `@RequestBody` yo'q — maydonlar so'rov
-  parametridan o'qiladi. Front ikkala joyda ham yuboradi, shuning uchun
-  backend `@RequestBody` qo'shsa ham buzilmaydi.
-- ℹ️ Kim gaplashayotgani faqat ism bilan keladi (`lastContactedBy`). Front
-  "meniki"ni JWT dagi `fullName` bilan solishtiradi; bir xil ismli ikki xodim
-  bo'lsa ikkalasida ham "Tugatish" chiqadi. Id qaytsa aniqroq bo'lardi.
+- ✅ `contact` endi `@RequestBody` (`c59af3a`) — front tanada yuboradi.
+- ℹ️ Xodim id si (`changedByUserId`) faqat oqim hodisasida keladi, `LeadDto`
+  da yo'q. Front uni hodisadan eslab qoladi va JWT `userId` bilan
+  solishtiradi; sahifa endi ochilib hodisa hali kelmagan bo'lsa ism bo'yicha.
+  `LeadDto.lastContactedById` qo'shilsa qayta yuklashda ham aniq bo'lardi.

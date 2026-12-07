@@ -57,14 +57,10 @@ export function deleteLead(token: string, id: string) {
 /**
  * "Bog'lanyapman" — xodim lid bilan gaplasha boshladi. Backend boshqalarga
  * jonli oqim orqali xabar beradi va 3 daqiqadan keyin o'zi tugatadi.
- *
- * Backend `contact(LeadContactingDto)` da `@RequestBody` yo'q — maydonlar
- * so'rov parametridan o'qiladi. Tanada ham yuboramiz: backend `@RequestBody`
- * qo'shsa ham shu chaqiruv ishlayveradi (enroll'dagi kabi buzilmaydi).
+ * Maydonlar JSON tanada (`@RequestBody LeadContactingDto`, backend `c59af3a`).
  */
 export function startContactingLead(token: string, id: string, version: number) {
-    const fields = { leadId: id, version }
-    return apiFetch<void>(`${ENDPOINT}/contact`, { method: 'POST', token, params: fields, body: fields })
+    return apiFetch<void>(`${ENDPOINT}/contact`, { method: 'POST', token, body: { leadId: id, version } })
 }
 
 export function endContactingLead(token: string, id: string) {

@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { apiStream } from '@/shared/api'
 import { createSseParser } from '@/shared/lib'
+import type { LeadChangeEvent } from '../lib/contacting'
 
 /**
  * Backend `LeadStreamEmitterController` — markazning lidlari o'zgarganda
@@ -35,9 +36,14 @@ function sleep(ms: number, signal: AbortSignal) {
  * (davriy so'rov) tayanadi — shuning uchun backend oqimni hali qo'llamasa
  * ham ekran buzilmaydi.
  */
-export function useLeadStream(token: string): boolean {
+export function useLeadStream(token: string, onLeadChanged?: (event: LeadChangeEvent) => void): boolean {
     const client = useQueryClient()
     const [connected, setConnected] = useState(false)
+    // Ref orqali: chaqiruvchi har renderda yangi funksiya bersa ham oqim qayta ulanmasin.
+    const onLeadChangedRef = useRef(onLeadChanged)
+    useEffect(() => {
+        onLeadChangedRef.current = onLeadChanged
+    }, [onLeadChanged])
 
     useEffect(() => {
         const controller = new AbortController()
@@ -46,6 +52,13 @@ export function useLeadStream(token: string): boolean {
         let failures = 0
 
         const refresh = () => void client.invalidateQueries({ queryKey: ['lead'] })
+        const notify = (data: string) => {
+            try {
+                onLeadChangedRef.current?.(JSON.parse(data) as LeadChangeEvent)
+            } catch {
+                // Buzuq tana: ro'yxat baribir yangilanadi, faqat "kim" noma'lum qoladi.
+            }
+        }
 
         async function run() {
             while (!signal.aborted) {
@@ -59,6 +72,7 @@ export function useLeadStream(token: string): boolean {
                             failures = 0
                             setConnected(true)
                         } else if (message.event === 'lead-changed' || message.event === 'resync') {
+                            if (message.event === 'lead-changed') notify(message.data)
                             refresh()
                         }
                     })

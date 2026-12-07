@@ -10,7 +10,9 @@ const lead: LeadDto = { id: 'l1', version: 2, fullName: 'Ali', phone: '+99890123
 function setup(overrides: Partial<LeadDto>, myName = 'Harry Kane') {
     const start = vi.fn()
     const end = vi.fn()
-    renderWithProviders(<LeadContactRow lead={{ ...lead, ...overrides }} myName={myName} busyId={null} start={start} end={end} />)
+    renderWithProviders(
+        <LeadContactRow lead={{ ...lead, ...overrides }} me={{ name: myName }} contactors={{}} busyId={null} start={start} end={end} />
+    )
     return { start, end }
 }
 

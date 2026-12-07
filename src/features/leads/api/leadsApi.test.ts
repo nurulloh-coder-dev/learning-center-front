@@ -56,13 +56,13 @@ describe('leadsApi', () => {
 })
 
 describe('lid bilan bog‘lanish', () => {
-    it('boshlashda leadId va versiya ham parametrda, ham tanada ketadi', async () => {
+    it('boshlashda leadId va versiya tanada ketadi', async () => {
         const fetchMock = mockFetch()
 
         await startContactingLead(TOKEN, 'l-1', 3)
 
         const [url, init] = fetchMock.mock.calls[0]
-        expect(url).toBe('/api/v1/leads/contact?leadId=l-1&version=3')
+        expect(url).toBe('/api/v1/leads/contact')
         expect(init.method).toBe('POST')
         expect(JSON.parse(init.body)).toEqual({ leadId: 'l-1', version: 3 })
     })

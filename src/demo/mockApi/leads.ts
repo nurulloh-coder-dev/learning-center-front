@@ -70,10 +70,9 @@ export function handleLeads(
         db.leads = db.leads.map((item) => (item.id === id ? updated : item))
         return json(updated)
     }
-    // "Bog'lanish": backend maydonlarni so'rov parametridan o'qiydi; demo'da
-    // kim gaplashayotgani — demo token'dagi ism.
+    // "Bog'lanish": maydonlar tanada; demo'da kim gaplashayotgani — demo token'dagi ism.
     if (path === '/leads/contact' && method === 'POST') {
-        const id = url.searchParams.get('leadId') ?? String(body.leadId ?? '')
+        const id = String(body.leadId ?? '')
         const lead = db.leads.find((item) => item.id === id)
         if (!lead) return json({ message: 'Lead not found' }, 404)
         if (lead.contacting) return json({ message: `${lead.lastContactedBy ?? ''} allaqachon bog‘lanyapti` }, 409)

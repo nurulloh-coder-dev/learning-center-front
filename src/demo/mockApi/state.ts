@@ -107,7 +107,7 @@ export function makeToken(role: string): string {
             .replace(/=+$/, '')
     }
     const permissions = role === 'ADMINISTRATOR' ? ADMIN_PERMISSIONS : undefined
-    return `${encode({ alg: 'none' })}.${encode({ role, permissions, sub: 'demo', name: 'Demo user' })}.demo`
+    return `${encode({ alg: 'none' })}.${encode({ role, permissions, sub: 'demo', name: 'Demo user', fullName: 'Demo Foydalanuvchi' })}.demo`
 }
 
 export function json(body: unknown, status = 200): Response {

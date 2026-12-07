@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { callLaterLead, enrollLead, rejectLead } from './leadsApi'
+import { callLaterLead, endContactingLead, enrollLead, rejectLead, startContactingLead } from './leadsApi'
 
 const TOKEN = 'token'
 
@@ -52,5 +52,26 @@ describe('leadsApi', () => {
         expect(url).toBe('/api/v1/leads/callLater')
         expect(init.method).toBe('PATCH')
         expect(JSON.parse(init.body)).toEqual({ id: 'l-1', leadVersion: 7, callAt: '2026-12-01T15:00:00' })
+    })
+})
+
+describe('lid bilan bog‘lanish', () => {
+    it('boshlashda leadId va versiya ham parametrda, ham tanada ketadi', async () => {
+        const fetchMock = mockFetch()
+
+        await startContactingLead(TOKEN, 'l-1', 3)
+
+        const [url, init] = fetchMock.mock.calls[0]
+        expect(url).toBe('/api/v1/leads/contact?leadId=l-1&version=3')
+        expect(init.method).toBe('POST')
+        expect(JSON.parse(init.body)).toEqual({ leadId: 'l-1', version: 3 })
+    })
+
+    it('tugatish yo‘lda lid id bilan', async () => {
+        const fetchMock = mockFetch()
+
+        await endContactingLead(TOKEN, 'l-1')
+
+        expect(fetchMock.mock.calls[0][0]).toBe('/api/v1/leads/endContacting/l-1')
     })
 })

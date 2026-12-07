@@ -5,6 +5,7 @@ import { useT } from '@/shared/i18n'
 import { cn } from '@/shared/lib'
 import { formatCallAt } from '../lib/schedule'
 import { Badge, EditIcon, IconButton, Select, TrashIcon } from '@/shared/ui'
+import { LeadContactRow, type LeadContactControls } from './LeadContactRow'
 
 export interface LeadCardProps {
     lead: LeadDto
@@ -16,6 +17,8 @@ export interface LeadCardProps {
     onDragEnd: () => void
     /** Eslatmadan "Lidni ko'rish" bosilganda karta bir necha soniya yonib turadi. */
     highlighted?: boolean
+    /** "Bog'lanish" boshqaruvi; berilmasa qator chiqmaydi (masalan testlarda). */
+    contact?: LeadContactControls
 }
 
 // Lid kartochkasining alohida komponent shaklida chiqarilishi — kodni o'qilishi va qo'llab-quvvatlanishini osonlashtiradi
@@ -28,6 +31,7 @@ export function LeadCard({
     onDragStart,
     onDragEnd,
     highlighted = false,
+    contact,
 }: LeadCardProps) {
     const { t, locale } = useT()
 
@@ -64,6 +68,7 @@ export function LeadCard({
             >
                 {lead.phone || t('lead.noPhone')}
             </a>
+            {contact && <LeadContactRow lead={lead} {...contact} />}
             {(lead.source || lead.preferredCourse?.name) && (
                 <div className="mt-3 flex flex-wrap gap-1.5">
                     {lead.source && <Badge tone="slate">{t(`lead.source.${lead.source}`)}</Badge>}

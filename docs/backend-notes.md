@@ -1225,7 +1225,7 @@ Backend `@RequestBody` qo'shsa, `leadsApi.enrollLead` bitta joyda o'zgaradi.
 da yozuv yo'q. Front 409 ni o'zi ushlab, o'z matnini ko'rsatadi; baribir
 qo'shilsa yaxshi.
 
-### 33. ℹ️ `contacting` uchun endpoint hali yo'q
+### 33. ✅ `contacting` uchun endpoint hali yo'q (backend `f536c1a` qo'shdi, front kartochkada "Bog'lanish" tugmasi)
 
 `LeadService.contacting(leadId)` bor, controllerda yo'li yo'q. `LeadDto`
 dagi `contacting` va `lastContactedBy` frontga tiplangan, lekin ekranda
@@ -1263,3 +1263,18 @@ aytib bo'ladi.
   (ixtiyoriy, `null` — o'zgarmaydi) va `UserDto.permissions` qo'shildi; o'z
   ruxsatini o'zgartirish 403. Front: `AdminEditModal` ruxsatlarni ko'rsatadi
   va yuboradi (`buildAdminUpdatePayload`).
+
+## Lid bilan bog'lanish — backend `f536c1a`, 2026-12-07
+
+`POST /leads/contact` (`leadId`, `version`) va `POST /leads/endContacting/{id}`.
+Backend 3 daqiqadan keyin suhbatni o'zi tugatadi va ikkala holatda ham jonli
+oqimga `lead-changed` yuboradi. Front kartochkada "Bog'lanish" tugmasi,
+suhbat paytida ko'k qatorda "<ism> bog'lanyapti" (o'zi bo'lsa "Siz
+bog'lanyapsiz" va "Tugatish"), keyin "Oxirgi aloqa: <ism>" ko'rsatadi.
+
+- 🟡 `contact(LeadContactingDto)` da `@RequestBody` yo'q — maydonlar so'rov
+  parametridan o'qiladi. Front ikkala joyda ham yuboradi, shuning uchun
+  backend `@RequestBody` qo'shsa ham buzilmaydi.
+- ℹ️ Kim gaplashayotgani faqat ism bilan keladi (`lastContactedBy`). Front
+  "meniki"ni JWT dagi `fullName` bilan solishtiradi; bir xil ismli ikki xodim
+  bo'lsa ikkalasida ham "Tugatish" chiqadi. Id qaytsa aniqroq bo'lardi.

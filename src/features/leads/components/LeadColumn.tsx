@@ -2,6 +2,7 @@ import type { LeadDto, LeadStatus } from '@/shared/types'
 import { useT } from '@/shared/i18n'
 import { Badge } from '@/shared/ui'
 import { LeadCard } from './LeadCard'
+import type { LeadContactControls } from './LeadContactRow'
 
 const STATUS_TONE: Record<LeadStatus, 'accent' | 'success' | 'warning' | 'danger'> = {
     NEW: 'accent',
@@ -33,6 +34,7 @@ interface LeadColumnProps {
     onDragEnd: () => void
     onDrop: (status: LeadStatus) => void
     highlightedId?: string | null
+    contact?: LeadContactControls
 }
 
 export function LeadColumn({
@@ -49,6 +51,7 @@ export function LeadColumn({
     onDragEnd,
     onDrop,
     highlightedId = null,
+    contact,
 }: LeadColumnProps) {
     const { t } = useT()
 
@@ -100,6 +103,7 @@ export function LeadColumn({
                             onDragStart={onDragStart}
                             onDragEnd={onDragEnd}
                             highlighted={lead.id === highlightedId}
+                            contact={contact}
                         />
                     ))
                 )}

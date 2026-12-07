@@ -78,27 +78,34 @@ cd dist-demo && python3 -m http.server 4599
 | Landing demo formasi → ochiq lead-form endpointiga | Berilgan | Diyor |
 | Ilgarigi backend topilmalari: to'lov invoice `paidAmount`/holatini yangilamaydi, `@PreAuthorize` bo'shliqlari, ikki marta invoice xavfi, `unmappedTargetPolicy = ERROR`, kunlik zaxira | Ochiq | Nurulloh |
 
-## Tariflar (2026-10-29 qarori)
+## Tariflar (2026-10-29 qarori, narxlar 2026-12 da yangilanadi)
 
 O'quvchilar soni bo'yicha: Start (100 tagacha), Standard (101–300),
-Pro (301–1000), Premium (1000+). To'lov 2, 4, 6 yoki 12 oyga; 4 oy −5%,
-6 oy −10%, 12 oy −15%.
+Pro (301–1000), Premium (1000+). Chegirma — oylar soni × 1,25% (1 oyga
+yo'q, 12 oyga 15%): kodda `monthsDiscountPercent` (ilova va landing).
+
+Oylik narxlar (Nurulloh taklif qildi, Diyor rozi): Start
+350 000, Standard 600 000, Pro 1 200 000, Premium 2 000 000. Eski narxlar
+300 000 / 500 000 / 1 000 000 / 1 750 000 edi. **Landing (`landing/lib/pricing.ts`)
+production'dagi tariflar bilan bir xil bo'lishi shart** — production
+tariflari (Developer paneli) yangilangunga qadar landing PR'i merge
+qilinmaydi.
 
 | Muddat | Start | Standard | Pro | Premium |
 | --- | --- | --- | --- | --- |
-| 2 oy | 600 000 | 1 000 000 | 2 000 000 | 3 500 000 |
-| 4 oy | 1 140 000 | 1 900 000 | 3 800 000 | 6 650 000 |
-| 6 oy | 1 620 000 | 2 700 000 | 5 400 000 | 9 450 000 |
-| 12 oy | 3 060 000 | 5 100 000 | 10 200 000 | 17 850 000 |
+| 2 oy | 682 500 | 1 170 000 | 2 340 000 | 3 900 000 |
+| 4 oy | 1 330 000 | 2 280 000 | 4 560 000 | 7 600 000 |
+| 6 oy | 1 942 500 | 3 330 000 | 6 660 000 | 11 100 000 |
+| 12 oy | 3 570 000 | 6 120 000 | 12 240 000 | 20 400 000 |
 
 Limitdan oshish qoidasi (Nurulloh, 2026-10-30/31):
 
 - Limitdan oshgach **7 kun** muhlat; platforma bloklanmaydi. 7 kun ichida
   limitga qaytsa — hech narsa to'lanmaydi.
 - Yuqori tarifga o'tish: **qolgan oylar × chegirmasiz oylik narx farqi**.
-  Chegirmasiz oylik: Start 300 000, Standard 500 000, Pro 1 000 000,
-  Premium 1 750 000. Misol: 5 oy qolganda Start → Standard =
-  (500 000 − 300 000) × 5 = 1 000 000.
+  Chegirmasiz oylik: Start 350 000, Standard 600 000, Pro 1 200 000,
+  Premium 2 000 000. Misol: 5 oy qolganda Start → Standard =
+  (600 000 − 350 000) × 5 = 1 250 000.
 - Limit oyning 1–15-kunlarida oshsa, shu oy ham farqqa kiradi; 16-kundan
   keyin — keyingi oydan. (Ochiq savol: kalendar oyimi yoki to'lov oyimi.)
 - Kodda avtomatik hisoblanmaydi: jamoa har kuni panelda ko'radi va

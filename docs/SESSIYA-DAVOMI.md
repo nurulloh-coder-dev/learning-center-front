@@ -78,6 +78,32 @@ cd dist-demo && python3 -m http.server 4599
 | Landing demo formasi → ochiq lead-form endpointiga | Berilgan | Diyor |
 | Ilgarigi backend topilmalari: to'lov invoice `paidAmount`/holatini yangilamaydi, `@PreAuthorize` bo'shliqlari, ikki marta invoice xavfi, `unmappedTargetPolicy = ERROR`, kunlik zaxira | Ochiq | Nurulloh |
 
+### 2026-12-08 holati (sessiya topshirildi)
+
+- **alia.uz (www'siz) ochilmaydi** — DNS hali ahost'da (`185.196.212.52`,
+  sertifikati `*.ahost.uz`), brauzer "Not private" deydi, Telegram brauzeri
+  umuman ochmaydi. Kodda tuzatiladigan joy yo'q. Nurulloh: Railway →
+  frontend → Custom Domain → faqat `alia.uz` (https'siz; `https://` bilan
+  "Malformed Domain" chiqadi), port 8080; ahost'da @ dagi A yozuvini o'chirib,
+  Railway bergan CNAME/ALIAS qo'yadi (ahost qo'ydirmasa — DNS Cloudflare'ga).
+  Shu vaqtgacha hamma joyda `www.alia.uz` tarqatiladi. Guruhga shu mazmunda
+  xabar yozildi.
+- **PR #175 — yangi narxlar** (350 000 / 600 000 / 1 200 000 / 2 000 000):
+  CI yashil, **merge qilinmaydi** — avval production tariflari Developer
+  panelida yangilanadi (Nurulloh), keyin merge.
+- **Taqdimot, jamoa slaydi** (`[One line of background]`): taqdimot bizning
+  artifactlarda yo'q, egasi tahrirlaydi. Rollar "Co-founder · Backend/Frontend".
+  Abdulmajid uchun variantlar: (1) "Ilovaning ko'rinishi va tezligi uchun
+  mas'ul — davomat, to'lov va lidlar ekranlari." (2) "Frontend: o'qituvchi,
+  administrator va o'quvchi panellarini mobil va qorong'i rejimda ham qulay
+  qiladi." (3) "Mijoz bilan bevosita ishlaydigan har bir ekranni oddiy va
+  tushunarli qilishga harakat qiladi." Diyor qatorini o'zi yozadi (LinkedIn
+  bu yerdan ochilmadi; repodagi fakt — landing'ni birinchi bo'lib u yozgan).
+  Narx slaydi: 350 000 / 600 000 / 1 200 000 / 2 000 000, "arzonroq" hamma
+  qatorda to'g'ri qoladi.
+- **Keyingi qadam:** tariflar yangilansa → #175 merge; DNS tuzalsa →
+  `https://alia.uz` ni brauzer va Telegram'da tekshirish.
+
 ## Tariflar (2026-10-29 qarori)
 
 O'quvchilar soni bo'yicha: Start (100 tagacha), Standard (101–300),

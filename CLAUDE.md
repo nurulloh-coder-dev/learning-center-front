@@ -63,6 +63,13 @@ git checkout -b <ism>/<ish> FETCH_HEAD
 - PR havolasi:
   `https://github.com/nurulloh-coder-dev/learning-center-front/compare/N...Abdulmajidkhan007:<ism>/<ish>`
 
+### Vazifa berish
+
+Yangi ish yoki xato — GitHub issue orqali, **"Vazifa"** shabloni bilan
+(`.github/ISSUE_TEMPLATE/vazifa.yml`, yorliq `claude`). PR tavsifida `Closes #N`.
+*Sabab: ovozli xabar → transkript → nusxalash zanjirida tafsilot yo'qolardi;
+issue'da holat, muhokama va skrinshot bir joyda turadi.*
+
 ### Konflikt chiqadigan uch joy
 
 1. `src/shared/i18n/locales/` — kalitni **o'z bo'liming fayliga** qo'y.

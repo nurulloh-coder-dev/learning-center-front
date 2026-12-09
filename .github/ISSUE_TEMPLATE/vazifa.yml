@@ -1,0 +1,69 @@
+name: Vazifa
+description: Yangi ish, o'zgartirish yoki xato — frontend jamoasi (va Claude agenti) uchun
+title: "[Vazifa] "
+labels: [claude]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ovozli xabar o'rniga shu forma. Telefonda klaviaturadagi 🎤 tugmasi bilan gapirib yozsangiz ham bo'ladi.
+        Kalit, parol, token yoki o'quvchilarning shaxsiy ma'lumotini bu yerga yozmang.
+  - type: textarea
+    id: nima
+    attributes:
+      label: Nima kerak?
+      description: Bir-ikki gapda. Masalan, "O'qituvchi KPI sahifasida oy bo'yicha filtr kerak".
+    validations:
+      required: true
+  - type: dropdown
+    id: qism
+    attributes:
+      label: Qaysi qism?
+      options:
+        - Kirish (login)
+        - Admin panel
+        - Super-admin / Developer panel
+        - O'qituvchi paneli (KPI)
+        - O'quvchi paneli
+        - Davomat
+        - To'lovlar
+        - Lidlar
+        - Import (Excel/CSV)
+        - Sozlamalar
+        - Landing (alia.uz)
+        - Backend API bilan bog'liq
+        - Boshqa
+    validations:
+      required: true
+  - type: textarea
+    id: hozir
+    attributes:
+      label: Hozir nima bo'lyapti?
+      description: Xato bo'lsa — qaysi qadamdan keyin nima chiqadi.
+  - type: textarea
+    id: kerak
+    attributes:
+      label: Qanday bo'lishi kerak?
+    validations:
+      required: true
+  - type: textarea
+    id: dalil
+    attributes:
+      label: Skrinshot, video yoki havola
+      description: Rasmni shu maydonga tortib tashlang yoki joylang.
+  - type: textarea
+    id: api
+    attributes:
+      label: Backend endpoint (bo'lsa)
+      description: Masalan, `GET /api/v1/teachers/{id}/kpi` va javob namunasi.
+      render: text
+  - type: dropdown
+    id: muddat
+    attributes:
+      label: Qachongacha?
+      options:
+        - Bugun (shoshilinch)
+        - Shu hafta
+        - Keyinroq
+    validations:
+      required: true

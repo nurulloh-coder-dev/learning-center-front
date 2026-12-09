@@ -10,11 +10,11 @@ export interface PricingPlan {
 }
 
 export const PRICING_PLANS: PricingPlan[] = [
-  { id: 'start', name: 'Start', monthlyPrice: 300_000, students: 100, teachers: 50, branches: 1 },
-  { id: 'standard', name: 'Standard', monthlyPrice: 500_000, students: 300, teachers: 150, branches: 2 },
-  { id: 'pro', name: 'Pro', monthlyPrice: 1_000_000, students: 1000, teachers: 500, branches: 5 },
+  { id: 'start', name: 'Start', monthlyPrice: 350_000, students: 100, teachers: 50, branches: 1 },
+  { id: 'standard', name: 'Standard', monthlyPrice: 600_000, students: 300, teachers: 150, branches: 2 },
+  { id: 'pro', name: 'Pro', monthlyPrice: 1_200_000, students: 1000, teachers: 500, branches: 5 },
   // Premium — "1000+": amalda cheklovsiz, shuning uchun son ko'rsatilmaydi.
-  { id: 'premium', name: 'Premium', monthlyPrice: 1_750_000, students: null, teachers: 2500, branches: 10 },
+  { id: 'premium', name: 'Premium', monthlyPrice: 2_000_000, students: null, teachers: 2500, branches: 10 },
 ]
 
 export const MIN_MONTHS = 1

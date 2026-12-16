@@ -74,7 +74,7 @@ cd dist-demo && python3 -m http.server 4599
 | Limit foizi API (tashkilotda o'quvchilar soni / tarif limiti) | Kutilmoqda | Muhammadali |
 | Limit UI: dasturchi panelida >100% tashkilot qizil; super admin'ga ≥80% — "N% joy qoldi", >100% — "7 kun ichida yangi tarifga o'ting" | API kelgach | Agent |
 | `PlanValidator.validateLimits` limitga yetganda darhol bloklaydi — 7 kunlik muhlat qoidasiga zid | Nurullohga aytilgan | Nurulloh |
-| Landing canonical/metadata/sitemap → `https://www.alia.uz` | Va'da qilingan | Agent |
+| Landing canonical/metadata/sitemap → `https://www.alia.uz` | Bajarildi (`landing/lib/site.ts`, ko'p sahifali SEO PR'i) — DNS tuzalsa `alia.uz` ga o'zgartiriladi | Agent |
 | Landing demo formasi → ochiq lead-form endpointiga | Berilgan | Diyor |
 | Ilgarigi backend topilmalari: to'lov invoice `paidAmount`/holatini yangilamaydi, `@PreAuthorize` bo'shliqlari, ikki marta invoice xavfi, `unmappedTargetPolicy = ERROR`, kunlik zaxira | Ochiq | Nurulloh |
 

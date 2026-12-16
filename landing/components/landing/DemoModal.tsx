@@ -7,6 +7,7 @@ import { Dropdown } from '@/components/ui/Dropdown'
 import { useDemoModal } from '@/context/DemoModalContext'
 import { useLanguage } from '@/context/LanguageContext'
 import { TRANSLATIONS } from '@/data/translations'
+import { demoNote } from '@/lib/leadNotes'
 
 export function DemoModal() {
   const {
@@ -25,20 +26,10 @@ export function DemoModal() {
   const { language } = useLanguage()
   const t = TRANSLATIONS[language].demoModal
 
-  // Lid formasida bu maydonlar yo'q — administrator lid kartasidagi izohda o'qiydi.
-  // Kalitlar o'zbekcha (ALIA jamoasi uchun), qiymatlar tanlangan tilda.
   function handleSubmit(event: React.FormEvent) {
     event.preventDefault()
-    const students = t.studentsOptions.find((option) => option.value === demoForm.studentsCount)?.label
-    const note = [
-      'Demo so‘rovi (sayt)',
-      `Markaz: ${demoForm.centerName.trim()}`,
-      students && `O‘quvchilar soni: ${students}`,
-      demoForm.preferredTime && `Qulay vaqt: ${demoForm.preferredTime}`,
-    ]
-      .filter(Boolean)
-      .join('; ')
-    void submitDemo(note)
+    const studentsLabel = t.studentsOptions.find((option) => option.value === demoForm.studentsCount)?.label
+    void submitDemo(demoNote({ centerName: demoForm.centerName, studentsLabel, preferredTime: demoForm.preferredTime }))
   }
 
   const errorText = demoError === 'phone' ? t.errorPhone : demoError === 'server' ? t.errorServer : null

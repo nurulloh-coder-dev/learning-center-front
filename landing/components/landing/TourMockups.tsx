@@ -1,14 +1,13 @@
 import React from 'react'
 import { Check, CheckCircle2, Minus } from 'lucide-react'
 import type { TourMock } from '@/data/translations'
+import { GroupsMock } from './GroupsMockup'
+import { MOCK_CARD as card, MOCK_ITEM as item, MOCK_TAG as tag } from './mockupClasses'
 
 // Namuna ekranlar ilovadagi haqiqiy bo'limlarni takrorlaydi: lid holatlari,
 // davomat belgilari, hisob holatlari va o'quvchi paneli. Ilovada yo'q narsa
 // (SMS, onlayn to'lov, QR) bu yerga qo'shilmaydi.
 
-const card = 'bg-neutral-950 p-3 rounded-lg border border-neutral-800 hover:border-blue-800 transition-colors'
-const item = 'bg-neutral-900 p-2.5 rounded-md text-xs border border-neutral-800 space-y-1'
-const tag = 'inline-block text-[9px] font-bold bg-blue-950 text-blue-400 px-1.5 py-0.5 rounded border border-blue-900'
 
 function LeadsMock({ m }: { m: TourMock }) {
   const columns = [
@@ -202,5 +201,6 @@ export function TourMockup({ tab, mock }: { tab: string; mock: TourMock }) {
   if (tab === 'payments') return <PaymentsMock m={mock} />
   if (tab === 'permissions') return <PermissionsMock m={mock} />
   if (tab === 'student') return <StudentMock m={mock} />
+  if (tab === 'groups') return <GroupsMock m={mock} />
   return <LeadsMock m={mock} />
 }

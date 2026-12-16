@@ -7,10 +7,14 @@ import { ArrowRight, LogIn, X } from 'lucide-react'
 export interface NavLink {
   href: string
   label: string
+  /** "Yechimlar" ostidagi band — bir pog'ona ichkarida. */
+  nested?: boolean
+  current?: boolean
 }
 
 interface MobileNavDrawerProps {
   links: NavLink[]
+  homeHref: string
   loginLabel: string
   demoLabel: string
   closeLabel: string
@@ -25,7 +29,7 @@ interface MobileNavDrawerProps {
  * `fixed` bolani butun ekranga emas, header'ning o'ziga bog'lab qo'yadi.
  * Yopiladi: fonni bosganda, Esc'da, havola yoki X bosilganda.
  */
-export function MobileNavDrawer({ links, loginLabel, demoLabel, closeLabel, onClose, onDemo }: MobileNavDrawerProps) {
+export function MobileNavDrawer({ links, homeHref, loginLabel, demoLabel, closeLabel, onClose, onDemo }: MobileNavDrawerProps) {
   useEffect(() => {
     function handleKey(event: KeyboardEvent) {
       if (event.key === 'Escape') onClose()
@@ -54,10 +58,10 @@ export function MobileNavDrawer({ links, loginLabel, demoLabel, closeLabel, onCl
         className='absolute inset-y-0 right-0 flex w-80 max-w-[85vw] flex-col bg-white shadow-2xl animate-in slide-in-from-right duration-200 dark:bg-black'
       >
         <div className='flex items-center justify-between border-b border-neutral-200 px-5 py-4 dark:border-neutral-800'>
-          <span className='flex items-center gap-2'>
+          <a href={homeHref} onClick={onClose} className='flex items-center gap-2'>
             <Image src='/logo.png' alt='' width={28} height={28} className='h-7 w-7' />
             <span className='text-lg font-black tracking-wider text-black dark:text-white'>A.L.I.A</span>
-          </span>
+          </a>
           <button
             type='button'
             onClick={onClose}
@@ -74,7 +78,10 @@ export function MobileNavDrawer({ links, loginLabel, demoLabel, closeLabel, onCl
               key={link.href}
               href={link.href}
               onClick={onClose}
-              className='flex min-h-12 items-center rounded-md px-3 text-base font-semibold text-neutral-800 transition-colors hover:bg-neutral-100 hover:text-blue-600 dark:text-neutral-200 dark:hover:bg-neutral-900 dark:hover:text-blue-400'
+              aria-current={link.current ? 'page' : undefined}
+              className={`flex items-center rounded-md px-3 font-semibold transition-colors hover:bg-neutral-100 hover:text-blue-600 dark:hover:bg-neutral-900 dark:hover:text-blue-400 ${
+                link.nested ? 'min-h-10 pl-7 text-sm' : 'min-h-12 text-base'
+              } ${link.current ? 'text-blue-600 dark:text-blue-400' : 'text-neutral-800 dark:text-neutral-200'}`}
             >
               {link.label}
             </a>

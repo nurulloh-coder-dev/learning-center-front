@@ -1,5 +1,5 @@
 import { DropdownOption } from '@/components/ui/Dropdown'
-import { Language } from '@/context/LanguageContext'
+import type { Locale } from '@/lib/i18n'
 import {
   RoleFilter,
   OldVsNewItem,
@@ -21,16 +21,11 @@ import {
 } from 'lucide-react'
 
 export interface NavTranslations {
-  whyUs: string
-  modules: string
-  tour: string
-  team: string
-  faq: string
   login: string
   bookDemo: string
-  contact: string
   openMenu: string
   closeMenu: string
+  language: string
 }
 
 export interface TeamTranslations {
@@ -131,6 +126,13 @@ export interface TourMock {
   balanceHint: string
   myGroup: string
   teacherLabel: string
+  groupsTitle: string
+  oddDays: string
+  evenDays: string
+  roomLabel: string
+  studentsLabel: string
+  groupOngoing: string
+  groupStarting: string
 }
 
 export interface FaqTranslations {
@@ -153,7 +155,6 @@ export interface FooterTranslations {
   security: string
   modulesTitle: string
   solutionsTitle: string
-  solutions: string[]
   contactTitle: string
   contactSub: string
   contactBtn: string
@@ -189,6 +190,14 @@ export interface DemoModalTranslations {
 }
 
 export interface ContactTranslations {
+  tabsLabel: string
+  tabDemo: string
+  tabPartnership: string
+  tabQuestion: string
+  organizationLabel: string
+  organizationPlaceholder: string
+  partnershipLabel: string
+  partnershipPlaceholder: string
   heading: string
   subheading: string
   nameLabel: string
@@ -226,7 +235,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     id: '1',
     name: 'Nurulloh Islomov',
     role: 'Co-Founder & Backend Engineer',
-    image: '/Nurulloh.png',
+    image: '/team/nurulloh.webp',
     github: 'https://github.com/nurulloh-coder-dev',
     linkedin: 'https://www.linkedin.com/in/nurilloh-islomov-9b4a43386',
   },
@@ -234,7 +243,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     id: '2',
     name: 'Diyor Khasanov',
     role: 'Co-Founder & Frontend Engineer',
-    image: '/Diyor.png',
+    image: '/team/diyor.webp',
     github: 'https://github.com/Diyor-Khasanov-dev',
     linkedin: 'https://linkedin.com/in/diyor-khasanov',
   },
@@ -251,25 +260,20 @@ const TEAM_MEMBERS: TeamMember[] = [
     name: 'Muhammadali Yoqubjonov',
     role: 'Co-Founder & Backend Engineer',
     image:
-      '/Muhammadali.png',
+      '/team/muhammadali.webp',
     github: 'https://github.com/goodman113',
     linkedin: 'https://www.linkedin.com/in/muhammadali-yokubjonov-2241972b6/',
   },
 ]
 
-export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
+export const TRANSLATIONS: Record<Locale, LanguageTranslationBundle> = {
   uz: {
     nav: {
-      whyUs: 'Nega biz',
-      modules: 'Modullar',
-      tour: 'Platforma',
-      team: 'Jamoa',
-      faq: 'KOP',
       login: 'Kirish',
-      contact: 'Savol qoldirish',
+      bookDemo: 'Bepul demo',
       openMenu: 'Menyuni ochish',
       closeMenu: 'Menyuni yopish',
-      bookDemo: 'Bepul demo',
+      language: 'Tilni tanlash',
     },
     team: {
       badge: 'Kompaniya asoschilari',
@@ -474,6 +478,13 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
         balanceHint: "Balans toza",
         myGroup: "Mening guruhim",
         teacherLabel: "O'qituvchi",
+        groupsTitle: 'Guruhlar',
+        oddDays: 'Toq kunlar',
+        evenDays: 'Juft kunlar',
+        roomLabel: 'Xona',
+        studentsLabel: "o'quvchi",
+        groupOngoing: 'Davom etmoqda',
+        groupStarting: 'Boshlanmoqda',
       },
       tabs: [
         {
@@ -575,15 +586,8 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
       brandDesc:
         "O'quv markazlari uchun CRM: lidlar, talabalar, guruhlar, davomat va to'lovlar bitta tizimda.",
       security: "Har bir markaz ma'lumoti alohida va himoyalangan",
-      modulesTitle: 'Modullar',
+      modulesTitle: 'Mahsulot',
       solutionsTitle: 'Yechimlar',
-      solutions: [
-        'Til markazlari',
-        'IT va Dasturlash akademiyalari',
-        'IELTS va Imtihonga tayyorlov',
-        'Ko‘p filialli franchayzalar',
-        'Bolalar va STEM maktablari',
-      ],
       contactTitle: 'Bog‘lanish',
       contactSub: "Savollaringiz bormi?",
       contactAskBtn: 'Savol qoldirish',
@@ -591,6 +595,14 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
       allRightsReserved: 'Barcha huquqlar himoyalangan.',
     },
     contact: {
+      tabsLabel: 'Murojaat turi',
+      tabDemo: 'Demo',
+      tabPartnership: 'Hamkorlik',
+      tabQuestion: 'Savol',
+      organizationLabel: 'Tashkilot yoki kompaniya',
+      organizationPlaceholder: 'Kompaniya nomi',
+      partnershipLabel: 'Taklifingiz',
+      partnershipPlaceholder: 'Qanday hamkorlik nazarda tutyapsiz?',
       heading: 'Savolingiz bormi?',
       subheading: "Yozib qoldiring — jamoamiz siz bilan bog'lanadi.",
       nameLabel: 'Ismingiz',
@@ -667,16 +679,11 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
   },
   ru: {
     nav: {
-      whyUs: 'Почему мы',
-      modules: 'Модули',
-      tour: 'Обзор',
-      team: 'Команда',
-      faq: 'FAQ',
       login: 'Войти',
-      contact: 'Задать вопрос',
+      bookDemo: 'Бесплатное демо',
       openMenu: 'Открыть меню',
       closeMenu: 'Закрыть меню',
-      bookDemo: 'Бесплатное демо',
+      language: 'Выбрать язык',
     },
     team: {
       badge: 'Основатели компании',
@@ -881,6 +888,13 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
         balanceHint: "Долгов нет",
         myGroup: "Моя группа",
         teacherLabel: "Преподаватель",
+        groupsTitle: 'Группы',
+        oddDays: 'Нечётные дни',
+        evenDays: 'Чётные дни',
+        roomLabel: 'Кабинет',
+        studentsLabel: 'учеников',
+        groupOngoing: 'Идёт',
+        groupStarting: 'Набирается',
       },
       tabs: [
         {
@@ -982,15 +996,8 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
       brandDesc:
         'CRM для учебных центров: лиды, ученики, группы, посещаемость и платежи в одной системе.',
       security: "Данные каждого центра хранятся отдельно и защищены",
-      modulesTitle: 'Модули',
+      modulesTitle: 'Продукт',
       solutionsTitle: 'Решения для',
-      solutions: [
-        'Языковых центров',
-        'IT и кодинг академий',
-        'IELTS и подготовки к тестам',
-        'Сетей и франшиз',
-        'Детских и STEM школ',
-      ],
       contactTitle: 'Контакты',
       contactSub: "Есть вопросы?",
       contactAskBtn: 'Задать вопрос',
@@ -998,6 +1005,14 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
       allRightsReserved: 'Все права защищены.',
     },
     contact: {
+      tabsLabel: 'Тип обращения',
+      tabDemo: 'Демо',
+      tabPartnership: 'Сотрудничество',
+      tabQuestion: 'Вопрос',
+      organizationLabel: 'Организация или компания',
+      organizationPlaceholder: 'Название компании',
+      partnershipLabel: 'Ваше предложение',
+      partnershipPlaceholder: 'Какое сотрудничество вы предлагаете?',
       heading: 'Есть вопрос?',
       subheading: 'Оставьте его — команда свяжется с вами.',
       nameLabel: 'Ваше имя',
@@ -1066,412 +1081,6 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
           value: '800+',
           label: '800+ учеников',
           description: 'Крупная сеть и франчайзинг',
-          icon: Building2,
-        },
-      ],
-    },
-  },
-  en: {
-    nav: {
-      whyUs: 'Why Us',
-      modules: 'Modules',
-      tour: 'Tour',
-      team: 'Team',
-      faq: 'FAQ',
-      login: 'Log In',
-      contact: 'Ask a question',
-      openMenu: 'Open menu',
-      closeMenu: 'Close menu',
-      bookDemo: 'Free Demo',
-    },
-    team: {
-      badge: 'Startup Founders & Leadership',
-      heading: 'Meet the Team Behind A.L.I.A',
-      subheading:
-        'Passionate innovators, engineers, and education leaders building the future of learning center operations.',
-      members: TEAM_MEMBERS,
-    },
-    hero: {
-      badge: "Management system for learning centers",
-      titlePart1: "Run your learning center",
-      titleHighlight: "in one system",
-      titlePart2: "",
-      description: "Leads, students, groups, attendance and payments — all in one place. Separate panels for the owner, administrator, teacher and student.",
-      bookDemoBtn: "Get a free demo",
-      watchTourBtn: "See the features",
-      trustTrial: "In Uzbek, Russian and English",
-      trustSetup: "Works great on phones",
-      trustMigration: "1 month free",
-      dashboardTitle: "alia.uz/app",
-      liveSystem: "Sample",
-      activeStudents: "Active students",
-      thisMonth: "+12 this month",
-      monthlyTuition: "Monthly revenue",
-      collected: "from invoices",
-      newLeads: "New leads",
-      readyToEnroll: "5 to call back today",
-      attendanceToday: "Attendance today",
-      qrActive: "marked by teachers",
-      revenueChartTitle: "Monthly revenue",
-      revenueChartSub: "last 6 months",
-      chartCurrent: "Now",
-      liveStreamTitle: "Recent activity",
-      tuitionPaid: "Payment received",
-      qrCheckin: "Attendance marked",
-      newLeadIg: "New lead from the form",
-    },
-    comparison: {
-      badge: "Stop the Excel and Telegram chaos",
-      heading: "What is the old way costing you?",
-      subheading: "Paper and scattered chats lead to lost leads, untracked debts and exhausted administrators.",
-      oldWayTitle: "The old way (Excel, paper and chats)",
-      oldWayTag: "Risk of losses",
-      newWayTitle: "With A.L.I.A",
-      newWayTag: "In one system",
-      items: [
-        {
-          category: "Leads",
-          oldWay: "Enquiries get lost in Telegram and Excel; nobody remembers whom to call back and when.",
-          newWay: "A kanban board, leads arriving automatically through a link, and scheduled call-backs.",
-        },
-        {
-          category: "Attendance",
-          oldWay: "Paper registers or late entries, hard to total at month end.",
-          newWay: "Teachers mark it in a few taps during class — the monthly sheet and Excel are ready.",
-        },
-        {
-          category: "Payments",
-          oldWay: "Cash bookkeeping mistakes, unclear who owes what.",
-          newWay: "Monthly invoices, payment and refund history, every student's balance.",
-        },
-        {
-          category: "Branches and staff",
-          oldWay: "A separate sheet per branch, unclear who can access what.",
-          newWay: "All branches in one system, administrators see only the sections they are allowed to.",
-        },
-      ],
-    },
-    features: {
-      badge: "Features",
-      heading: "Everything your center needs day to day",
-      subheading: "For the owner, administrator, teacher and student — each with their own panel.",
-      filterLabel: "Filter modules by role",
-      requestDemo: "See this module in a demo",
-      roleFilterOptions: [
-        {
-          value: "all",
-          label: "All modules",
-          description: "Everything the platform does",
-          icon: Filter,
-        },
-        {
-          value: "admin",
-          label: "Owner and admin",
-          description: "Statistics, payments and permissions",
-          icon: Building2,
-        },
-        {
-          value: "sales",
-          label: "Leads",
-          description: "Kanban and automatic leads",
-          icon: PhoneCall,
-        },
-        {
-          value: "teacher",
-          label: "Teachers",
-          description: "Attendance and groups",
-          icon: ClipboardCheck,
-        },
-      ],
-      modules: [
-        {
-          id: "crm",
-          role: "sales",
-          title: "Leads: CRM and kanban",
-          tagline: "Turn enquiries into students",
-          description: "Leads on a kanban board by status. Requests through your Instagram and Telegram link arrive automatically.",
-          badge: "Automatic leads",
-          icon: PhoneCall,
-          color: "from-amber-500/20 to-orange-500/20 border-amber-500/30 text-amber-400",
-          highlights: ["Kanban with drag and drop", "Automatic leads via a link", "Scheduled call-backs", "Enroll a lead into a group in one click"],
-        },
-        {
-          id: "student-mgmt",
-          role: "admin",
-          title: "Students, groups and lessons",
-          tagline: "Your center's structure in one place",
-          description: "Students, teachers, groups, schedules and course levels — all in one panel.",
-          badge: "Organized data",
-          icon: GraduationCap,
-          color: "from-violet-500/20 to-purple-500/20 border-violet-500/30 text-violet-400",
-          highlights: ["Group schedules and lessons", "Course levels and monthly fee", "Assign students to groups", "Quick search by phone"],
-        },
-        {
-          id: "attendance",
-          role: "teacher",
-          title: "Attendance",
-          tagline: "Teachers mark it in class",
-          description: "The teacher starts the lesson and marks attendance in a few taps. Students see it in their cabinet.",
-          badge: "In a few taps",
-          icon: ClipboardCheck,
-          color: "from-emerald-500/20 to-teal-500/20 border-emerald-500/30 text-emerald-400",
-          highlights: ["Present, absent, excused", "Monthly attendance sheet", "Excel export and printing", "Visible in the student cabinet"],
-        },
-        {
-          id: "finance",
-          role: "admin",
-          title: "Invoices and payments",
-          tagline: "Always clear who paid what",
-          description: "Monthly invoices, receiving payments and refunds — with every student's balance.",
-          badge: "Transparent finances",
-          icon: CreditCard,
-          color: "from-blue-500/20 to-cyan-500/20 border-blue-500/30 text-blue-400",
-          highlights: ["Monthly invoices", "Payments and refunds", "Printable receipts", "Student balance and debts"],
-        },
-        {
-          id: "analytics",
-          role: "admin",
-          title: "Statistics and branches",
-          tagline: "The big picture for the owner",
-          description: "Monthly revenue chart, lead statuses, recent payments and branches — on one dashboard.",
-          badge: "For owners",
-          icon: BarChart3,
-          color: "from-indigo-500/20 to-sky-500/20 border-indigo-500/30 text-indigo-400",
-          highlights: ["Monthly revenue chart", "Lead statuses", "Recent payments", "Multiple branches"],
-        },
-        {
-          id: "roles",
-          role: "admin",
-          title: "Roles and security",
-          tagline: "Everyone sees only their part",
-          description: "Owner, administrator, teacher and student — each in their own panel. Administrators only get the sections they need.",
-          badge: "Permissions",
-          icon: ShieldCheck,
-          color: "from-pink-500/20 to-rose-500/20 border-pink-500/30 text-pink-400",
-          highlights: ["Four panels", "Per-section permissions", "Uzbek, Russian and English", "Light and dark mode"],
-        },
-      ],
-    },
-    tour: {
-      badge: "Inside the platform",
-      heading: "See how the system works",
-      subheading: "Click through the sections to see how each one works.",
-      seeDemoBtn: "Book a live demo",
-      liveInterface: "Interface",
-      synced: "In one system",
-      mock: {
-        leadColumns: ["New", "Call later", "Enrolled", "Rejected"],
-        rejectedReason: "Price too high",
-        permFullAdmin: "Administrator with full access",
-        permLimitedAdmin: "Administrator with limited access",
-        permSees: "Sees in the menu",
-        permNames: ["Leads", "Employees", "Teachers", "Students", "Payments", "Groups and attendance"],
-        monthLabel: "October",
-        callToday: "Call: today 15:00",
-        groupLabel: "Group",
-        lessonTitle: "IELTS 4 — today's lesson",
-        present: "Present",
-        absent: "Absent",
-        excused: "Excused",
-        markedNote: "Marked by the teacher — already in the monthly sheet",
-        invoicesTitle: "Invoices — October",
-        paid: "Paid",
-        pending: "Pending",
-        overdue: "Overdue",
-        paymentsTitle: "Payment history",
-        monthlyFee: "Monthly fee",
-        paidAction: "Paid",
-        myAttendance: "My attendance",
-        attendanceSummary: "Attended 11 of 12 lessons this month.",
-        myBalance: "My balance",
-        balanceHint: "No debt",
-        myGroup: "My group",
-        teacherLabel: "Teacher",
-      },
-      tabs: [
-        {
-          id: "crm",
-          label: "Leads",
-          title: "Turn enquiries into students",
-          desc: "Leads on a kanban board by status. Schedule a call-back for the right time and enroll a lead into a group in one click.",
-          metrics: [
-            { label: "Statuses", val: "4", trend: "Kanban" },
-            { label: "Lead source", val: "Link", trend: "Instagram, Telegram" },
-            { label: "Call-back", val: "Reminder", trend: "Day and time" },
-          ],
-        },
-        {
-          id: "attendance",
-          label: "Attendance",
-          title: "Attendance in a few taps",
-          desc: "The teacher starts the lesson and marks each student. The monthly sheet builds itself.",
-          metrics: [
-            { label: "Marking", val: "3 states", trend: "Present, absent, excused" },
-            { label: "Sheet", val: "Monthly", trend: "Per group" },
-            { label: "Export", val: "Excel", trend: "Printing too" },
-          ],
-        },
-        {
-          id: "payments",
-          label: "Payments",
-          title: "Always clear who paid what",
-          desc: "Find the student — the invoice is picked for you; enter the amount and take the payment. Refunds are separate, with a reason.",
-          metrics: [
-            { label: "Invoice", val: "Monthly", trend: "Per group" },
-            { label: "Refund", val: "With a reason", trend: "Separate button" },
-            { label: "Receipt", val: "Print", trend: "For every payment" },
-          ],
-        },
-        {
-          id: "permissions",
-          label: "Permissions",
-          title: "Each administrator sees only what they need",
-          desc: "When you create an administrator you choose which sections they can open. One gets everything, another only students. After sign-in everyone sees just their own sections.",
-          metrics: [
-            { label: "Permissions", val: "6", trend: "Per section" },
-            { label: "Administrators", val: "No limit", trend: "As many as needed" },
-            { label: "Sign-in", val: "By role", trend: "Menu adapts" },
-          ],
-        },
-        {
-          id: "student",
-          label: "Student cabinet",
-          title: "Students see their own data",
-          desc: "From their phone students see their group, teacher, schedule, attendance and balance.",
-          metrics: [
-            { label: "Balance", val: "Always exact", trend: "Debt or credit" },
-            { label: "Attendance", val: "Month by month", trend: "Up to 3 months" },
-            { label: "Group", val: "Schedule", trend: "With the teacher" },
-          ],
-        },
-      ],
-    },
-    faq: {
-      badge: "Got questions?",
-      heading: "Frequently asked questions",
-      subheading: "About bringing A.L.I.A to your center.",
-      faqs: [
-        {
-          q: "Does it support multiple branches?",
-          a: "Yes. All branches live in one system: the owner sees overall statistics, administrators and students belong to a branch.",
-        },
-        {
-          q: "How do leads arrive from Instagram?",
-          a: "The administrator creates a dedicated link for the center and puts it in the Instagram bio or on Telegram. The client fills in the form — the lead appears as \"New\" automatically.",
-        },
-        {
-          q: "Can teachers and students sign in?",
-          a: "Yes. Teachers see their groups and attendance; students see their group, attendance and balance in their own cabinet.",
-        },
-        {
-          q: "How do we enter our existing data?",
-          a: "Students, groups and teachers are entered into the system; during the demo we agree on the easiest way for your data volume.",
-        },
-        {
-          q: "Is our data safe?",
-          a: "Each center's data is stored separately, connections are encrypted (HTTPS), and every staff member sees only the sections they are allowed to.",
-        },
-        {
-          q: "Can we see it before buying?",
-          a: "Yes — the first month is free, and our team shows the system live using your center as the example.",
-        },
-      ],
-    },
-    cta: {
-      heading: "Ready to bring order to your center?",
-      subheading: "See a live demo — we will show the system using your center as the example.",
-      bookDemoBtn: "Book a live demo",
-      freeTrialBtn: "See the features",
-      guaranteeText: "Free • No commitment • In Uzbek, Russian and English",
-    },
-    footer: {
-      brandDesc:
-        'A CRM for learning centers: leads, students, groups, attendance and payments in one system.',
-      security: "Each center's data is kept separate and protected",
-      modulesTitle: 'Modules',
-      solutionsTitle: 'Solutions For',
-      solutions: [
-        'Language Centers',
-        'IT & Coding Academies',
-        'IELTS & Test Prep Studios',
-        'Multi-Branch Franchises',
-        'Kids & STEM Schools',
-      ],
-      contactTitle: 'Get in Touch',
-      contactSub: "Have questions?",
-      contactAskBtn: 'Ask a question',
-      contactBtn: "Request a demo",
-      allRightsReserved: 'All rights reserved.',
-    },
-    contact: {
-      heading: 'Have a question?',
-      subheading: 'Leave it here — our team will get back to you.',
-      nameLabel: 'Your name',
-      namePlaceholder: 'e.g. Akmal Umarov',
-      phoneLabel: 'Phone number',
-      phonePlaceholder: '+998 90 123 45 67',
-      messageLabel: 'Your question',
-      messagePlaceholder: 'e.g. Is there a limit on branches?',
-      submitBtn: 'Send',
-      sendingBtn: 'Sending…',
-      successTitle: 'Your question was sent',
-      successMessage: 'Thank you! We will contact you soon.',
-      errorPhone: 'Enter the full phone number: +998 90 123 45 67',
-      errorServer: 'Could not send. Please try again a bit later.',
-    },
-    demoModal: {
-      personalizedWalkthrough: 'Personalized 1-on-1 Walkthrough',
-      title: 'Book a Live Demo for Your Center',
-      subtitle: 'See how A.L.I.A fits your learning center’s exact workflow & branch structure.',
-      confirmedTitle: 'Demo Request Confirmed!',
-      confirmedMessage: "Thank you! Our team will contact you soon to agree on a demo time.",
-      stepContact: 'Contact Info',
-      stepScale: 'Center Scale',
-      fullNameLabel: 'Your Full Name',
-      fullNamePlaceholder: 'e.g., Akmal Umarov',
-      phoneLabel: 'Phone / WhatsApp Number',
-      phonePlaceholder: '+998 90 123 45 67',
-      centerNameLabel: 'Learning Center Name',
-      centerNamePlaceholder: 'e.g., Cambridge Education Hub',
-      nextCapacityBtn: 'Next: Select Student Capacity',
-      studentsDropdownLabel: 'Number of Active Students',
-      studentsSearchPlaceholder: 'Filter student capacity...',
-      preferredTimeLabel: 'Preferred Time for Demo Call',
-      timeOptions: [
-        'Morning (9:00 - 12:00)',
-        'Afternoon (12:00 - 17:00)',
-        'Evening (17:00 - 20:00)',
-        'Anytime Today',
-      ],
-      backBtn: 'Back',
-      confirmBtn: 'Confirm & Book Demo',
-      sendingBtn: 'Sending…',
-      errorPhone: 'Enter the full phone number: +998 90 123 45 67',
-      errorServer: 'Could not send the request. Please try again a bit later.',
-      studentsOptions: [
-        {
-          value: 'Under 100',
-          label: 'Under 100 Students',
-          description: 'Boutique single branch / studio',
-          icon: Users,
-        },
-        {
-          value: '100-300',
-          label: '100 - 300 Students',
-          description: 'Growing academy / 1-2 branches',
-          icon: Users,
-          badge: 'Popular',
-        },
-        {
-          value: '300-800',
-          label: '300 - 800 Students',
-          description: 'Established multi-branch center',
-          icon: Users,
-        },
-        {
-          value: '800+',
-          label: '800+ students',
-          description: 'Large network & franchise',
           icon: Building2,
         },
       ],

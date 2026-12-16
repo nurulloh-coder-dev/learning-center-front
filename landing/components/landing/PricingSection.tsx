@@ -22,7 +22,7 @@ export function PricingSection() {
   const t = PRICING_TRANSLATIONS[language]
   const discount = monthsDiscountPercent(months)
   // 3.75 → "3,75": uz/ru da kasr vergul bilan yoziladi.
-  const discountText = language === 'en' ? String(discount) : String(discount).replace('.', ',')
+  const discountText = String(discount).replace('.', ',')
 
   return (
     <section id='pricing' className='py-24 bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 transition-colors duration-200'>

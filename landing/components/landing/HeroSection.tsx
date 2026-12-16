@@ -1,5 +1,3 @@
-'use client'
-
 import {
   Zap,
   ArrowRight,
@@ -10,11 +8,12 @@ import {
   ShieldCheck,
   Sparkles,
 } from 'lucide-react'
-import { useDemoModal } from '@/context/DemoModalContext'
-import { useLanguage } from '@/context/LanguageContext'
 import { TRANSLATIONS } from '@/data/translations'
 import { AnimateOnScroll } from '@/components/ui/AnimateOnScroll'
 import { CountUp } from '@/components/ui/CountUp'
+import { DemoButton } from '@/components/ui/DemoButton'
+import type { Locale } from '@/lib/i18n'
+import { pagePath } from '@/lib/routes'
 
 // Namuna hodisalar — statik. Ilgari bu yerda o'zi chiqib turadigan "jonli"
 // bildirishnomalar bor edi; ular soxta faollik ko'rsatardi, olib tashlandi.
@@ -24,10 +23,13 @@ const SAMPLE_EVENTS = [
   { id: '3', detail: 'Sardor B. — Instagram havolasi', time: '13:51' },
 ]
 
-export function HeroSection() {
-  const { openDemoModal } = useDemoModal()
-  const { language } = useLanguage()
-  const t = TRANSLATIONS[language].hero
+/**
+ * Server komponent: sarlavha va matn HTML'da darhol ko'rinadi. Ilgari ular
+ * `AnimateOnScroll` ichida edi — JS yuklanguncha shaffof turardi va telefonda
+ * LCP (eng katta element chizilishi) kechikardi.
+ */
+export function HeroSection({ locale }: { locale: Locale }) {
+  const t = TRANSLATIONS[locale].hero
 
   return (
     <section className='relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden bg-white dark:bg-black text-neutral-900 dark:text-neutral-100 transition-colors duration-200'>
@@ -48,36 +50,29 @@ export function HeroSection() {
             </AnimateOnScroll>
 
             {/* Title */}
-            <AnimateOnScroll variant='fade-up' delay={100}>
-              <h1 className='text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.15] text-neutral-900 dark:text-white lg:min-h-[17.25rem] xl:min-h-[12.9rem]'>
-                {t.titlePart1}{' '}
-                <span className='text-blue-600 dark:text-blue-500 underline decoration-blue-600/30 underline-offset-8'>
-                  {t.titleHighlight}
-                </span>{' '}
-                {t.titlePart2}
-              </h1>
-            </AnimateOnScroll>
+            <h1 className='text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.15] text-neutral-900 dark:text-white lg:min-h-[17.25rem] xl:min-h-[12.9rem]'>
+              {t.titlePart1}{' '}
+              <span className='text-blue-600 dark:text-blue-500 underline decoration-blue-600/30 underline-offset-8'>
+                {t.titleHighlight}
+              </span>{' '}
+              {t.titlePart2}
+            </h1>
 
             {/* Description */}
-            <AnimateOnScroll variant='fade-up' delay={200}>
-              <p className='text-base sm:text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-2xl mx-auto lg:mx-0 font-normal min-h-[6.5rem] sm:min-h-[5.5rem]'>
-                {t.description}
-              </p>
-            </AnimateOnScroll>
+            <p className='text-base sm:text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-2xl mx-auto lg:mx-0 font-normal min-h-[6.5rem] sm:min-h-[5.5rem]'>
+              {t.description}
+            </p>
 
             {/* Action Buttons */}
             <AnimateOnScroll variant='fade-up' delay={300}>
               <div className='grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 max-w-xl mx-auto lg:mx-0'>
-                <button
-                  onClick={openDemoModal}
-                  className='inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-md bg-blue-600 hover:bg-blue-700 text-white px-4 py-3.5 text-base font-semibold shadow-xs transition-all active:scale-95 cursor-pointer group'
-                >
+                <DemoButton className='inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-md bg-blue-600 hover:bg-blue-700 text-white px-4 py-3.5 text-base font-semibold shadow-xs transition-all active:scale-95 cursor-pointer group'>
                   <span>{t.bookDemoBtn}</span>
                   <ArrowRight className='h-4 w-4 group-hover:translate-x-1 transition-transform' />
-                </button>
+                </DemoButton>
 
                 <a
-                  href='#tour'
+                  href={pagePath('features', locale)}
                   className='inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-md border border-neutral-300 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 px-4 py-3.5 text-base font-semibold text-neutral-800 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-all active:scale-95'
                 >
                   <Play className='h-3.5 w-3.5 fill-current text-blue-600 dark:text-blue-400 ml-0.5' />

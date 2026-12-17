@@ -1,4 +1,5 @@
-import { Language } from '@/context/LanguageContext'
+import type { Locale, WrittenLocale } from '@/lib/i18n'
+import { cyrillicDeep } from '@/lib/cyrillic'
 
 export interface PricingTranslations {
   nav: string
@@ -19,7 +20,7 @@ export interface PricingTranslations {
   note: string
 }
 
-export const PRICING_TRANSLATIONS: Record<Language, PricingTranslations> = {
+const WRITTEN: Record<WrittenLocale, PricingTranslations> = {
   uz: {
     nav: 'Narxlar',
     badge: 'Narxlar',
@@ -74,4 +75,9 @@ export const PRICING_TRANSLATIONS: Record<Language, PricingTranslations> = {
     cta: 'Free demo',
     note: 'Prices in UZS. From 2 months: 1.25% off per month, 15% for 12 months.',
   },
+}
+
+export const PRICING_TRANSLATIONS: Record<Locale, PricingTranslations> = {
+  ...WRITTEN,
+  'uz-cyrl': cyrillicDeep(WRITTEN.uz),
 }

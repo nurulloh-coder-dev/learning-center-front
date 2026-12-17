@@ -1,5 +1,6 @@
 import { DropdownOption } from '@/components/ui/Dropdown'
-import { Language } from '@/context/LanguageContext'
+import type { Locale, WrittenLocale } from '@/lib/i18n'
+import { cyrillicDeep } from '@/lib/cyrillic'
 import {
   RoleFilter,
   OldVsNewItem,
@@ -21,16 +22,11 @@ import {
 } from 'lucide-react'
 
 export interface NavTranslations {
-  whyUs: string
-  modules: string
-  tour: string
-  team: string
-  faq: string
   login: string
   bookDemo: string
-  contact: string
   openMenu: string
   closeMenu: string
+  language: string
 }
 
 export interface TeamTranslations {
@@ -131,6 +127,14 @@ export interface TourMock {
   balanceHint: string
   myGroup: string
   teacherLabel: string
+  groupsTitle: string
+  oddDays: string
+  evenDays: string
+  roomLabel: string
+  studentsLabel: string
+  groupOngoing: string
+  groupStarting: string
+  currency: string
 }
 
 export interface FaqTranslations {
@@ -153,7 +157,6 @@ export interface FooterTranslations {
   security: string
   modulesTitle: string
   solutionsTitle: string
-  solutions: string[]
   contactTitle: string
   contactSub: string
   contactBtn: string
@@ -189,6 +192,14 @@ export interface DemoModalTranslations {
 }
 
 export interface ContactTranslations {
+  tabsLabel: string
+  tabDemo: string
+  tabPartnership: string
+  tabQuestion: string
+  organizationLabel: string
+  organizationPlaceholder: string
+  partnershipLabel: string
+  partnershipPlaceholder: string
   heading: string
   subheading: string
   nameLabel: string
@@ -226,7 +237,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     id: '1',
     name: 'Nurulloh Islomov',
     role: 'Co-Founder & Backend Engineer',
-    image: '/Nurulloh.png',
+    image: '/team/nurulloh.webp',
     github: 'https://github.com/nurulloh-coder-dev',
     linkedin: 'https://www.linkedin.com/in/nurilloh-islomov-9b4a43386',
   },
@@ -234,7 +245,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     id: '2',
     name: 'Diyor Khasanov',
     role: 'Co-Founder & Frontend Engineer',
-    image: '/Diyor.png',
+    image: '/team/diyor.webp',
     github: 'https://github.com/Diyor-Khasanov-dev',
     linkedin: 'https://linkedin.com/in/diyor-khasanov',
   },
@@ -251,25 +262,20 @@ const TEAM_MEMBERS: TeamMember[] = [
     name: 'Muhammadali Yoqubjonov',
     role: 'Co-Founder & Backend Engineer',
     image:
-      '/Muhammadali.png',
+      '/team/muhammadali.webp',
     github: 'https://github.com/goodman113',
     linkedin: 'https://www.linkedin.com/in/muhammadali-yokubjonov-2241972b6/',
   },
 ]
 
-export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
+const WRITTEN: Record<WrittenLocale, LanguageTranslationBundle> = {
   uz: {
     nav: {
-      whyUs: 'Nega biz',
-      modules: 'Modullar',
-      tour: 'Platforma',
-      team: 'Jamoa',
-      faq: 'KOP',
       login: 'Kirish',
-      contact: 'Savol qoldirish',
+      bookDemo: 'Bepul demo',
       openMenu: 'Menyuni ochish',
       closeMenu: 'Menyuni yopish',
-      bookDemo: 'Bepul demo',
+      language: 'Tilni tanlash',
     },
     team: {
       badge: 'Kompaniya asoschilari',
@@ -474,6 +480,14 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
         balanceHint: "Balans toza",
         myGroup: "Mening guruhim",
         teacherLabel: "O'qituvchi",
+        groupsTitle: 'Guruhlar',
+        oddDays: 'Toq kunlar',
+        evenDays: 'Juft kunlar',
+        roomLabel: 'Xona',
+        studentsLabel: "o'quvchi",
+        groupOngoing: 'Davom etmoqda',
+        groupStarting: 'Boshlanmoqda',
+        currency: "so'm",
       },
       tabs: [
         {
@@ -575,15 +589,8 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
       brandDesc:
         "O'quv markazlari uchun CRM: lidlar, talabalar, guruhlar, davomat va to'lovlar bitta tizimda.",
       security: "Har bir markaz ma'lumoti alohida va himoyalangan",
-      modulesTitle: 'Modullar',
+      modulesTitle: 'Mahsulot',
       solutionsTitle: 'Yechimlar',
-      solutions: [
-        'Til markazlari',
-        'IT va Dasturlash akademiyalari',
-        'IELTS va Imtihonga tayyorlov',
-        'Ko‘p filialli franchayzalar',
-        'Bolalar va STEM maktablari',
-      ],
       contactTitle: 'Bog‘lanish',
       contactSub: "Savollaringiz bormi?",
       contactAskBtn: 'Savol qoldirish',
@@ -591,6 +598,14 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
       allRightsReserved: 'Barcha huquqlar himoyalangan.',
     },
     contact: {
+      tabsLabel: 'Murojaat turi',
+      tabDemo: 'Demo',
+      tabPartnership: 'Hamkorlik',
+      tabQuestion: 'Savol',
+      organizationLabel: 'Tashkilot yoki kompaniya',
+      organizationPlaceholder: 'Kompaniya nomi',
+      partnershipLabel: 'Taklifingiz',
+      partnershipPlaceholder: 'Qanday hamkorlik nazarda tutyapsiz?',
       heading: 'Savolingiz bormi?',
       subheading: "Yozib qoldiring — jamoamiz siz bilan bog'lanadi.",
       nameLabel: 'Ismingiz',
@@ -667,16 +682,11 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
   },
   ru: {
     nav: {
-      whyUs: 'Почему мы',
-      modules: 'Модули',
-      tour: 'Обзор',
-      team: 'Команда',
-      faq: 'FAQ',
       login: 'Войти',
-      contact: 'Задать вопрос',
+      bookDemo: 'Бесплатное демо',
       openMenu: 'Открыть меню',
       closeMenu: 'Закрыть меню',
-      bookDemo: 'Бесплатное демо',
+      language: 'Выбрать язык',
     },
     team: {
       badge: 'Основатели компании',
@@ -881,6 +891,14 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
         balanceHint: "Долгов нет",
         myGroup: "Моя группа",
         teacherLabel: "Преподаватель",
+        groupsTitle: 'Группы',
+        oddDays: 'Нечётные дни',
+        evenDays: 'Чётные дни',
+        roomLabel: 'Кабинет',
+        studentsLabel: 'учеников',
+        groupOngoing: 'Идёт',
+        groupStarting: 'Набирается',
+        currency: "сум",
       },
       tabs: [
         {
@@ -982,15 +1000,8 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
       brandDesc:
         'CRM для учебных центров: лиды, ученики, группы, посещаемость и платежи в одной системе.',
       security: "Данные каждого центра хранятся отдельно и защищены",
-      modulesTitle: 'Модули',
+      modulesTitle: 'Продукт',
       solutionsTitle: 'Решения для',
-      solutions: [
-        'Языковых центров',
-        'IT и кодинг академий',
-        'IELTS и подготовки к тестам',
-        'Сетей и франшиз',
-        'Детских и STEM школ',
-      ],
       contactTitle: 'Контакты',
       contactSub: "Есть вопросы?",
       contactAskBtn: 'Задать вопрос',
@@ -998,6 +1009,14 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
       allRightsReserved: 'Все права защищены.',
     },
     contact: {
+      tabsLabel: 'Тип обращения',
+      tabDemo: 'Демо',
+      tabPartnership: 'Сотрудничество',
+      tabQuestion: 'Вопрос',
+      organizationLabel: 'Организация или компания',
+      organizationPlaceholder: 'Название компании',
+      partnershipLabel: 'Ваше предложение',
+      partnershipPlaceholder: 'Какое сотрудничество вы предлагаете?',
       heading: 'Есть вопрос?',
       subheading: 'Оставьте его — команда свяжется с вами.',
       nameLabel: 'Ваше имя',
@@ -1073,16 +1092,11 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
   },
   en: {
     nav: {
-      whyUs: 'Why Us',
-      modules: 'Modules',
-      tour: 'Tour',
-      team: 'Team',
-      faq: 'FAQ',
       login: 'Log In',
-      contact: 'Ask a question',
+      bookDemo: 'Free Demo',
       openMenu: 'Open menu',
       closeMenu: 'Close menu',
-      bookDemo: 'Free Demo',
+      language: 'Choose language',
     },
     team: {
       badge: 'Startup Founders & Leadership',
@@ -1287,6 +1301,14 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
         balanceHint: "No debt",
         myGroup: "My group",
         teacherLabel: "Teacher",
+        groupsTitle: 'Groups',
+        oddDays: 'Odd days',
+        evenDays: 'Even days',
+        roomLabel: 'Room',
+        studentsLabel: 'students',
+        groupOngoing: 'Ongoing',
+        groupStarting: 'Starting',
+        currency: "UZS",
       },
       tabs: [
         {
@@ -1388,15 +1410,8 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
       brandDesc:
         'A CRM for learning centers: leads, students, groups, attendance and payments in one system.',
       security: "Each center's data is kept separate and protected",
-      modulesTitle: 'Modules',
+      modulesTitle: 'Product',
       solutionsTitle: 'Solutions For',
-      solutions: [
-        'Language Centers',
-        'IT & Coding Academies',
-        'IELTS & Test Prep Studios',
-        'Multi-Branch Franchises',
-        'Kids & STEM Schools',
-      ],
       contactTitle: 'Get in Touch',
       contactSub: "Have questions?",
       contactAskBtn: 'Ask a question',
@@ -1404,6 +1419,14 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
       allRightsReserved: 'All rights reserved.',
     },
     contact: {
+      tabsLabel: 'Request type',
+      tabDemo: 'Demo',
+      tabPartnership: 'Partnership',
+      tabQuestion: 'Question',
+      organizationLabel: 'Organization or company',
+      organizationPlaceholder: 'Company name',
+      partnershipLabel: 'Your proposal',
+      partnershipPlaceholder: 'What kind of partnership do you have in mind?',
       heading: 'Have a question?',
       subheading: 'Leave it here — our team will get back to you.',
       nameLabel: 'Your name',
@@ -1477,4 +1500,9 @@ export const TRANSLATIONS: Record<Language, LanguageTranslationBundle> = {
       ],
     },
   },
+}
+
+export const TRANSLATIONS: Record<Locale, LanguageTranslationBundle> = {
+  ...WRITTEN,
+  'uz-cyrl': cyrillicDeep(WRITTEN.uz),
 }

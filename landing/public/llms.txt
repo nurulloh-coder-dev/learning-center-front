@@ -1,0 +1,42 @@
+# ALIA
+
+> ALIA (A.L.I.A — Academic Lead & Intelligence Assistant) is a web-based CRM and management system for learning centers: lead CRM with a public enquiry form, electronic attendance, student payment tracking with monthly invoices, groups and class schedule, branches, and separate panels for the owner, administrator, teacher and student. Available in Uzbek (Latin and Cyrillic), Russian and English.
+
+The site is a public landing page. The application itself is at /login and is not meant for indexing.
+
+## Pages (English)
+
+- [Home](https://www.alia.uz/en): CRM and software for learning centers — overview of all sections.
+- [Features](https://www.alia.uz/en/features): Lead board and enquiry form, attendance, invoices and payments, groups, branches, roles and permissions.
+- [Attendance software](https://www.alia.uz/en/attendance-software): Teachers mark present, absent or excused in class; monthly table, printable register, CSV export.
+- [Payment tracking](https://www.alia.uz/en/payment-tracking): Monthly invoices, payment and refund history, printed receipts, overdue invoices and student balance.
+- [Lead CRM](https://www.alia.uz/en/crm-for-learning-centers): Enquiries from an Instagram or Telegram form link, status board, call reminders, rejection reasons.
+- [Groups and schedule](https://www.alia.uz/en/class-schedule): Course levels, odd/even days, room and teacher, adding students, Excel/CSV import.
+- [Pricing](https://www.alia.uz/en/pricing): Plans by number of students (Start, Standard, Pro, Premium); all modules in every plan; first month free.
+- [FAQ](https://www.alia.uz/en/faq): Questions about attendance, payments, leads, groups, branches, security and rollout.
+- [Team](https://www.alia.uz/en/team): The engineers building ALIA.
+- [Contact](https://www.alia.uz/en/contact): Request a demo, propose a partnership or ask a question.
+
+## Pages (Uzbek)
+
+- [Bosh sahifa](https://www.alia.uz/): O'quv markaz uchun CRM va dastur — barcha bo'limlarning qisqa ko'rinishi.
+- [Imkoniyatlar](https://www.alia.uz/imkoniyatlar): Lidlar doskasi va ariza formasi, davomat, hisob-fakturalar va to'lovlar, guruhlar, filiallar, ruxsatlar.
+- [Davomat dasturi](https://www.alia.uz/davomat-dasturi): O'qituvchi darsda keldi/kelmadi/sababli belgilaydi; oylik jadval, jurnalni chop etish, CSV.
+- [To'lov nazorati](https://www.alia.uz/tolov-nazorati): Oylik hisob-fakturalar, to'lov va qaytarish tarixi, chek, muddati o'tgan hisoblar, o'quvchi balansi.
+- [Lidlar CRM](https://www.alia.uz/lidlar-crm): Instagram va Telegram havolasi orqali arizalar, holat ustunlari, qo'ng'iroq eslatmasi, rad etish sababi.
+- [Guruhlar va jadval](https://www.alia.uz/guruhlar-jadval): Kurs darajalari, toq/juft kunlar, xona va o'qituvchi, o'quvchilarni biriktirish, Excel/CSV import.
+- [Narxlar](https://www.alia.uz/narxlar): O'quvchilar soniga qarab tariflar; hamma tarifda barcha modullar; birinchi oy bepul.
+- [Savollar](https://www.alia.uz/savollar): Davomat, to'lovlar, lidlar, guruhlar, filiallar, xavfsizlik va joriy etish haqida savollar.
+- [Jamoa](https://www.alia.uz/jamoa): ALIA'ni yaratayotgan muhandislar.
+- [Bog'lanish](https://www.alia.uz/boglanish): Demo so'rash, hamkorlik taklifi yoki savol qoldirish.
+
+## Languages
+
+- [O'zbekcha (uz-Latn)](https://www.alia.uz/)
+- [Ўзбекча (uz-Cyrl)](https://www.alia.uz/uz-cyrl)
+- [Русский (ru)](https://www.alia.uz/ru)
+- [English (en)](https://www.alia.uz/en)
+
+## Optional
+
+- [Sitemap](https://www.alia.uz/sitemap.xml): All 40 pages with language alternates.

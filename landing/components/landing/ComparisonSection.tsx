@@ -1,14 +1,11 @@
-'use client'
-
 import React from 'react'
 import { XCircle, CheckCircle2, AlertTriangle, Sparkles } from 'lucide-react'
-import { useLanguage } from '@/context/LanguageContext'
 import { TRANSLATIONS } from '@/data/translations'
+import type { Locale } from '@/lib/i18n'
 import { AnimateOnScroll } from '@/components/ui/AnimateOnScroll'
 
-export function ComparisonSection() {
-  const { language } = useLanguage()
-  const t = TRANSLATIONS[language].comparison
+export function ComparisonSection({ locale }: { locale: Locale }) {
+  const t = TRANSLATIONS[locale].comparison
 
   return (
     <section id='comparison' className='py-24 relative overflow-hidden bg-white dark:bg-black text-neutral-900 dark:text-neutral-100 transition-colors duration-200'>

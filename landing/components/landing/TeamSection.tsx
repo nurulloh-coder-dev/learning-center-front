@@ -1,11 +1,9 @@
-'use client'
-
 import React from 'react'
 import Image from 'next/image'
 import { BadgeCheck, Globe, Users } from 'lucide-react'
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa6'
-import { useLanguage } from '@/context/LanguageContext'
 import { TRANSLATIONS } from '@/data/translations'
+import type { Locale } from '@/lib/i18n'
 import { AnimateOnScroll } from '@/components/ui/AnimateOnScroll'
 
 function getInitials(name: string) {
@@ -17,14 +15,20 @@ function getInitials(name: string) {
     .join('')
 }
 
-export function TeamSection() {
-  const { language } = useLanguage()
-  const t = TRANSLATIONS[language].team
+interface TeamSectionProps {
+  locale: Locale
+  /** Jamoa sahifasida bo'lim sarlavhasi sahifaning H1 i bo'ladi. */
+  headingLevel?: 'h1' | 'h2'
+}
+
+export function TeamSection({ locale, headingLevel = 'h2' }: TeamSectionProps) {
+  const t = TRANSLATIONS[locale].team
+  const Heading = headingLevel
 
   return (
     <section
       id='team'
-      className='relative overflow-hidden bg-white dark:bg-black py-24 transition-colors duration-200 sm:py-28 scroll-mt-28 sm:scroll-mt-32 border-b border-neutral-200 dark:border-neutral-800'
+      className='relative overflow-hidden bg-white dark:bg-black pt-28 pb-24 transition-colors duration-200 sm:py-28 scroll-mt-28 sm:scroll-mt-32 border-b border-neutral-200 dark:border-neutral-800'
     >
       <div className='relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
         <AnimateOnScroll variant='fade-up' delay={0}>
@@ -33,9 +37,9 @@ export function TeamSection() {
               <Users className='h-3.5 w-3.5 text-blue-600 dark:text-blue-400' aria-hidden='true' />
               <span>{t.badge}</span>
             </div>
-            <h2 className='text-3xl font-black leading-tight tracking-tight text-neutral-900 dark:text-white sm:text-4xl lg:text-5xl'>
+            <Heading className='text-3xl font-black leading-tight tracking-tight text-neutral-900 dark:text-white sm:text-4xl lg:text-5xl'>
               {t.heading}
-            </h2>
+            </Heading>
             <p className='text-base leading-relaxed text-neutral-600 dark:text-neutral-400 sm:text-lg'>
               {t.subheading}
             </p>

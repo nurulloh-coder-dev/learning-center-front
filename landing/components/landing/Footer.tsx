@@ -1,27 +1,43 @@
-'use client'
-
 import React from 'react'
 import Image from 'next/image'
 import { ShieldCheck, MessageSquare } from 'lucide-react'
-import { useDemoModal } from '@/context/DemoModalContext'
-import { useLanguage } from '@/context/LanguageContext'
 import { TRANSLATIONS } from '@/data/translations'
+import { PAGE_META } from '@/data/pages/meta'
+import { PAGE_UI } from '@/data/pages/ui'
+import { DemoButton } from '@/components/ui/DemoButton'
+import type { Locale } from '@/lib/i18n'
+import { PROBLEM_PAGE_KEYS, pagePath, type PageKey } from '@/lib/routes'
 
-export function Footer() {
-  const { openDemoModal } = useDemoModal()
-  const { language } = useLanguage()
-  const t = TRANSLATIONS[language].footer
-  const navT = TRANSLATIONS[language].nav
+const LINK_CLASSES = 'hover:text-blue-600 dark:hover:text-white transition-colors'
+const TITLE_CLASSES = 'text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-white'
+
+function FooterLinks({ locale, keys }: { locale: Locale; keys: readonly PageKey[] }) {
+  return (
+    <ul className='space-y-2 text-xs font-medium'>
+      {keys.map((key) => (
+        <li key={key}>
+          <a href={pagePath(key, locale)} className={LINK_CLASSES}>
+            {PAGE_META[key][locale].label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/** Server komponent: har sahifadan barcha bo'limlarga oddiy havola — ichki havolalar SEO uchun shu yerda ham bor. */
+export function Footer({ locale }: { locale: Locale }) {
+  const t = TRANSLATIONS[locale].footer
+  const ui = PAGE_UI[locale]
 
   return (
     <footer className='border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-black py-16 text-neutral-600 dark:text-neutral-400 text-sm transition-colors duration-200'>
-      <div className='mx-auto max-w-7xl px-6 grid grid-cols-1 md:grid-cols-5 gap-10'>
-        {/* Brand Col - NO graphic logo image per prompt instructions ("DO NOT PUT LOGO. I'LL PUT IT") */}
-        <div className='md:col-span-2 space-y-4'>
-          <div className='flex items-center gap-2.5'>
+      <div className='mx-auto max-w-7xl px-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-10'>
+        <div className='sm:col-span-2 space-y-4'>
+          <a href={pagePath('home', locale)} className='flex items-center gap-2.5'>
             <Image src='/logo.png' alt='' width={28} height={28} className='h-7 w-7' />
             <span className='text-xl font-black text-neutral-900 dark:text-white tracking-wider uppercase'>A.L.I.A</span>
-          </div>
+          </a>
 
           <p className='text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-sm font-normal'>
             {t.brandDesc}
@@ -33,38 +49,24 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Product Links */}
-        <div className='space-y-3'>
-          <div className='text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-white'>{t.modulesTitle}</div>
-          <ul className='space-y-2 text-xs font-medium'>
-            <li><a href='#features' className='hover:text-blue-600 dark:hover:text-white transition-colors'>{navT.modules}</a></li>
-            <li><a href='#features' className='hover:text-blue-600 dark:hover:text-white transition-colors'>{navT.tour}</a></li>
-            <li><a href='#faq' className='hover:text-blue-600 dark:hover:text-white transition-colors'>{navT.faq}</a></li>
-          </ul>
-        </div>
+        <nav aria-label={t.modulesTitle} className='space-y-3'>
+          <div className={TITLE_CLASSES}>{t.modulesTitle}</div>
+          <FooterLinks locale={locale} keys={['features', 'pricing', 'faq', 'team']} />
+        </nav>
 
-        {/* Solutions */}
-        <div className='space-y-3'>
-          <div className='text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-white'>{t.solutionsTitle}</div>
-          <ul className='space-y-2 text-xs font-medium'>
-            {t.solutions.map((item, idx) => (
-              <li key={idx}>{item}</li>
-            ))}
-          </ul>
-        </div>
+        <nav aria-label={ui.solutions} className='space-y-3'>
+          <div className={TITLE_CLASSES}>{ui.solutions}</div>
+          <FooterLinks locale={locale} keys={PROBLEM_PAGE_KEYS} />
+        </nav>
 
-        {/* Contact */}
         <div className='space-y-3'>
-          <div className='text-xs font-bold uppercase tracking-wider text-neutral-900 dark:text-white'>{t.contactTitle}</div>
+          <div className={TITLE_CLASSES}>{t.contactTitle}</div>
           <p className='text-xs text-neutral-600 dark:text-neutral-400 font-normal'>{t.contactSub}</p>
-          <button
-            onClick={openDemoModal}
-            className='inline-flex items-center gap-2 rounded-md bg-blue-600 hover:bg-blue-700 px-3.5 py-2 text-xs font-semibold text-white transition-all cursor-pointer shadow-xs'
-          >
+          <DemoButton className='inline-flex items-center gap-2 rounded-md bg-blue-600 hover:bg-blue-700 px-3.5 py-2 text-xs font-semibold text-white transition-all cursor-pointer shadow-xs'>
             <MessageSquare className='h-3.5 w-3.5' /> {t.contactBtn}
-          </button>
+          </DemoButton>
           <a
-            href='#contact'
+            href={pagePath('contact', locale)}
             className='block text-xs font-semibold text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300'
           >
             {t.contactAskBtn}

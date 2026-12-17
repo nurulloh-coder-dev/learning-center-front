@@ -54,6 +54,7 @@ Til URL'dan: `/...` — o'zbek lotin, `/uz-cyrl/...` — o'zbek kirill,
   `#contact` id'lari saqlangan — eski havolalar ishlaydi.
 - Sahifalar server komponent; client faqat kerak joyda (menyu, demo tugmasi
   `DemoButton`, narx kalkulyatori, forma). Hero matni animatsiyasiz — LCP.
+- `public/llms.txt` — AI agentlar uchun sahifalar ro'yxati (llmstxt.org). Sahifa qo'shilsa yoki manzili o'zgarsa — shu yerda ham.
 - Shrift — `app/fonts.ts` (`next/font/local`, fontsource fayllari).
   Jamoa rasmlari — `public/team/*.webp` (eksportda rasm optimallashtirilmaydi).
 

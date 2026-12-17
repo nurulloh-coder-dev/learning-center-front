@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { PAGE_META } from '@/data/pages/meta'
 import type { FaqItem } from '@/types/landing'
-import { LOCALES, OG_LOCALES, type Locale } from './i18n'
+import { HTML_LANG, LOCALES, OG_LOCALES, type Locale } from './i18n'
 import { pagePath, type PageKey } from './routes'
 import { SITE_NAME, SITE_URL, absoluteUrl } from './site'
 
@@ -10,7 +10,8 @@ const OG_IMAGE = { url: '/logo.png', width: 256, height: 256, alt: 'ALIA' }
 /** Sahifaning boshqa tillardagi nusxalari — hreflang va sitemap uchun. */
 export function languageAlternates(key: PageKey): Record<string, string> {
   const languages: Record<string, string> = {}
-  for (const locale of LOCALES) languages[locale] = absoluteUrl(pagePath(key, locale))
+  // hreflang yozuv turi bilan: uz-Latn va uz-Cyrl — ikki alohida nusxa.
+  for (const locale of LOCALES) languages[HTML_LANG[locale]] = absoluteUrl(pagePath(key, locale))
   // Til aniqlanmagan foydalanuvchi o'zbekcha nusxani ko'radi.
   languages['x-default'] = absoluteUrl(pagePath(key, 'uz'))
   return languages
@@ -32,7 +33,8 @@ export function buildPageMetadata(key: PageKey, locale: Locale): Metadata {
       url,
       siteName: SITE_NAME,
       locale: OG_LOCALES[locale],
-      alternateLocale: LOCALES.filter((other) => other !== locale).map((other) => OG_LOCALES[other]),
+      // og:locale yozuvni ajratmaydi — uz-Latn va uz-Cyrl ikkalasi ham uz_UZ.
+      alternateLocale: [...new Set(LOCALES.map((other) => OG_LOCALES[other]))].filter((value) => value !== OG_LOCALES[locale]),
       type: 'website',
       images: [OG_IMAGE],
     },
@@ -63,17 +65,18 @@ export function softwareApplicationJsonLd(locale: Locale): JsonLd {
     name: SITE_NAME,
     operatingSystem: 'Web',
     applicationCategory: 'BusinessApplication',
-    inLanguage: locale,
+    inLanguage: HTML_LANG[locale],
     description: PAGE_META.home[locale].description,
     url: absoluteUrl(pagePath('home', locale)),
   }
 }
 
 /** FAQPage: javoblar sahifaning o'zida ham ko'rinishi shart (Google qoidasi). */
-export function faqPageJsonLd(faqs: FaqItem[]): JsonLd {
+export function faqPageJsonLd(faqs: FaqItem[], locale: Locale): JsonLd {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
+    inLanguage: HTML_LANG[locale],
     mainEntity: faqs.map((item) => ({
       '@type': 'Question',
       name: item.q,

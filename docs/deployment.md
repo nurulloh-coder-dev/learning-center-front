@@ -124,7 +124,7 @@ Ikkinchi (landing) xizmat **ochilmaydi**. Ilovaga yangi yo'l qo'shilsa —
 `Caddyfile` dagi `@app` ro'yxatiga ham qo'shiladi, aks holda sahifa
 yangilanganda landing'ning 404 sahifasi chiqadi.
 
-Landing sahifalari (`/imkoniyatlar`, `/davomat-dasturi`, `/ru/...` va h.k.,
+Landing sahifalari (`/imkoniyatlar`, `/davomat-dasturi`, `/uz-cyrl/...`, `/ru/...`, `/en/...` va h.k.,
 ro'yxati `landing/lib/routes.ts`) Caddy'da alohida yozilmaydi: `@app` ga
 tushmagan hamma narsa landing'ga ketadi va `try_files {path}.html` ularni
 topadi. Shuning uchun landing manzili ilova yo'li bilan **boshlanmasligi**

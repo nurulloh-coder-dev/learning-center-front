@@ -19,7 +19,7 @@ export function FaqPage({ locale }: { locale: Locale }) {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd('faq', locale)} />
-      <JsonLd data={faqPageJsonLd(topics.flatMap((topic) => topic.faqs))} />
+      <JsonLd data={faqPageJsonLd(topics.flatMap((topic) => topic.faqs), locale)} />
 
       <PageHeader page='faq' locale={locale} badge={ui.faqPageBadge} heading={ui.faqPageHeading} intro={ui.faqPageSubheading} />
 

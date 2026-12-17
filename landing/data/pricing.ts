@@ -1,4 +1,5 @@
-import type { Locale } from '@/lib/i18n'
+import type { Locale, WrittenLocale } from '@/lib/i18n'
+import { cyrillicDeep } from '@/lib/cyrillic'
 
 export interface PricingTranslations {
   nav: string
@@ -19,7 +20,7 @@ export interface PricingTranslations {
   note: string
 }
 
-export const PRICING_TRANSLATIONS: Record<Locale, PricingTranslations> = {
+const WRITTEN: Record<WrittenLocale, PricingTranslations> = {
   uz: {
     nav: 'Narxlar',
     badge: 'Narxlar',
@@ -56,4 +57,27 @@ export const PRICING_TRANSLATIONS: Record<Locale, PricingTranslations> = {
     cta: 'Бесплатное демо',
     note: 'Цены в сумах. От 2 месяцев — скидка 1,25% за каждый месяц, за 12 месяцев — 15%.',
   },
+  en: {
+    nav: 'Pricing',
+    badge: 'Pricing',
+    heading: 'A plan that fits your center',
+    freeMonth: 'First month free',
+    subheading: 'Every plan includes all modules. Plans differ by students and branches. Pay for longer, pay less.',
+    monthsLabel: 'Billing period',
+    monthsValue: (months) => (months === 1 ? '1 month' : `${months} months`),
+    discount: (percent) => `−${percent}% off`,
+    perMonth: 'UZS / month',
+    total: 'Total',
+    students: (count) => (count === null ? '1000+ students' : `Up to ${count} students`),
+    teachers: (count) => `Up to ${count} teachers`,
+    branches: (count) => (count === 1 ? '1 branch' : `Up to ${count} branches`),
+    allModules: 'All modules',
+    cta: 'Free demo',
+    note: 'Prices in UZS. From 2 months: 1.25% off per month, 15% for 12 months.',
+  },
+}
+
+export const PRICING_TRANSLATIONS: Record<Locale, PricingTranslations> = {
+  ...WRITTEN,
+  'uz-cyrl': cyrillicDeep(WRITTEN.uz),
 }

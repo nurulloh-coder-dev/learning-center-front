@@ -36,6 +36,15 @@
 
 @variant dark (&:where(.dark, .dark *));
 
+/*
+ * Geist'da o'zbek kirillining "қ", "ғ", "ҳ" harflari yo'q — ular boshqa
+ * shriftda chiqib, so'z ichida harflar aralashib ketardi. Kirill sahifada
+ * butun matn tizim shriftida: bir xil ko'rinadi va shrift yuklanmaydi.
+ */
+html:lang(uz-Cyrl) {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+}
+
 html {
   scroll-behavior: smooth;
 }

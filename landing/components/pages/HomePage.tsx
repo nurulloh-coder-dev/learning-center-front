@@ -3,6 +3,7 @@ import { ComparisonSection } from '@/components/landing/ComparisonSection'
 import { PlatformTourSection } from '@/components/landing/PlatformTourSection'
 import { CtaSection } from '@/components/landing/CtaSection'
 import { JsonLd } from '@/components/seo/JsonLd'
+import { SavedLocaleRedirect } from '@/components/seo/SavedLocaleRedirect'
 import { FaqList } from '@/components/sections/FaqList'
 import { PricingPreview } from '@/components/sections/PricingPreview'
 import { ProblemLinks } from '@/components/sections/ProblemLinks'
@@ -28,9 +29,11 @@ export function HomePage({ locale }: { locale: Locale }) {
 
   return (
     <>
+      {/* Faqat `/`: boshqa tilni tanlagan foydalanuvchi qaytib kelsa — o'z tiliga. */}
+      {locale === 'uz' && <SavedLocaleRedirect />}
       <JsonLd data={organizationJsonLd(locale)} />
       <JsonLd data={softwareApplicationJsonLd(locale)} />
-      <JsonLd data={faqPageJsonLd(faqs)} />
+      <JsonLd data={faqPageJsonLd(faqs, locale)} />
 
       <HeroSection locale={locale} />
       <ComparisonSection locale={locale} />

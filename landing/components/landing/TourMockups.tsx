@@ -129,7 +129,7 @@ function PaymentsMock({ m }: { m: TourMock }) {
         ].map(([name, type, amount]) => (
           <div key={name + type} className='flex justify-between text-[11px] text-neutral-300 border-t border-neutral-800 pt-2'>
             <span>{name} · {type}</span>
-            <span className='text-blue-400 font-bold'>{amount} so&apos;m</span>
+            <span className='text-blue-400 font-bold'>{amount} {m.currency}</span>
           </div>
         ))}
       </div>
@@ -149,7 +149,7 @@ function StudentMock({ m }: { m: TourMock }) {
       <div className={`${card} space-y-2`}>
         <div className='text-xs font-bold text-neutral-200'>{m.myBalance}</div>
         <div className='bg-neutral-900 p-3 rounded-md border border-neutral-800'>
-          <div className='text-lg font-black text-white'>0 so&apos;m</div>
+          <div className='text-lg font-black text-white'>0 {m.currency}</div>
           <div className='text-[10px] text-blue-400'>{m.balanceHint}</div>
         </div>
       </div>

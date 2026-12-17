@@ -5,7 +5,7 @@ import { PAGE_META } from './meta'
 import { PROBLEMS } from './problems'
 import type { FaqTopic } from './types'
 
-const GENERAL_LABEL: Record<Locale, string> = { uz: 'Umumiy', ru: 'Общие' }
+const GENERAL_LABEL: Record<Locale, string> = { uz: 'Umumiy', 'uz-cyrl': 'Умумий', ru: 'Общие', en: 'General' }
 
 /**
  * Savollar sahifasidagi mavzular. Alohida matn yozilmaydi: umumiy savollar

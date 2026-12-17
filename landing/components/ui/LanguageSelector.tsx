@@ -5,12 +5,14 @@ import { usePathname } from 'next/navigation'
 import { ChevronDown, Globe } from 'lucide-react'
 import { useLanguage } from '@/context/LanguageContext'
 import { TRANSLATIONS } from '@/data/translations'
-import { LOCALES, LOCALE_LABELS } from '@/lib/i18n'
+import { HTML_LANG, LOCALES, LOCALE_LABELS, LOCALE_SHORT_LABELS } from '@/lib/i18n'
+import { saveLocale } from '@/lib/localePreference'
 import { findPageByPath, pagePath } from '@/lib/routes'
 
 /**
  * Til almashtirish — oddiy havola: shu sahifaning boshqa tildagi manzili.
- * Havola bo'lgani uchun qidiruv roboti ham ikkinchi tilni topadi.
+ * Havola bo'lgani uchun qidiruv roboti ham boshqa tillarni topadi. Bosilganda
+ * tanlov saqlanadi — keyin `/` ga qaytsa, o'sha tilga o'tkaziladi.
  */
 export function LanguageSelector() {
   const { language } = useLanguage()
@@ -39,7 +41,7 @@ export function LanguageSelector() {
         aria-label={TRANSLATIONS[language].nav.language}
       >
         <Globe className='h-3.5 w-3.5 text-blue-600 dark:text-blue-400 shrink-0' />
-        <span className='uppercase font-bold tracking-wider text-[11px] shrink-0'>{language}</span>
+        <span className='font-bold tracking-wider text-[11px] shrink-0'>{LOCALE_SHORT_LABELS[language]}</span>
         <ChevronDown className={`h-3 w-3 text-neutral-400 transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180 text-blue-600 dark:text-blue-400' : ''}`} />
       </button>
 
@@ -51,8 +53,9 @@ export function LanguageSelector() {
               <a
                 key={code}
                 href={pagePath(page, code)}
-                hrefLang={code}
-                lang={code}
+                hrefLang={HTML_LANG[code]}
+                lang={HTML_LANG[code]}
+                onClick={() => saveLocale(code)}
                 aria-current={isSelected ? 'true' : undefined}
                 className={`w-full flex items-center justify-between px-3 py-2 text-xs rounded-md font-medium transition-all whitespace-nowrap ${
                   isSelected
@@ -61,8 +64,8 @@ export function LanguageSelector() {
                 }`}
               >
                 <span>{LOCALE_LABELS[code]}</span>
-                <span className={`text-[10px] uppercase font-mono font-semibold shrink-0 ${isSelected ? 'text-blue-200' : 'text-neutral-400'}`}>
-                  {code}
+                <span className={`text-[10px] font-semibold shrink-0 ${isSelected ? 'text-blue-200' : 'text-neutral-400'}`}>
+                  {LOCALE_SHORT_LABELS[code]}
                 </span>
               </a>
             )

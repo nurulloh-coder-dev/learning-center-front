@@ -13,12 +13,13 @@ import { AnimateOnScroll } from '@/components/ui/AnimateOnScroll'
 import { CountUp } from '@/components/ui/CountUp'
 import { DemoButton } from '@/components/ui/DemoButton'
 import type { Locale } from '@/lib/i18n'
+import { toCyrillic } from '@/lib/cyrillic'
 import { pagePath } from '@/lib/routes'
 
 // Namuna hodisalar — statik. Ilgari bu yerda o'zi chiqib turadigan "jonli"
 // bildirishnomalar bor edi; ular soxta faollik ko'rsatardi, olib tashlandi.
 const SAMPLE_EVENTS = [
-  { id: '1', detail: "Azizbek T. — 450 000 so'm", time: '14:02' },
+  { id: '1', detail: 'Azizbek T. — 450 000', time: '14:02', withCurrency: true },
   { id: '2', detail: 'IELTS Intensive #2 — 12/14', time: '13:58' },
   { id: '3', detail: 'Sardor B. — Instagram havolasi', time: '13:51' },
 ]
@@ -30,6 +31,9 @@ const SAMPLE_EVENTS = [
  */
 export function HeroSection({ locale }: { locale: Locale }) {
   const t = TRANSLATIONS[locale].hero
+  const currency = TRANSLATIONS[locale].tour.mock.currency
+  // Namuna voqealar o'zbekcha; kirill sahifada ham kirillda ko'rinsin.
+  const sample = (text: string) => (locale === 'uz-cyrl' ? toCyrillic(text) : text)
 
   return (
     <section className='relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden bg-white dark:bg-black text-neutral-900 dark:text-neutral-100 transition-colors duration-200'>
@@ -209,7 +213,7 @@ export function HeroSection({ locale }: { locale: Locale }) {
                           <div className='flex items-center gap-2 truncate'>
                             <span className='h-2 w-2 rounded-full bg-blue-600 shrink-0' />
                             <span className='text-neutral-700 dark:text-neutral-300 font-medium truncate'>
-                              {item.detail}
+                              {sample('withCurrency' in item ? `${item.detail} ${currency}` : item.detail)}
                             </span>
                           </div>
                           <span className='text-[10px] font-mono text-neutral-400 shrink-0 ml-1'>

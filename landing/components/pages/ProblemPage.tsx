@@ -31,7 +31,7 @@ export function ProblemPage({ page, locale }: { page: ProblemPageKey; locale: Lo
   return (
     <>
       <JsonLd data={breadcrumbJsonLd(page, locale)} />
-      <JsonLd data={faqPageJsonLd(content.faqs)} />
+      <JsonLd data={faqPageJsonLd(content.faqs, locale)} />
 
       <PageHeader page={page} locale={locale} badge={content.badge} heading={content.h1} intro={content.intro}>
         <div className='pt-2'>

@@ -1,7 +1,8 @@
-import type { Locale } from '@/lib/i18n'
+import type { Locale, WrittenLocale } from '@/lib/i18n'
+import { cyrillicDeep } from '@/lib/cyrillic'
 import type { PageUiTranslations } from './types'
 
-export const PAGE_UI: Record<Locale, PageUiTranslations> = {
+const WRITTEN: Record<WrittenLocale, PageUiTranslations> = {
   uz: {
     home: 'Bosh sahifa',
     breadcrumbLabel: 'Sahifa yo‘li',
@@ -88,4 +89,52 @@ export const PAGE_UI: Record<Locale, PageUiTranslations> = {
     notFoundText: 'Такой страницы нет или её адрес изменился.',
     backHome: 'На главную',
   },
+  en: {
+    home: 'Home',
+    breadcrumbLabel: 'Breadcrumb',
+    seeAll: 'See all',
+    freeDemo: 'Free demo',
+    solutions: 'Solutions',
+    solutionsHeading: 'Which problem do you want to solve?',
+    solutionsSubheading: 'The four most common problems of learning centers and how ALIA solves them.',
+    relatedHeading: 'Other solutions',
+    allFeatures: 'All features',
+    faqHeading: 'Frequently asked questions',
+    benefitsBadge: 'What you get',
+    featuresBadge: 'Features',
+    featuresHeading: 'Learning center software features',
+    featuresSubheading:
+      'Leads, students, groups, attendance and payments — separate panels for the owner, administrator, teacher and student.',
+    pricingPreviewHeading: 'A plan that fits your center',
+    pricingPreviewSubheading: 'Every plan includes all modules. Plans differ by number of students and branches.',
+    allPlans: 'All plans and calculator',
+    faqPreviewHeading: 'Frequently asked questions',
+    allQuestions: 'All questions',
+    teamPreviewHeading: 'The team behind A.L.I.A',
+    teamPreviewSubheading: 'Engineers building the system together with learning centers.',
+    meetTeam: 'Meet the team',
+    faqPageBadge: 'FAQ',
+    faqPageHeading: 'Questions and answers',
+    faqPageSubheading: 'About rolling out ALIA, attendance, payments, leads and groups.',
+    faqTopicsLabel: 'Topics',
+    faqStillHaveQuestion: "Didn't find an answer?",
+    askQuestion: 'Ask a question',
+    pricingPageBadge: 'Pricing',
+    pricingPageHeading: 'Learning center CRM pricing',
+    pricingPageSubheading:
+      'The plan depends on the number of students. Every plan includes all modules, and paying for a longer period costs less.',
+    teamPageHeading: 'The ALIA team',
+    contactPageBadge: 'Contact',
+    contactPageHeading: 'Contact ALIA',
+    contactPageSubheading:
+      'Request a demo, propose a partnership or ask a question — our team will call you back.',
+    notFoundTitle: 'Page not found',
+    notFoundText: 'This page does not exist or its address has changed.',
+    backHome: 'Back to home',
+  },
+}
+
+export const PAGE_UI: Record<Locale, PageUiTranslations> = {
+  ...WRITTEN,
+  'uz-cyrl': cyrillicDeep(WRITTEN.uz),
 }

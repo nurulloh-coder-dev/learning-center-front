@@ -4,7 +4,7 @@ import { useAuth, useSession } from '@/app/providers/useAuth'
 import { useTheme } from '@/app/providers/useTheme'
 import { errorMessage } from '@/shared/api'
 import { useT } from '@/shared/i18n'
-import { ErrorBox, Pagination, Panel } from '@/shared/ui'
+import { ErrorBox, Pagination } from '@/shared/ui'
 import { useAdminNav } from '../hooks/useAdminNav'
 import { AssignStudentsModal } from '../components/AssignStudentsModal'
 import { EntityFormModal } from '../components/EntityFormModal'
@@ -12,7 +12,12 @@ import { EntityListHeader } from '../components/EntityListHeader'
 import { EntityTable } from '../components/EntityTable'
 import { CredentialsModal } from '../components/CredentialsModal'
 import { OnboardingSteps } from '../components/OnboardingSteps'
-import { StatsRow } from '../components/StatsRow'
+import { DashboardLayout } from '../components/dashboard/DashboardLayout'
+import { GroupsChart } from '../components/dashboard/GroupsChart'
+import { SectionCards } from '../components/dashboard/SectionCards'
+import { Card, CardContent } from '../components/ui/card'
+import { summarizeGroups } from '../lib/groupTrend'
+import { useGroupOverview } from '../hooks/useGroupOverview'
 import { COLUMN_CONFIGS, inferColumns } from '../config/columns'
 import { entityByKey } from '../config/entities'
 import { FORM_CONFIGS } from '../config/forms'
@@ -24,7 +29,6 @@ import { useEntityFormFlow } from '../hooks/useEntityFormFlow'
 import { useBranchOptions } from '../hooks/useBranchOptions'
 import { useGroupOptions } from '../hooks/useGroupOptions'
 import { useTeacherOptions } from '../hooks/useTeacherOptions'
-import { AppShell } from '@/shared/ui'
 import type { AdminRow, EntityKey } from '../types'
 
 // Sukut — "Hammasi" (bo'sh = filtrsiz): ilgari "Boshlanmoqda" edi va
@@ -64,6 +68,7 @@ export function AdminDashboardPage() {
     const teacherOptions = useTeacherOptions(session.token)
     const groupOptions = useGroupOptions(session.token)
     const branchOptions = useBranchOptions(session.token)
+    const groupOverview = useGroupOverview(session.token)
     const columns = columnConfigs ? columnConfigs.map((column) => column.key) : inferColumns(list.rows)
     const flow = useEntityFormFlow(entity, session.token, formConfig, columns)
     const { save, remove, formModal, credentials } = flow
@@ -86,15 +91,21 @@ export function AdminDashboardPage() {
 
     return (
         <>
-        <AppShell
-            subtitle={plural}
+        <DashboardLayout
+            title={plural}
             nav={nav}
             onSignOut={signOut}
             token={session.token}
             theme={theme}
             toggleTheme={toggleTheme}
         >
-            <StatsRow entities={visibleEntities} counts={counts} />
+            <SectionCards
+                entities={visibleEntities}
+                counts={counts}
+                summary={groupOverview.data ? summarizeGroups(groupOverview.data) : undefined}
+            />
+
+            <GroupsChart groups={groupOverview.data} error={groupOverview.error} />
 
             <OnboardingSteps
                 levelCount={groupLevelNames.data?.length ?? 0}
@@ -105,7 +116,8 @@ export function AdminDashboardPage() {
                 onTabChange={changeTab}
             />
 
-            <Panel>
+            <Card>
+                <CardContent>
                 <EntityListHeader
                     plural={plural}
                     singular={singular}
@@ -166,8 +178,9 @@ export function AdminDashboardPage() {
                     totalElements={list.totalElements}
                     onPageChange={setPage}
                 />
-            </Panel>
-        </AppShell>
+                </CardContent>
+            </Card>
+        </DashboardLayout>
 
             {formModal && (
                 <EntityFormModal

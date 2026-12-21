@@ -82,7 +82,8 @@ describe('AdminDashboardPage — ruxsatlar', () => {
 
         renderWithProviders(<AdminDashboardPage />)
 
-        expect(screen.queryByText(/o.quvchilar/i)).not.toBeInTheDocument()
+        // Grafik tavsifida ham "o'quvchilar" so'zi bor — shuning uchun matn emas, menyu tugmasi qidiriladi.
+        expect(screen.queryByRole('button', { name: /o.quvchilar/i })).not.toBeInTheDocument()
     })
 })
 

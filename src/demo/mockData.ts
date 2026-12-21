@@ -3,6 +3,7 @@ import type {
     BranchDto,
     FullGroupDto,
     GroupDto,
+    GroupOverviewDto,
     GroupLevelDto,
     InvoiceDto,
     LeadDto,
@@ -40,10 +41,20 @@ export const students: StudentDto[] = [
     { id: 's8', parentPhone: '+998 90 900 10 08', userDto: { fullName: 'Islom Qodirov', phone: '+998 93 100 10 08', birthDate: '2007-08-08' } },
 ]
 
-export const groups: GroupDto[] = [
+// Sana joriy oyga nisbatan — dashboard grafigi demo'da har doim to'la ko'rinsin.
+function monthsAgo(months: number): string {
+    const date = new Date()
+    date.setMonth(date.getMonth() - months, 1)
+    return date.toISOString().slice(0, 10)
+}
+
+// Ro'yxat javobi (`GroupOverviewDto`) maydonlari ham — grafik shulardan chiziladi.
+export const groups: (GroupDto & Pick<GroupOverviewDto, 'startDate' | 'activeStudentsCount'>)[] = [
     {
         id: 'g1',
         name: 'Beginners A',
+        startDate: monthsAgo(3),
+        activeStudentsCount: 4,
         room: '12',
         status: 'ONGOING',
         level: { id: 'lvl-a2', name: 'A2', lessonCount: 20, orderNumber: 2, durationInMonths: 4, monthlyFee: 450000 },
@@ -55,6 +66,8 @@ export const groups: GroupDto[] = [
     {
         id: 'g2',
         name: 'Intermediate B',
+        startDate: monthsAgo(5),
+        activeStudentsCount: 3,
         room: '7',
         status: 'ONGOING',
         teacher: teachers[0],
@@ -63,6 +76,8 @@ export const groups: GroupDto[] = [
     {
         id: 'g3',
         name: 'IELTS Intensive',
+        startDate: monthsAgo(0),
+        activeStudentsCount: 1,
         room: '3',
         status: 'STARTING',
         teacher: teachers[1],
@@ -71,6 +86,7 @@ export const groups: GroupDto[] = [
     {
         id: 'g4',
         name: 'Kids Club',
+        startDate: monthsAgo(9),
         room: '1',
         status: 'COMPLETED',
         teacher: teachers[2],

@@ -251,6 +251,13 @@ Busiz oyna jadvalning `overflow-x-auto` konteyneri ichida qirqilib qolardi va
 ortiqcha aylantirish paydo bo'lardi. Yangi joyda inline `style` kerak bo'lsa —
 avval boshqa yo'l qidiring, bu yagona istisno bo'lib qolsin.
 
+**`features/admin/components/ui/` — shadcn/ui primitivlari (tajriba, faqat admin dashboard).**
+`npx shadcn add` bilan olinadi (`components.json`). Ularda `style` bilan CSS
+o'zgaruvchisi (`--sidebar-width`, grafik ranglari) beriladi va `react-refresh`
+qoidasi o'chirilgan (`eslint.config.js`) — CLI'dan yangilash oson qolsin.
+Ranglar loyiha tokenlariga o'girilgan (`accent` → `surface-hover` va h.k.).
+Dashboard dizayn qoidalari: `features/admin/lib/dashboardTheme.ts`.
+
 Ilgari yana uchtasi bor edi (`ThemeToggle` da `shared` dan `app` ga import,
 ikkita sahifada bo'limlararo import, ikkita fayl 250 qatordan oshgani) —
 uchalasi ham tuzatildi.

@@ -105,3 +105,12 @@ export async function fetchBranchOptions(token: string) {
 export function fetchUserByPhone(token: string, phone: string) {
     return apiFetch<UserDto>('/user/phone', { token, params: { phone } })
 }
+
+/**
+ * Dashboard grafigi uchun guruhlar umumiy ro'yxati (bitta sahifa, 200 ta).
+ * Alohida analitika endpoint'i yo'q — mavjud `GET /group` dan hisoblanadi.
+ */
+export async function fetchGroupOverview(token: string): Promise<GroupOverviewDto[]> {
+    const data = await apiFetch<Page<GroupOverviewDto>>('/group', { token, params: { page: 0, size: 200 } })
+    return data?.content ?? []
+}

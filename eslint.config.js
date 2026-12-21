@@ -22,4 +22,11 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  {
+    // shadcn/ui primitivlari CLI'dan olinadi va komponent bilan birga variant
+    // (`buttonVariants`) yoki hook (`useSidebar`) eksport qiladi. Ularni bo'lib
+    // yuborsak `shadcn add` bilan yangilash qiyinlashadi.
+    files: ['src/features/admin/components/ui/**/*.tsx'],
+    rules: { 'react-refresh/only-export-components': 'off' },
+  },
 ])

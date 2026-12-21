@@ -102,6 +102,16 @@ export const admin = {
     'onboarding.step.teacher': 'O‘qituvchi qo‘shish',
     'onboarding.step.group': 'Guruh yaratish',
     'onboarding.step.student': 'O‘quvchi qo‘shish',
+    'dashboard.kpi.total': 'Jami',
+    'dashboard.kpi.activeGroups': 'Faol: {{count}}',
+    'dashboard.kpi.activeStudents': 'Faol guruhlarda: {{count}}',
+    'dashboard.chart.title': 'Yangi guruhlar',
+    'dashboard.chart.description': 'Boshlangan oyi bo‘yicha guruhlar va ulardagi faol o‘quvchilar',
+    'dashboard.chart.groups': 'Guruhlar',
+    'dashboard.chart.students': 'O‘quvchilar',
+    'dashboard.chart.range': 'Davr',
+    'dashboard.chart.months': '{{count}} oy',
+    'dashboard.chart.error': 'Grafik ma’lumotini yuklab bo‘lmadi: {{message}}',
 } as const
 
 export type AdminKeys = keyof typeof admin

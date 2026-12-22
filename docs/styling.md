@@ -45,7 +45,7 @@ Nurulloh ikki namuna tanladi: **light — "ERP" uslubi**, **dark — "PulseBoard
 **Kartasiz uslub (2026-11-30).** Sahifalarda karta yo'q: `Panel` — ramkasiz bo'lim
 (ustida yupqa chiziq, birinchisida yo'q), `StatCard` va admin `StatsRow` — ramkasiz
 raqamlar qatori, `EmptyState` — faqat matn, jadvallar sahifa fonida, qatorlar
-orasida chiziq. Andoza — `src/features/teacher/DESIGN.md` ("Ierarxiya").
+orasida chiziq. Istisno — `/teacher` (pastda).
 Ramka faqat bosiladigan narsada qoladi (tugma, input, oyna, lid kartochkasi).
 - **Light:** och kulrang-ko'k fon `#eef2f7`, oq kartalar, bitta ko'k aksent
   `#2563eb`. Chap menyu ham oq (`--sidebar`), faol band — to'liq ko'k kapsula.
@@ -64,6 +64,12 @@ Ramka faqat bosiladigan narsada qoladi (tugma, input, oyna, lid kartochkasi).
   ikonka, katta raqam, ostida yashil o'sish yozuvi (faqat HAQIQIY ma'lumot).
 - **Progress chiziqlari** — `<progress>` + `[&::-webkit-progress-value]:bg-…`:
   eni ma'lumotga bog'liq, lekin inline `style` kerak emas.
+- **`/teacher` — logotip palitrasi (2026-12-22, sinov).** Shu sahifa ochiqligida
+  `useLogoPalette` `<html>` ga `data-palette="logo"` qo'yadi va `index.css` dagi
+  tokenlar qayta belgilanadi: urg'u logotip ko'ki `#0060f0`, kulranglar va dark fon
+  logotip navy'sidan, menyu ikkala temada ham to'q navy. `--brand` = `--brand-2`,
+  shuning uchun umumiy tugmalardagi gradient `shared/ui` ga tegmasdan yo'qoladi.
+  Kartalar ham faqat shu sahifada. Qoidalari — `src/features/teacher/DESIGN.md`.
 - **Palitra — "kompas" uslubi** (2026-11, rahbar qarori): slate kulranglar,
   dark'da navy fon, sky → indigo gradientli urg'u (`from-brand to-brand-2`).
   Landing ham shu uslubga o'tkaziladi.

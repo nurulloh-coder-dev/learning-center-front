@@ -61,6 +61,18 @@ export const teacher = {
     'teacher.room': '{{room}}-xona',
     'teacher.attendanceRate': 'Davomat',
     'teacher.stats': 'Ko‘rsatkichlar',
+    'teacher.kpiOfTotal': 'Jami {{count}} o‘quvchidan',
+    'teacher.kpiRiskHint': 'Ketma-ket 3+ dars qoldirgan',
+    'teacher.trendTitle': 'Davomat dinamikasi',
+    'teacher.trendHint': 'Joriy oy, har darsda kelganlar foizi',
+    'teacher.trendEmpty': 'Grafik chiqishi uchun shu oyda kamida 2 ta darsda davomat belgilangan bo‘lishi kerak.',
+    'teacher.trendPresent': '{{present}} / {{marked}} o‘quvchi keldi',
+    'teacher.attentionTitle': 'E’tibor kerak',
+    'teacher.attentionHint': 'Joriy oyda davomati {{limit}}% dan past',
+    'teacher.attentionMissed': '{{count}} dars qoldirgan',
+    'teacher.attentionMore': 'Yana {{count}} o‘quvchi jadvalda',
+    'teacher.attentionEmpty': 'Davomati past o‘quvchi yo‘q.',
+    'teacher.attentionNoData': 'Shu oyda davomat hali belgilanmagan.',
 } as const
 
 export type TeacherKeys = keyof typeof teacher

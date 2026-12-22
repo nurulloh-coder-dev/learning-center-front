@@ -66,6 +66,9 @@
     /* Chap menyu: light'da oq (namunadagidek), dark'da navy */
     --sidebar: #ffffff;
     --sidebar-fg: #334155;
+    --sidebar-muted: var(--fg-muted);
+    --sidebar-hover: var(--surface-hover);
+    --sidebar-border: var(--border);
 
     --sage-fg: #15803d;
     --sage-soft: #dcfce7;
@@ -147,6 +150,82 @@
 }
 
 /*
+ * LOGOTIP PALITRASI — hozircha faqat o'qituvchi sahifasida (`useLogoPalette`
+ * `<html>` ga `data-palette="logo"` qo'yadi). Hamma rang logotipdan: lenta
+ * ko'ki — yagona urg'u, robot "yuzi"dagi to'q navy — menyu, matn va dark fon,
+ * kulranglar ham shu ko'k tusida (tayyor `slate` emas).
+ *
+ * `--brand` va `--brand-2` ATAYLAB teng: umumiy tugma va tanlagichlar
+ * `from-brand to-brand-2` yozilgan, teng bo'lsa gradient o'zi yo'qoladi va
+ * `shared/ui` ga tegish shart emas.
+ *
+ * Diqqat: birinchi blok oddiy `.dark` dan kuchliroq (specificity) — unda
+ * o'zgargan har rang ikkinchi, dark blokda ham yozilishi shart.
+ */
+:root[data-palette="logo"] {
+    --surface: #edf3fd;
+    --surface-card: #ffffff;
+    --surface-muted: #e3ecfb;
+    --surface-hover: #f1f6ff;
+
+    --border: #d2dff4;
+    --border-strong: #aec4e8;
+
+    --fg: #081433;
+    --fg-muted: #3f5480;
+    --fg-faint: #586b95;
+    --fg-inverted: #ffffff;
+
+    --brand: #0060f0;
+    --brand-2: #0060f0;
+    --brand-fg: #ffffff;
+
+    --accent: #0060f0;
+    --accent-fg: #004fc7;
+    --accent-soft: #dfeaff;
+
+    --neutral-soft: #e9effa;
+    /* Asosiy `--danger-fg` och qizil fonda 3.95:1 beradi — 4.5 dan past. */
+    --danger-fg: #b91c1c;
+
+    --sidebar: #08153a;
+    --sidebar-fg: #f2f6ff;
+    --sidebar-muted: #a9bbe0;
+    --sidebar-hover: #14255a;
+    --sidebar-border: #1a2c61;
+
+    --shadow-card: 0 1px 2px rgb(8 20 51 / 0.05);
+}
+
+:root[data-palette="logo"].dark {
+    --surface: #050b1f;
+    --surface-card: #0b1738;
+    --surface-muted: #12214a;
+    --surface-hover: #112048;
+
+    --border: #1b2e63;
+    --border-strong: #2f4b91;
+
+    --fg: #eef4ff;
+    --fg-muted: #a9bbe0;
+    --fg-faint: #8599c8;
+    --fg-inverted: #050b1f;
+
+    --brand: #4d94ff;
+    --brand-2: #4d94ff;
+    --brand-fg: #03102e;
+
+    --accent: #4d94ff;
+    --accent-fg: #8ebcff;
+    --accent-soft: #4d94ff26;
+
+    --neutral-soft: #16264f;
+    --danger-fg: #f87171;
+
+    --sidebar: #081130;
+}
+
+/*
  * `inline` — utility'lar CSS o'zgaruvchisiga havola qiladi, qiymatni
  * nusxalab olmaydi. Aynan shu tufayli `.dark` klassi qo'shilganda butun
  * sahifa qayta bo'yaladi, hech qanday JS ishtirokisiz.
@@ -194,6 +273,9 @@
 
     --color-sidebar: var(--sidebar);
     --color-sidebar-fg: var(--sidebar-fg);
+    --color-sidebar-muted: var(--sidebar-muted);
+    --color-sidebar-hover: var(--sidebar-hover);
+    --color-sidebar-border: var(--sidebar-border);
 
     --color-sage-fg: var(--sage-fg);
     --color-sage-soft: var(--sage-soft);
@@ -222,6 +304,7 @@
     --radius-lg: 0.5rem;
     --radius-xl: 0.75rem;
     --radius-2xl: 1rem;
+    --radius-card: 1.25rem;
 
     --animate-float-slow: float-slow 16s ease-in-out infinite alternate;
     --animate-float-slower: float-slower 20s ease-in-out infinite alternate;

@@ -1,232 +1,139 @@
-import { useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { useAuth, useSession } from "@/app/providers/useAuth";
-import { useTheme } from "@/app/providers/useTheme";
-import { errorMessage } from "@/shared/api";
-import { useAttendanceRecords, useMe } from "@/shared/hooks";
-import { useT } from "@/shared/i18n";
-import { AppShell, ErrorBox, type PastLessonColumn } from "@/shared/ui";
-import { useGroupStats } from "../hooks/useGroupStats";
-import { useTodayLessons } from "../hooks/useTodayLessons";
-import { attendanceSummary } from "../lib/attendanceSummary";
-import { KAttendanceTable } from "../ui/KAttendanceTable";
-import { KGroupList } from "../ui/KGroupList";
-import { KLessonHero } from "../ui/KLessonHero";
-import { KStatsSection } from "../ui/KStatsSection";
-import { KTodayLessons } from "../ui/KTodayLessons";
-import { StartLessonModal } from "../components/StartLessonModal";
-import { StudentDetailModal } from "../components/StudentDetailModal";
-import {
-  canFilterByDayType,
-  groupMatchesFilter,
-  type DayFilter,
-} from "../lib/dayParity";
-import { lessonStartWarnings } from "../lib/lessonStartWarning";
-import { useGroupInfo } from "../hooks/useGroupInfo";
-import { useStartLesson } from "../hooks/useStartLesson";
-import { useTeacherGroups } from "../hooks/useTeacherGroups";
-import type { LessonDto, StudentDto } from "@/shared/types";
+import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { useSession } from '@/app/providers/useAuth'
+import { errorMessage } from '@/shared/api'
+import { useMe } from '@/shared/hooks'
+import { useT } from '@/shared/i18n'
+import type { StudentDto } from '@/shared/types'
+import { ErrorBox } from '@/shared/ui'
+import { AttendanceTrendCard } from '../components/dashboard/AttendanceTrendCard'
+import { AttentionCard } from '../components/dashboard/AttentionCard'
+import { DashboardLayout } from '../components/dashboard/DashboardLayout'
+import { GroupHeader } from '../components/dashboard/GroupHeader'
+import { GroupPicker } from '../components/dashboard/GroupPicker'
+import { KpiCards } from '../components/dashboard/KpiCards'
+import { StudentsCard } from '../components/dashboard/StudentsCard'
+import { TodayLessonsCard } from '../components/dashboard/TodayLessonsCard'
+import { StartLessonModal } from '../components/StartLessonModal'
+import { StudentDetailModal } from '../components/StudentDetailModal'
+import { useGroupStats } from '../hooks/useGroupStats'
+import { useStartLesson } from '../hooks/useStartLesson'
+import { useTeacherDashboard } from '../hooks/useTeacherDashboard'
+import { useTodayLessons } from '../hooks/useTodayLessons'
+import { attendanceSummary } from '../lib/attendanceSummary'
+import { space, text } from '../lib/dashboardTheme'
+import { lessonStartWarnings } from '../lib/lessonStartWarning'
+import { cn } from '../lib/utils'
 
 export function TeacherDashboardPage() {
-  const { t } = useT();
-  const session = useSession();
-  const { stats } = useGroupStats(session.token);
-  const { signOut } = useAuth();
-  const { theme, toggleTheme } = useTheme();
-  const navigate = useNavigate();
+    const { t } = useT()
+    const { token } = useSession()
+    const navigate = useNavigate()
+    const { data: me } = useMe(token)
+    const { stats } = useGroupStats(token)
+    const dashboard = useTeacherDashboard(token)
+    const { group, students, columns, activeLesson, selectedGroupId } = dashboard
+    // Bir render ichida bitta "hozir" — karta va hisob bir vaqtga qarasin.
+    const now = new Date()
+    const todayLessons = useTodayLessons(token, dashboard.allGroups, now)
 
-  const [dayFilter, setDayFilter] = useState<DayFilter>("all");
-  // Bo'sh satr = "hali tanlanmagan"; bunda ro'yxatdagi birinchi guruh olinadi.
-  const [pickedGroupId, setPickedGroupId] = useState("");
-  const [activeLesson, setActiveLesson] = useState<LessonDto | null>(null);
-  const [selectedStudent, setSelectedStudent] = useState<StudentDto | null>(
-    null,
-  );
-  const [isLessonModalOpen, setIsLessonModalOpen] = useState(false);
+    const [selectedStudent, setSelectedStudent] = useState<StudentDto | null>(null)
+    const [isLessonModalOpen, setIsLessonModalOpen] = useState(false)
+    const startLesson = useStartLesson(token, (lesson) => {
+        dashboard.setActiveLesson(lesson)
+        setIsLessonModalOpen(false)
+    })
 
-  const { data: me } = useMe(session.token);
-  const groupsQuery = useTeacherGroups(session.token);
-  const allGroups = useMemo(() => groupsQuery.data ?? [], [groupsQuery.data]);
-  // Bir render ichida bitta "hozir" — karta va hisob bir vaqtga qarasin.
-  const now = new Date();
-  const todayLessons = useTodayLessons(session.token, allGroups, now);
+    function studentsNotice() {
+        if (dashboard.isLoading) return <p className={text.body}>{t('teacher.loadingGroup')}</p>
+        if (dashboard.error) {
+            return <ErrorBox>{t('teacher.loadFailed', { message: errorMessage(dashboard.error) })}</ErrorBox>
+        }
+        if (group && students.length > 0) return undefined
 
-  // Guruh bitta bo'lsa tanlash qatori ortiqcha — nomi pastda sarlavhada bor.
-  const showGroupPicker = allGroups.length > 1;
-  // Filtr faqat backend `dayType` bergandagina foydali — aks holda u
-  // hamma guruhni yashirib qo'yardi, shuning uchun umuman ko'rsatilmaydi.
-  const showDayFilter = showGroupPicker && canFilterByDayType(allGroups);
+        const hasGroups = dashboard.allGroups.length > 0
+        const title = group ? 'teacher.noStudents' : hasGroups ? 'teacher.noGroupSelected' : 'teacher.noGroups'
+        return (
+            <div className="flex flex-col gap-1">
+                <p className="text-sm font-medium text-fg">{t(title)}</p>
+                {!group && <p className={text.body}>{t(hasGroups ? 'teacher.pickGroup' : 'teacher.noGroupsHint')}</p>}
+            </div>
+        )
+    }
 
-  const visibleGroups = useMemo(
-    () =>
-      showDayFilter
-        ? allGroups.filter((group) => groupMatchesFilter(group, dayFilter))
-        : allGroups,
-    [allGroups, dayFilter, showDayFilter],
-  );
+    return (
+        <DashboardLayout title={t('nav.home')}>
+            {me?.fullName && <p className={text.body}>{t('teacher.welcome', { name: me.fullName })}</p>}
 
-  // Tanlangan guruh filtrdan tushib qolsa, birinchisiga o'tamiz — aks holda
-  // ekranda "guruh tanlanmagan" holati qolib ketardi.
-  const selectedGroupId = visibleGroups.some(
-    (group) => group.id === pickedGroupId,
-  )
-    ? pickedGroupId
-    : (visibleGroups[0]?.id ?? "");
+            <KpiCards stats={stats} />
 
-  const groupInfoQuery = useGroupInfo(session.token, selectedGroupId);
-  const group = groupInfoQuery.data?.groupDto;
-  const students = useMemo(
-    () => groupInfoQuery.data?.studentDto ?? [],
-    [groupInfoQuery.data],
-  );
+            {dashboard.showGroupPicker && (
+                <GroupPicker
+                    groups={dashboard.visibleGroups}
+                    selectedId={selectedGroupId}
+                    onSelect={dashboard.switchGroup}
+                    dayFilter={dashboard.dayFilter}
+                    onDayFilterChange={dashboard.setDayFilter}
+                />
+            )}
 
-  // Dashboardda faqat joriy oy ko'rsatiladi — oy tanlash davomat ekranida.
-  const { records } = useAttendanceRecords(session.token, selectedGroupId, 1);
-  const pastColumns = useMemo<PastLessonColumn[]>(
-    () =>
-      records.map((record) => ({
-        lessonId: record.id,
-        lessonTitle: record.lessonTitle,
-        date: record.date,
-        attendanceMap: record.attendanceStudentMap ?? {},
-      })),
-    [records],
-  );
+            <GroupHeader
+                group={group}
+                activeLesson={activeLesson}
+                canStart={Boolean(selectedGroupId)}
+                onStart={() => setIsLessonModalOpen(true)}
+                onOpenAttendance={() =>
+                    // O'quvchilar ro'yxatini davomat ekrani o'zi guruh bo'yicha yuklaydi.
+                    navigate('/attendance', { state: { activeLesson, groupId: selectedGroupId } })
+                }
+            />
 
-  const startLesson = useStartLesson(session.token, (lesson) => {
-    setActiveLesson(lesson);
-    setIsLessonModalOpen(false);
-  });
+            <div className={cn('grid xl:grid-cols-3', space.section)}>
+                <AttendanceTrendCard points={dashboard.trend} isLoading={dashboard.isAttendanceLoading} className="xl:col-span-2" />
+                <AttentionCard
+                    items={dashboard.attention}
+                    hasRecords={dashboard.trend.length > 0}
+                    isLoading={dashboard.isAttendanceLoading}
+                    onSelect={setSelectedStudent}
+                />
+                <StudentsCard
+                    students={students}
+                    columns={columns}
+                    onSelect={setSelectedStudent}
+                    notice={studentsNotice()}
+                    className="xl:col-span-2"
+                />
+                <TodayLessonsCard
+                    lessons={todayLessons}
+                    selectedId={selectedGroupId}
+                    now={now}
+                    onSelect={dashboard.switchGroup}
+                    className="self-start max-xl:order-first"
+                />
+            </div>
 
-  function openAttendance() {
-    // O'quvchilar ro'yxatini endi davomat ekrani o'zi guruh bo'yicha yuklaydi.
-    navigate("/attendance", {
-      state: { activeLesson, groupId: selectedGroupId },
-    });
-  }
+            {isLessonModalOpen && (
+                <StartLessonModal
+                    groupName={group?.name}
+                    warnings={lessonStartWarnings(
+                        group?.timeTable?.dayType,
+                        [...columns.map((column) => column.date), activeLesson?.lessonDate],
+                        new Date()
+                    )}
+                    isPending={startLesson.isPending}
+                    error={startLesson.error}
+                    onSubmit={(topic) => startLesson.mutate({ groupId: selectedGroupId, topic })}
+                    onClose={() => setIsLessonModalOpen(false)}
+                />
+            )}
 
-  function switchGroup(groupId: string) {
-    setPickedGroupId(groupId);
-    // Yangi guruhda oldingi dars bannerini ko'rsatish noto'g'ri bo'lardi.
-    setActiveLesson(null);
-  }
-
-  const isLoading = groupsQuery.isLoading || groupInfoQuery.isLoading;
-  const loadError = groupsQuery.error ?? groupInfoQuery.error;
-
-  const emptyTitle = !group
-    ? allGroups.length === 0
-      ? t("teacher.noGroups")
-      : t("teacher.noGroupSelected")
-    : t("teacher.noStudents");
-  const emptyHint = !group
-    ? allGroups.length === 0
-      ? t("teacher.noGroupsHint")
-      : t("teacher.pickGroup")
-    : undefined;
-
-  return (
-    <AppShell
-      subtitle={t("nav.home")}
-      onSignOut={signOut}
-      token={session.token}
-      theme={theme}
-      toggleTheme={toggleTheme}
-      sidebarFooter={
-        <KTodayLessons
-          lessons={todayLessons}
-          selectedId={selectedGroupId}
-          now={now}
-          onSelect={switchGroup}
-        />
-      }
-    >
-      {/* Kartasiz: bo'limlar faqat bo'sh joy va ingichka chiziq bilan
-          ajraladi. Tartib — o'qituvchining ish ketma-ketligi: guruhni tanla,
-          darsni boshla, ro'yxatga qara. */}
-      {me?.fullName && (
-        <p className="mb-4 text-sm text-fg-muted">
-          {t("teacher.welcome", { name: me.fullName })}
-        </p>
-      )}
-
-      {showGroupPicker && (
-        <>
-          <KGroupList
-            groups={visibleGroups}
-            selectedId={selectedGroupId}
-            onSelect={switchGroup}
-            dayFilter={showDayFilter ? dayFilter : undefined}
-            onDayFilterChange={showDayFilter ? setDayFilter : undefined}
-          />
-          <div className="my-6 border-t border-border-base" />
-        </>
-      )}
-
-      <KLessonHero
-        group={group}
-        activeLesson={activeLesson}
-        canStart={Boolean(selectedGroupId)}
-        onStart={() => setIsLessonModalOpen(true)}
-        onOpenAttendance={openAttendance}
-      />
-
-      <section className="mt-8 mb-10 min-w-0">
-        {/* Ro'yxat bo'sh bo'lsa sarlavha ham kerak emas — pastdagi matn yetarli. */}
-        {students.length > 0 && (
-          <h3 className="mb-2 text-sm font-semibold text-fg">
-            {t("teacher.studentsCount", { count: students.length })}
-          </h3>
-        )}
-        {isLoading && (
-          <p className="text-sm text-fg-muted">{t("teacher.loadingGroup")}</p>
-        )}
-        {loadError && (
-          <ErrorBox>
-            {t("teacher.loadFailed", { message: errorMessage(loadError) })}
-          </ErrorBox>
-        )}
-        {!isLoading && !loadError && group && students.length > 0 && (
-          <KAttendanceTable
-            students={students}
-            pastColumns={pastColumns}
-            onSelectStudent={setSelectedStudent}
-          />
-        )}
-        {!isLoading && !loadError && (!group || students.length === 0) && (
-          <div className="py-2">
-            <p className="text-sm font-medium text-fg">{emptyTitle}</p>
-            {emptyHint && <p className="mt-1 text-sm text-fg-muted">{emptyHint}</p>}
-          </div>
-        )}
-      </section>
-
-      <KStatsSection stats={stats} />
-
-      {isLessonModalOpen && (
-        <StartLessonModal
-          groupName={group?.name}
-          warnings={lessonStartWarnings(
-            group?.timeTable?.dayType,
-            [...records.map((record) => record.date), activeLesson?.lessonDate],
-            new Date(),
-          )}
-          isPending={startLesson.isPending}
-          error={startLesson.error}
-          onSubmit={(topic) =>
-            startLesson.mutate({ groupId: selectedGroupId, topic })
-          }
-          onClose={() => setIsLessonModalOpen(false)}
-        />
-      )}
-
-      {selectedStudent && (
-        <StudentDetailModal
-          student={selectedStudent}
-          summary={attendanceSummary(selectedStudent.id, pastColumns)}
-          onClose={() => setSelectedStudent(null)}
-        />
-      )}
-    </AppShell>
-  );
+            {selectedStudent && (
+                <StudentDetailModal
+                    student={selectedStudent}
+                    summary={attendanceSummary(selectedStudent.id, columns)}
+                    onClose={() => setSelectedStudent(null)}
+                />
+            )}
+        </DashboardLayout>
+    )
 }

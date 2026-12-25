@@ -39,7 +39,7 @@ export function MySubscriptionPanel({
             <p className="text-sm text-danger-fg">
                 {isExpired ? t('subscription.expiredWarning') : t('subscription.endingWarning')}
             </p>
-            <p className="font-mono text-xs text-danger-fg/80">
+            <p className="font-mono text-xs text-danger-fg">
                 {subscription.plan?.name} · {t('subscription.expiresAt')}:{' '}
                 {formatDate(subscription.expiresAt) || '—'}
             </p>

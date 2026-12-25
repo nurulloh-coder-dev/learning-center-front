@@ -17,3 +17,25 @@ export function useSidebar(): SidebarContextValue {
     if (!context) throw new Error('useSidebar faqat SidebarProvider ichida ishlaydi')
     return context
 }
+
+const STORAGE_KEY = 'alia.sidebarOpen'
+
+/**
+ * Yig'ilgan holat eslab qolinadi: har sahifa o'z karkasini chizadi, busiz
+ * menyu har o'tishda qayta ochilib ketardi. Xotira yopiq bo'lsa — ochiq.
+ */
+export function readSidebarOpen(): boolean {
+    try {
+        return localStorage.getItem(STORAGE_KEY) !== 'false'
+    } catch {
+        return true
+    }
+}
+
+export function writeSidebarOpen(open: boolean) {
+    try {
+        localStorage.setItem(STORAGE_KEY, String(open))
+    } catch {
+        // Xotira yopiq (maxfiy rejim) — holat shu sahifada baribir ishlaydi.
+    }
+}

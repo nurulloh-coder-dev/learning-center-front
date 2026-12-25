@@ -2,8 +2,8 @@ import { Area, AreaChart, CartesianGrid, Tooltip, XAxis, YAxis } from 'recharts'
 import { useT } from '@/shared/i18n'
 import { formatDayMonth } from '@/shared/lib'
 import type { AttendanceTrendPoint } from '../../lib/attendanceTrend'
-import { text } from '../../lib/dashboardTheme'
-import { Card, CardDescription, CardHeader, CardTitle } from '../ui/card'
+import { text } from '@/shared/ui/themeClasses'
+import { Card, CardDescription, CardHeader, CardTitle } from '@/shared/ui'
 import { ChartContainer, ChartTooltipCard } from '../ui/chart'
 
 interface AttendanceTrendCardProps {

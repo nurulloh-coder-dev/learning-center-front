@@ -1,14 +1,16 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useSession } from '@/app/providers/useAuth'
+import { useAuth, useSession } from '@/app/providers/useAuth'
+import { useTheme } from '@/app/providers/useTheme'
 import { errorMessage } from '@/shared/api'
 import { useMe } from '@/shared/hooks'
 import { useT } from '@/shared/i18n'
+import { cn } from '@/shared/lib'
 import type { StudentDto } from '@/shared/types'
-import { ErrorBox } from '@/shared/ui'
+import { AppShell, ErrorBox } from '@/shared/ui'
+import { space, text } from '@/shared/ui/themeClasses'
 import { AttendanceTrendCard } from '../components/dashboard/AttendanceTrendCard'
 import { AttentionCard } from '../components/dashboard/AttentionCard'
-import { DashboardLayout } from '../components/dashboard/DashboardLayout'
 import { GroupHeader } from '../components/dashboard/GroupHeader'
 import { GroupPicker } from '../components/dashboard/GroupPicker'
 import { KpiCards } from '../components/dashboard/KpiCards'
@@ -21,13 +23,13 @@ import { useStartLesson } from '../hooks/useStartLesson'
 import { useTeacherDashboard } from '../hooks/useTeacherDashboard'
 import { useTodayLessons } from '../hooks/useTodayLessons'
 import { attendanceSummary } from '../lib/attendanceSummary'
-import { space, text } from '../lib/dashboardTheme'
 import { lessonStartWarnings } from '../lib/lessonStartWarning'
-import { cn } from '../lib/utils'
 
 export function TeacherDashboardPage() {
     const { t } = useT()
     const { token } = useSession()
+    const { signOut } = useAuth()
+    const { theme, toggleTheme } = useTheme()
     const navigate = useNavigate()
     const { data: me } = useMe(token)
     const { stats } = useGroupStats(token)
@@ -62,7 +64,14 @@ export function TeacherDashboardPage() {
     }
 
     return (
-        <DashboardLayout title={t('nav.home')}>
+        <AppShell
+            subtitle={t('nav.home')}
+            token={token}
+            onSignOut={signOut}
+            theme={theme}
+            toggleTheme={toggleTheme}
+            mainClassName={cn('flex flex-col', space.section)}
+        >
             {me?.fullName && <p className={text.body}>{t('teacher.welcome', { name: me.fullName })}</p>}
 
             <KpiCards stats={stats} />
@@ -134,6 +143,6 @@ export function TeacherDashboardPage() {
                     onClose={() => setSelectedStudent(null)}
                 />
             )}
-        </DashboardLayout>
+        </AppShell>
     )
 }

@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react'
 import { Dialog } from 'radix-ui'
-import { cn } from '../../lib/utils'
+import { cn } from '@/shared/lib'
 
 interface SheetProps {
     open: boolean

@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react'
 import { ResponsiveContainer } from 'recharts'
-import { cn } from '../../lib/utils'
+import { cn } from '@/shared/lib'
 
 interface ChartContainerProps extends Omit<ComponentProps<'div'>, 'children'> {
     children: ComponentProps<typeof ResponsiveContainer>['children']

@@ -1,12 +1,13 @@
-import { useContext, useState, type ReactNode } from 'react'
+import { useContext, type ReactNode } from 'react'
 import { useT } from '@/shared/i18n'
 import { cn } from '@/shared/lib'
 import { AppSidebar } from './AppSidebar'
 import { Brand } from './Brand'
-import { MenuIcon } from './icons'
 import { LocaleSwitch } from './LocaleSwitch'
 import { AppNavContext, type NavSection } from './navTypes'
 import { ProfileMenu } from './ProfileMenu'
+import { SidebarProvider, SidebarTrigger } from './Sidebar'
+import { space, text } from './themeClasses'
 import { ThemeToggle } from './ThemeToggle'
 
 interface AppShellProps {
@@ -35,9 +36,9 @@ interface AppShellProps {
 }
 
 /**
- * Barcha ekranlar uchun umumiy karkas (Atoyo ERP namunasi): chapda butun
- * balandlikdagi menyu, o'ngda oq tepa panel va kontent. Telefonda menyu
- * gamburger tugmasi bilan yon tomondan chiqadi.
+ * Barcha ekranlar uchun umumiy karkas (shadcn/ui `dashboard-01`): chapda navy
+ * menyu, o'ngda tepa panel va kontent. Kompyuterda menyu yig'iladi, telefonda
+ * yon tomondan chiqadi.
  *
  * Sahifa tugmalari kompyuterda sarlavha bilan bir qatorda (o'ngda), telefonda
  * pastki tasmada — BIR marta chiziladi, joyi `order` bilan o'zgaradi.
@@ -57,7 +58,6 @@ export function AppShell({
 }: AppShellProps) {
     const { t } = useT()
     const globalNav = useContext(AppNavContext)
-    const [drawerOpen, setDrawerOpen] = useState(false)
 
     const sections: NavSection[] = [
         ...(nav ?? []),
@@ -71,68 +71,30 @@ export function AppShell({
     const hasSidebar = sections.length > 0
 
     return (
-        // Fon bir tekis: kartasiz sahifada rangli dog'lar jadvalning yopishqoq
-        // ustuni ostidan alohida to'rtburchak bo'lib ko'rinardi.
-        <div className="flex min-h-screen bg-surface">
-            {hasSidebar && (
-                <aside className="sticky top-0 hidden h-screen w-70 shrink-0 border-r border-border-base bg-sidebar/70 backdrop-blur-xl lg:block">
-                    <AppSidebar sections={sections} footer={sidebarFooter} />
-                </aside>
-            )}
-
-            {hasSidebar && drawerOpen && (
-                <div className="fixed inset-0 z-50 lg:hidden">
-                    <button
-                        type="button"
-                        aria-label={t('common.close')}
-                        onClick={() => setDrawerOpen(false)}
-                        className="absolute inset-0 cursor-default bg-black/45"
-                    />
-                    <aside className="absolute inset-y-0 left-0 w-72 max-w-[85vw] bg-sidebar shadow-[var(--shadow-pop)]">
-                        <AppSidebar
-                            sections={sections}
-                            footer={sidebarFooter}
-                            onNavigate={() => setDrawerOpen(false)}
-                        />
-                    </aside>
-                </div>
-            )}
+        <SidebarProvider>
+            {hasSidebar && <AppSidebar sections={sections} footer={sidebarFooter} />}
 
             {/* `min-w-0` shart: busiz keng jadval flex elementni cho'zib yuboradi */}
             <div className="flex min-w-0 flex-1 flex-col">
-                <header className="sticky top-0 z-30 border-b border-border-base bg-surface-card/80 backdrop-blur-xl">
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 px-4 py-3 sm:px-7 sm:py-4 lg:px-10">
-                        <div className="flex min-w-0 items-center gap-3">
-                            {hasSidebar && (
-                                <button
-                                    type="button"
-                                    // "Menyu" — profil tugmasining nomi; bu bo'limlar ro'yxati
-                                    aria-label={t('nav.group.sections')}
-                                    aria-expanded={drawerOpen}
-                                    onClick={() => setDrawerOpen(true)}
-                                    className="-ml-1.5 flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg text-fg-muted hover:bg-surface-hover lg:hidden"
-                                >
-                                    <MenuIcon size={22} />
-                                </button>
-                            )}
-                            {/* Kompyuterda logotip chap menyuda — tepada takrorlanmaydi */}
+                <header className="sticky top-0 z-30 border-b border-border-base bg-surface-card">
+                    <div className="flex min-h-16 flex-wrap items-center gap-2 px-4 py-2 lg:px-6">
+                        <div className="flex min-w-0 items-center gap-2">
+                            {/* "Menyu" — profil tugmasining nomi; bu bo'limlar ro'yxati */}
+                            {hasSidebar && <SidebarTrigger label={t('nav.group.sections')} />}
+                            {/* Menyu bo'lsa logotip o'sha yerda — tepada takrorlanmaydi */}
                             {!hasSidebar && <Brand />}
                             {!hasSidebar && <span aria-hidden="true" className="h-5 w-px bg-border-base" />}
-                            <div className="min-w-0">
-                                {/* Kompas: kichik ustki yozuv + katta sarlavha. */}
-                                <p className="hidden text-xs tracking-wide text-fg-muted uppercase sm:block">{t('shell.eyebrow')}</p>
-                                <p className="truncate text-lg font-semibold tracking-tight text-fg sm:text-2xl">{subtitle}</p>
-                            </div>
+                            <h1 className={cn(text.title, 'truncate')}>{subtitle}</h1>
                         </div>
 
                         {actions && (
-                            <div className="order-last -mx-px flex w-full gap-2 overflow-x-auto [scrollbar-width:none] lg:order-none lg:ml-auto lg:w-auto [&::-webkit-scrollbar]:hidden">
+                            <div className="order-last flex w-full gap-2 overflow-x-auto [scrollbar-width:none] lg:order-none lg:ml-auto lg:w-auto [&::-webkit-scrollbar]:hidden">
                                 {actions}
                             </div>
                         )}
 
-                        {/* Kompasdagidek: til, tema, profil. Telefonda til profil
-                            menyusiga o'tadi — sarlavhaga joy qolsin. */}
+                        {/* Til, tema, profil. Telefonda til profil menyusiga
+                            o'tadi — sarlavhaga joy qolsin. */}
                         <div className={cn('ml-auto flex shrink-0 items-center gap-2', actions != null && 'lg:ml-0')}>
                             <div className="hidden sm:block">
                                 <LocaleSwitch />
@@ -142,11 +104,20 @@ export function AppShell({
                         </div>
                     </div>
 
-                    {secondary && <div className="px-4 pb-2.5 sm:px-7 lg:px-10">{secondary}</div>}
+                    {secondary && <div className="px-4 pb-2.5 lg:px-6">{secondary}</div>}
                 </header>
 
-                <main className={cn('flex-1 p-4 pb-16 sm:p-7 lg:p-10', mainClassName)}>{children}</main>
+                <main
+                    className={cn(
+                        // Juda keng ekranda jadval va grafik cho'zilib ketmasin.
+                        'mx-auto w-full max-w-384 flex-1 pb-16',
+                        space.page,
+                        mainClassName
+                    )}
+                >
+                    {children}
+                </main>
             </div>
-        </div>
+        </SidebarProvider>
     )
 }

@@ -16,46 +16,45 @@
  */
 :root {
     /*
-     * 2026-11 palitra (4): rahbar tanlagan "kompas" uslubi — slate kulranglar,
-     * dark'da navy fon, sky → indigo gradientli urg'u (`brand` → `brand-2`).
-     * Landing ham shu uslubga o'tkaziladi.
+     * Palitra logotipdan (2026-12): lenta ko'ki — yagona urg'u, robot
+     * "yuzi"dagi to'q navy — menyu, matn va dark fon, kulranglar ham shu ko'k
+     * tusida (tayyor `slate` emas).
      */
-    --surface: #f8fafc;
+    --surface: #edf3fd;
     --surface-card: #ffffff;
-    --surface-muted: #f1f5f9;
-    --surface-hover: #f1f5f9;
+    --surface-muted: #e3ecfb;
+    --surface-hover: #f1f6ff;
 
-    --border: #e2e8f0;
-    --border-strong: #cbd5e1;
+    --border: #d2dff4;
+    --border-strong: #aec4e8;
 
     /* Matn: asosiy → ikkilamchi → eng xira (label, jadval sarlavhasi) */
-    --fg: #0f172a;
-    --fg-muted: #475569;
-    --fg-faint: #94a3b8;
+    --fg: #081433;
+    --fg-muted: #3f5480;
+    --fg-faint: #586b95;
     --fg-inverted: #ffffff;
 
-    /* Brend: sky → indigo gradient (`from-brand to-brand-2`) */
-    --brand: #0284c7;
-    --brand-2: #4f46e5;
+    /* Brend: logotip ko'ki, bir tusli — gradient yo'q */
+    --brand: #0060f0;
     --brand-fg: #ffffff;
 
-    --accent: #0284c7;
-    --accent-fg: #0369a1;
-    --accent-soft: #e0f2fe;
+    --accent: #0060f0;
+    --accent-fg: #004fc7;
+    --accent-soft: #dfeaff;
 
     --success: #16a34a;
     --success-fg: #15803d;
     --success-soft: #dcfce7;
 
     --danger: #ef4444;
-    --danger-fg: #dc2626;
+    --danger-fg: #b91c1c;
     --danger-soft: #fee2e2;
 
     --warning: #f59e0b;
     --warning-fg: #b45309;
     --warning-soft: #fef3c7;
 
-    --neutral-soft: #f1f5f9;
+    --neutral-soft: #e9effa;
 
     /* Binafsha — ikonka fonlari uchun (namunadagi "kassa balansi") */
     --purple: #7c3aed;
@@ -63,12 +62,12 @@
     --purple-soft: #ede9fe;
     --magenta: #0ea5e9;
 
-    /* Chap menyu: light'da oq (namunadagidek), dark'da navy */
-    --sidebar: #ffffff;
-    --sidebar-fg: #334155;
-    --sidebar-muted: var(--fg-muted);
-    --sidebar-hover: var(--surface-hover);
-    --sidebar-border: var(--border);
+    /* Chap menyu — ikkala temada ham to'q navy */
+    --sidebar: #08153a;
+    --sidebar-fg: #f2f6ff;
+    --sidebar-muted: #a9bbe0;
+    --sidebar-hover: #14255a;
+    --sidebar-border: #1a2c61;
 
     --sage-fg: #15803d;
     --sage-soft: #dcfce7;
@@ -82,34 +81,33 @@
     --slate-soft: #f1f5f9;
 
     /* Oq karta och fonda — juda yengil, keng soya */
-    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04);
+    --shadow-card: 0 1px 2px rgb(8 20 51 / 0.05);
     /* Ochiladigan narsalar (menyu, oyna) — kartadan balandroq */
     --shadow-pop: 0 20px 50px -20px rgb(0 0 0 / 0.25);
 }
 
 .dark {
     /* Sahifa fonidan karta biroz ochroq — chegaralar ko'rinib turadi */
-    --surface: #020617;
-    --surface-card: #0f172a;
-    --surface-muted: #1e293b;
-    --surface-hover: #ffffff0d;
+    --surface: #050b1f;
+    --surface-card: #0b1738;
+    --surface-muted: #12214a;
+    --surface-hover: #112048;
 
-    --border: #1e293b;
-    --border-strong: #334155;
+    --border: #1b2e63;
+    --border-strong: #2f4b91;
 
-    --fg: #f1f5f9;
-    --fg-muted: #94a3b8;
-    --fg-faint: #64748b;
-    --fg-inverted: #020617;
+    --fg: #eef4ff;
+    --fg-muted: #a9bbe0;
+    --fg-faint: #8599c8;
+    --fg-inverted: #050b1f;
 
-    /* Dark'da gradient yorqinroq, ustidagi matn to'q (`brand-fg`) */
-    --brand: #38bdf8;
-    --brand-2: #818cf8;
-    --brand-fg: #020617;
+    /* Dark'da ko'k yorqinroq, ustidagi matn to'q (`brand-fg`) */
+    --brand: #4d94ff;
+    --brand-fg: #03102e;
 
-    --accent: #38bdf8;
-    --accent-fg: #7dd3fc;
-    --accent-soft: #38bdf81f;
+    --accent: #4d94ff;
+    --accent-fg: #8ebcff;
+    --accent-soft: #4d94ff26;
 
     --success: #34d399;
     --success-fg: #34d399;
@@ -123,15 +121,15 @@
     --warning-fg: #fbbf24;
     --warning-soft: #f59e0b26;
 
-    --neutral-soft: #ffffff0d;
+    --neutral-soft: #16264f;
 
     --purple: #8b5cf6;
     --purple-fg: #c4b5fd;
     --purple-soft: #8b5cf626;
     --magenta: #38bdf8;
 
-    --sidebar: #0f172a;
-    --sidebar-fg: #e2e8f0;
+    --sidebar: #081130;
+    --sidebar-fg: #f2f6ff;
 
     --sage-fg: #34d399;
     --sage-soft: #10b98126;
@@ -147,82 +145,6 @@
     --shadow-card: 0 1px 2px rgb(0 0 0 / 0.5);
     /* Soya doim QORA: ilgari `--fg` dan olinardi va dark'da oq "nur" bo'lib chiqardi */
     --shadow-pop: 0 24px 60px -20px rgb(0 0 0 / 0.9);
-}
-
-/*
- * LOGOTIP PALITRASI — hozircha faqat o'qituvchi sahifasida (`useLogoPalette`
- * `<html>` ga `data-palette="logo"` qo'yadi). Hamma rang logotipdan: lenta
- * ko'ki — yagona urg'u, robot "yuzi"dagi to'q navy — menyu, matn va dark fon,
- * kulranglar ham shu ko'k tusida (tayyor `slate` emas).
- *
- * `--brand` va `--brand-2` ATAYLAB teng: umumiy tugma va tanlagichlar
- * `from-brand to-brand-2` yozilgan, teng bo'lsa gradient o'zi yo'qoladi va
- * `shared/ui` ga tegish shart emas.
- *
- * Diqqat: birinchi blok oddiy `.dark` dan kuchliroq (specificity) — unda
- * o'zgargan har rang ikkinchi, dark blokda ham yozilishi shart.
- */
-:root[data-palette="logo"] {
-    --surface: #edf3fd;
-    --surface-card: #ffffff;
-    --surface-muted: #e3ecfb;
-    --surface-hover: #f1f6ff;
-
-    --border: #d2dff4;
-    --border-strong: #aec4e8;
-
-    --fg: #081433;
-    --fg-muted: #3f5480;
-    --fg-faint: #586b95;
-    --fg-inverted: #ffffff;
-
-    --brand: #0060f0;
-    --brand-2: #0060f0;
-    --brand-fg: #ffffff;
-
-    --accent: #0060f0;
-    --accent-fg: #004fc7;
-    --accent-soft: #dfeaff;
-
-    --neutral-soft: #e9effa;
-    /* Asosiy `--danger-fg` och qizil fonda 3.95:1 beradi — 4.5 dan past. */
-    --danger-fg: #b91c1c;
-
-    --sidebar: #08153a;
-    --sidebar-fg: #f2f6ff;
-    --sidebar-muted: #a9bbe0;
-    --sidebar-hover: #14255a;
-    --sidebar-border: #1a2c61;
-
-    --shadow-card: 0 1px 2px rgb(8 20 51 / 0.05);
-}
-
-:root[data-palette="logo"].dark {
-    --surface: #050b1f;
-    --surface-card: #0b1738;
-    --surface-muted: #12214a;
-    --surface-hover: #112048;
-
-    --border: #1b2e63;
-    --border-strong: #2f4b91;
-
-    --fg: #eef4ff;
-    --fg-muted: #a9bbe0;
-    --fg-faint: #8599c8;
-    --fg-inverted: #050b1f;
-
-    --brand: #4d94ff;
-    --brand-2: #4d94ff;
-    --brand-fg: #03102e;
-
-    --accent: #4d94ff;
-    --accent-fg: #8ebcff;
-    --accent-soft: #4d94ff26;
-
-    --neutral-soft: #16264f;
-    --danger-fg: #f87171;
-
-    --sidebar: #081130;
 }
 
 /*
@@ -245,7 +167,6 @@
     --color-fg-inverted: var(--fg-inverted);
 
     --color-brand: var(--brand);
-    --color-brand-2: var(--brand-2);
     --color-brand-fg: var(--brand-fg);
 
     --color-accent: var(--accent);

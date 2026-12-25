@@ -13,9 +13,8 @@ export function EmptyState({
     clearLabel?: string
 }) {
     return (
-        // Kartasiz: punktirli ramka va soya o'rniga faqat markazdagi matn.
         <div className="px-6 py-12 text-center">
-            <p className="font-display text-lg font-semibold text-fg">{title}</p>
+            <p className="text-base font-semibold text-fg">{title}</p>
             {description && <p className="mt-1.5 text-sm text-fg-muted">{description}</p>}
             {onClear && (
                 <div className="mt-4">

@@ -101,7 +101,9 @@ export function AttendanceCell({ studentName, status, reason, onChange }: Attend
                 className={cn(
                     'absolute -top-1 -right-1 flex size-4 max-sm:size-6 cursor-pointer items-center justify-center',
                     'rounded-full border border-border-base bg-surface-card text-[0.6rem] leading-none text-fg-muted',
-                    'before:absolute before:-inset-2 max-sm:before:-inset-3 before:content-[""]',
+                    // Bosish maydoni faqat TASHQARIGA kengayadi: ichkariga ham kengaysa
+                    // katak markazini yopib, holat o'rniga izoh oynasi ochilardi.
+                    'before:absolute before:-top-2 before:-right-2 before:bottom-0 before:left-0 before:content-[""]',
                     'hover:bg-surface-hover'
                 )}
             >
@@ -133,7 +135,7 @@ export function AttendanceCell({ studentName, status, reason, onChange }: Attend
                                 value={draftReason}
                                 onChange={(event) => setDraftReason(event.target.value)}
                                 placeholder={t('attendance.excusePlaceholder')}
-                                className="w-full resize-none rounded-md border border-border-base bg-surface px-2.5 py-1.5 text-sm text-fg focus:border-accent focus:ring-3 focus:ring-accent/20 focus:outline-none"
+                                className="w-full resize-none rounded-md border border-border-strong bg-surface-card px-2.5 py-1.5 text-sm text-fg focus:border-accent focus:ring-3 focus:ring-accent/20 focus:outline-none"
                             />
                             <div className="mt-2 flex justify-end gap-2">
                                 <Button size="sm" onClick={() => setIsNoteOpen(false)}>

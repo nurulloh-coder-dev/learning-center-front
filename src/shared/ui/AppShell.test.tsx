@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { renderWithProviders } from '@/test/renderWithProviders'
@@ -25,6 +25,11 @@ describe('AppShell', () => {
 })
 
 describe('AppShell navigation', () => {
+    afterEach(() => {
+        vi.unstubAllGlobals()
+        localStorage.clear()
+    })
+
     it('lists page sections before the shared links and drops the duplicate home link', async () => {
         const onStudents = vi.fn()
         renderWithProviders(
@@ -51,7 +56,8 @@ describe('AppShell navigation', () => {
         expect(onStudents).toHaveBeenCalled()
     })
 
-    it('opens the menu as a drawer on phones', async () => {
+    it('opens the menu as a drawer on phones and closes it after a choice', async () => {
+        vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() }))
         renderWithProviders(
             <AppNavContext.Provider value={[{ key: 'global', items: [{ key: 'settings', label: 'Sozlamalar', onClick: vi.fn() }] }]}>
                 <AppShell subtitle="Bosh sahifa" token="t" onSignOut={vi.fn()}>
@@ -59,9 +65,25 @@ describe('AppShell navigation', () => {
                 </AppShell>
             </AppNavContext.Provider>
         )
-        // Kompyuter menyusi + yon menyu — ikkinchisi ochilgach ikkita "Sozlamalar"
-        expect(screen.getAllByRole('button', { name: 'Sozlamalar' })).toHaveLength(1)
+        expect(screen.queryByRole('button', { name: 'Sozlamalar' })).not.toBeInTheDocument()
         await userEvent.click(screen.getByRole('button', { name: "Bo'limlar" }))
-        expect(screen.getAllByRole('button', { name: 'Sozlamalar' })).toHaveLength(2)
+        await userEvent.click(screen.getByRole('button', { name: 'Sozlamalar' }))
+        expect(screen.queryByRole('button', { name: 'Sozlamalar' })).not.toBeInTheDocument()
+    })
+
+    // Har sahifa o'z karkasini chizadi — yig'ilgan menyu keyingisida ochilib ketmasin.
+    it('remembers the collapsed menu on the next page', async () => {
+        const page = (
+            <AppNavContext.Provider value={[{ key: 'global', items: [{ key: 'settings', label: 'Sozlamalar', onClick: vi.fn() }] }]}>
+                <AppShell subtitle="Bosh sahifa" token="t" onSignOut={vi.fn()}>
+                    <p>kontent</p>
+                </AppShell>
+            </AppNavContext.Provider>
+        )
+        const first = renderWithProviders(page)
+        await userEvent.click(screen.getByRole('button', { name: "Bo'limlar" }))
+        first.unmount()
+        renderWithProviders(page)
+        expect(screen.getByRole('button', { name: "Bo'limlar" })).toHaveAttribute('aria-expanded', 'false')
     })
 })

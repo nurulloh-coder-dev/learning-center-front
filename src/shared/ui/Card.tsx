@@ -1,17 +1,13 @@
 import type { ComponentProps } from 'react'
-import { cn } from '../../lib/utils'
-import { space, text } from '../../lib/dashboardTheme'
+import { cn } from '@/shared/lib'
+import { cardClasses, text } from './themeClasses'
 
 /** shadcn/ui `card` — ranglar va oraliqlar loyiha tokenlarida. */
 export function Card({ className, ...props }: ComponentProps<'section'>) {
     return (
         <section
             data-slot="card"
-            className={cn(
-                'flex min-w-0 flex-col gap-4 rounded-card border border-border-base bg-surface-card text-fg shadow-[var(--shadow-card)]',
-                space.card,
-                className
-            )}
+            className={cn('flex flex-col gap-4', cardClasses, className)}
             {...props}
         />
     )

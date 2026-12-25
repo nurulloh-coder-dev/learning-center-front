@@ -2,9 +2,9 @@ import type { ReactNode } from 'react'
 import { useT } from '@/shared/i18n'
 import type { GroupStatsDto } from '@/shared/types'
 import { SignOutIcon, TargetIcon, UserPlusIcon, UsersIcon } from '@/shared/ui'
-import { space, text } from '../../lib/dashboardTheme'
-import { cn } from '../../lib/utils'
-import { Card } from '../ui/card'
+import { space, text } from '@/shared/ui/themeClasses'
+import { cn } from '@/shared/lib'
+import { Card } from '@/shared/ui'
 
 interface KpiCardProps {
     label: string

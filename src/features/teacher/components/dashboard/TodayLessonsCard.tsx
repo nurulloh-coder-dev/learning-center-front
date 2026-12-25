@@ -1,10 +1,10 @@
 import { useT } from '@/shared/i18n'
 import { formatTime } from '@/shared/lib'
 import type { TodayLesson } from '../../hooks/useTodayLessons'
-import { text } from '../../lib/dashboardTheme'
+import { text } from '@/shared/ui/themeClasses'
 import { lessonPhase } from '../../lib/lessonTime'
-import { cn } from '../../lib/utils'
-import { Card, CardTitle } from '../ui/card'
+import { cn } from '@/shared/lib'
+import { Card, CardTitle } from '@/shared/ui'
 
 interface TodayLessonsCardProps {
     lessons: TodayLesson[]

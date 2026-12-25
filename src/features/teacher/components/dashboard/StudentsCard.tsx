@@ -6,8 +6,8 @@ import type { StudentDto } from '@/shared/types'
 import { Avatar, type PastLessonColumn } from '@/shared/ui'
 import { badgeToneClasses } from '@/shared/ui/badgeClasses'
 import { attendanceSummary } from '../../lib/attendanceSummary'
-import { cn } from '../../lib/utils'
-import { Card, CardTitle } from '../ui/card'
+import { cn } from '@/shared/lib'
+import { Card, CardTitle } from '@/shared/ui'
 
 interface StudentsCardProps {
     students: StudentDto[]

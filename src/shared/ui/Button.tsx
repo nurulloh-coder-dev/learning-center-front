@@ -24,9 +24,9 @@ export function Button({
             type={type}
             className={cn(
                 'inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap',
-                'transition-[background-color,box-shadow,filter,opacity,transform,border-color] duration-200 hover:-translate-y-0.5 active:translate-y-px',
+                'rounded-lg border border-transparent font-medium transition-colors duration-150',
                 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
-                'disabled:cursor-default disabled:opacity-55 disabled:active:translate-y-0',
+                'disabled:pointer-events-none disabled:opacity-55',
                 buttonVariantClasses[variant],
                 buttonSizeClasses[size],
                 className

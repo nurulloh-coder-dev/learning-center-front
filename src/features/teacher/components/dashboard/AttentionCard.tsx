@@ -1,9 +1,9 @@
 import { useT } from '@/shared/i18n'
 import type { StudentDto } from '@/shared/types'
-import { text } from '../../lib/dashboardTheme'
+import { text } from '@/shared/ui/themeClasses'
 import { ATTENTION_BELOW, CRITICAL_BELOW, type AttentionItem } from '../../lib/needsAttention'
-import { cn } from '../../lib/utils'
-import { Card, CardDescription, CardHeader, CardTitle } from '../ui/card'
+import { cn } from '@/shared/lib'
+import { Card, CardDescription, CardHeader, CardTitle } from '@/shared/ui'
 
 /** Karta grafik bo'yidan oshmasin; qolganlari jadvalda baribir bor. */
 const VISIBLE = 4

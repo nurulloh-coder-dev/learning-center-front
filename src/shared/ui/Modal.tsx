@@ -1,6 +1,7 @@
-import { useEffect, useState, type ReactNode } from 'react'
-import { createPortal } from 'react-dom'
+import { useState, type ReactNode } from 'react'
+import { Dialog } from 'radix-ui'
 import { useT } from '@/shared/i18n'
+import { cn } from '@/shared/lib'
 import { DraftConfirm, DraftRestoredNotice } from './DraftPrompts'
 import { Eyebrow } from './Eyebrow'
 import { IconButton } from './IconButton'
@@ -29,22 +30,16 @@ interface ModalProps {
 }
 
 /**
- * Modal oyna.
+ * Modal oyna — shadcn/ui `dialog` (Radix): fokus oyna ichida qoladi, orqadagi
+ * sahifa aylanmaydi.
  *
- * To'rt xil yopilish yo'li bor: Escape (klaviatura), fon bosilishi
- * (sichqoncha), formadagi tugma va burchakdagi ✕ — telefonda fon kichik,
- * uzun formada esa pastdagi tugmagacha aylantirish kerak edi. Ichki bosishlar `stopPropagation`
- * bilan to'xtatiladi, aks holda formaning har bosilishi oynani yopib yuboradi.
+ * To'rt xil yopilish yo'li bor: Escape, fon bosilishi, formadagi tugma va
+ * burchakdagi ✕ — telefonda fon kichik, uzun formada esa pastdagi tugmagacha
+ * aylantirish kerak edi.
  *
  * Qoralama bo'lsa, Escape va fon bosilishi darhol yopmaydi — so'raydi:
  * bular ko'pincha tasodifan bo'ladi. "Bekor qilish" tugmasi esa ongli
  * tanlov, u so'ramasdan o'chiradi (buni forma o'zi qiladi).
- *
- * `document.body` ga portal bilan chiqariladi: `Panel` dagi `backdrop-blur`
- * (`backdrop-filter`) `fixed` elementni butun ekranga emas, panelning o'ziga
- * bog'lab qo'yadi. Portalsiz panel ichida ochilgan oyna panel o'lchamida
- * qolib, tepasi yuqori panel ostida qirqilardi (o'lchangan: 1280×900 ekranda
- * fon 982×308 chiqqan).
  */
 export function Modal({ eyebrow, title, onClose, children, footer, maxWidth = 'max-w-md', draft }: ModalProps) {
     const { t } = useT()
@@ -57,52 +52,57 @@ export function Modal({ eyebrow, title, onClose, children, footer, maxWidth = 'm
         else onClose()
     }
 
-    // Bog'liqliklar ro'yxatisiz: `dismiss` har renderda yangi (holatga qaraydi),
-    // tinglovchini qayta ulash arzon.
-    useEffect(() => {
-        function handleKey(event: KeyboardEvent) {
-            if (event.key === 'Escape') dismiss()
-        }
-        document.addEventListener('keydown', handleKey)
-        return () => document.removeEventListener('keydown', handleKey)
-    })
-
-    return createPortal(
-        <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 sm:p-5 backdrop-blur-sm"
-            onClick={dismiss}
-        >
-            <div
-                role="dialog"
-                aria-modal="true"
-                className={`max-h-[88vh] w-full ${maxWidth} overflow-y-auto rounded-2xl border border-border-base bg-surface-card p-6 shadow-2xl`}
-                onClick={(event) => event.stopPropagation()}
-            >
-                <div className="mb-5 flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                        {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-                        <h2 className="mt-1 text-lg font-semibold text-fg">{title}</h2>
-                    </div>
-                    {/* Fon bilan bir xil: qoralama bo'lsa avval so'raydi. */}
-                    <IconButton label={t('common.close')} onClick={dismiss} className="-mt-1 -mr-2 shrink-0">
-                        <CloseIcon />
-                    </IconButton>
-                </div>
-                {draft?.restored && <DraftRestoredNotice onReset={draft.reset} />}
-                {children}
-                {footer && <div className="mt-4 flex flex-wrap justify-end gap-2.5">{footer}</div>}
-                {confirming && (
-                    <DraftConfirm
-                        onDiscard={() => {
-                            draft?.discard()
-                            onClose()
+    return (
+        <Dialog.Root open>
+            <Dialog.Portal>
+                <Dialog.Overlay
+                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 sm:p-5"
+                    onClick={(event) => {
+                        if (event.target === event.currentTarget) dismiss()
+                    }}
+                >
+                    <Dialog.Content
+                        aria-describedby={undefined}
+                        onEscapeKeyDown={dismiss}
+                        // Fonni yuqoridagi `onClick` boshqaradi. Radix'niki xato
+                        // xabarini (`Toaster`) bosishni ham "tashqari" deb hisoblardi.
+                        onInteractOutside={(event) => event.preventDefault()}
+                        // `autoFocus` li maydon bo'lmasa fokus ✕ ga emas, oynaning o'ziga tushadi.
+                        onOpenAutoFocus={(event) => {
+                            event.preventDefault()
+                            if (event.currentTarget instanceof HTMLElement) event.currentTarget.focus()
                         }}
-                        // Qoralama allaqachon yozib borilgan — faqat yopamiz
-                        onKeep={onClose}
-                    />
-                )}
-            </div>
-        </div>,
-        document.body
+                        className={cn(
+                            'max-h-[88vh] w-full overflow-y-auto rounded-card border border-border-base bg-surface-card p-6 shadow-[var(--shadow-pop)] outline-hidden',
+                            maxWidth
+                        )}
+                    >
+                        <div className="mb-5 flex items-start justify-between gap-3">
+                            <div className="min-w-0">
+                                {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+                                <Dialog.Title className="text-lg font-semibold text-fg">{title}</Dialog.Title>
+                            </div>
+                            {/* Fon bilan bir xil: qoralama bo'lsa avval so'raydi. */}
+                            <IconButton label={t('common.close')} onClick={dismiss} className="-mt-1 -mr-2 shrink-0">
+                                <CloseIcon />
+                            </IconButton>
+                        </div>
+                        {draft?.restored && <DraftRestoredNotice onReset={draft.reset} />}
+                        {children}
+                        {footer && <div className="mt-4 flex flex-wrap justify-end gap-2.5">{footer}</div>}
+                        {confirming && (
+                            <DraftConfirm
+                                onDiscard={() => {
+                                    draft?.discard()
+                                    onClose()
+                                }}
+                                // Qoralama allaqachon yozib borilgan — faqat yopamiz
+                                onKeep={onClose}
+                            />
+                        )}
+                    </Dialog.Content>
+                </Dialog.Overlay>
+            </Dialog.Portal>
+        </Dialog.Root>
     )
 }

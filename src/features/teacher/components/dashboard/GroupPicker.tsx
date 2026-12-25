@@ -2,7 +2,7 @@ import { useT } from '@/shared/i18n'
 import type { GroupNameDto } from '@/shared/types'
 import { SegmentedControl } from '@/shared/ui'
 import type { DayFilter } from '../../lib/dayParity'
-import { cn } from '../../lib/utils'
+import { cn } from '@/shared/lib'
 
 interface GroupPickerProps {
     groups: GroupNameDto[]

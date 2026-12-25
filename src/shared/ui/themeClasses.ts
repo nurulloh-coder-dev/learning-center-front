@@ -1,10 +1,9 @@
 /**
- * O'qituvchi dashboard'ining dizayn qoidalari — BITTA joyda. Komponentlar
- * oraliq, shrift o'lchami va karta uslubini faqat shu yerdan oladi.
+ * Dizayn qoidalari — BITTA joyda. Yangi ekranlar oraliq, shrift o'lchami va
+ * karta uslubini shu yerdan oladi.
  *
  * Oraliqlar: 4 / 8 / 16 / 24 px → Tailwind `1 / 2 / 4 / 6`.
  * Shriftlar: 12 / 14 / 16 / 24 px → `xs / sm / base / 2xl`.
- * Ranglar: `index.css` dagi `data-palette="logo"` tokenlari.
  */
 export const space = {
     page: 'p-4 lg:p-6',
@@ -19,3 +18,7 @@ export const text = {
     body: 'text-sm text-fg-muted',
     caption: 'text-xs text-fg-muted',
 } as const
+
+/** Karta ko'rinishi — `Card`, `Panel`, `StatCard` va davomat jadvalida bir xil. */
+export const cardClasses =
+    'min-w-0 rounded-card border border-border-base bg-surface-card p-4 text-fg shadow-[var(--shadow-card)] lg:p-6'

@@ -1,24 +1,28 @@
 import { useMemo, useState, type ComponentProps, type ReactNode } from 'react'
-import { MenuIcon } from '@/shared/ui'
-import { useIsDesktop } from '../../hooks/useIsDesktop'
-import { cn } from '../../lib/utils'
-import { Sheet } from './sheet'
-import { SidebarContext, useSidebar, type SidebarContextValue } from './sidebar-context'
+import { useIsDesktop } from '@/shared/hooks/useIsDesktop'
+import { cn } from '@/shared/lib'
+import { MenuIcon } from './icons'
+import { Sheet } from './Sheet'
+import { readSidebarOpen, SidebarContext, useSidebar, writeSidebarOpen, type SidebarContextValue } from './sidebarContext'
 
 /**
- * shadcn/ui `sidebar` ning shu sahifaga kerakli qismi: kompyuterda
- * yig'iladigan ustun, telefonda drawer.
+ * shadcn/ui `sidebar` ning bizga kerakli qismi: kompyuterda yig'iladigan
+ * ustun, telefonda drawer.
  */
 export function SidebarProvider({ children }: { children: ReactNode }) {
     const isDesktop = useIsDesktop()
-    const [open, setOpen] = useState(true)
+    const [open, setOpen] = useState(readSidebarOpen)
     const [openMobile, setOpenMobile] = useState(false)
     const value = useMemo<SidebarContextValue>(
         () => ({
             open,
             openMobile,
             setOpenMobile,
-            toggle: () => (isDesktop ? setOpen((current) => !current) : setOpenMobile((current) => !current)),
+            toggle: () => {
+                if (!isDesktop) return setOpenMobile((current) => !current)
+                writeSidebarOpen(!open)
+                setOpen(!open)
+            },
         }),
         [open, openMobile, isDesktop]
     )

@@ -2,8 +2,8 @@
 
 Asos: shadcn/ui `dashboard-01`, ERP dashboard surati, ranglar — ALIA logotipidan.
 Ilgarigi "kompas" uslubi va **"kartasiz" qarori shu sahifada bekor qilingan**: bir
-xil kulrang qatorlarda ko'z to'xtaydigan joy yo'q edi. Boshqa sahifalar hozircha
-eski uslubda ([docs/styling.md](../../../docs/styling.md)).
+xil kulrang qatorlarda ko'z to'xtaydigan joy yo'q edi. Karkas va umumiy
+komponentlar hamma sahifada shu uslubda ([docs/styling.md](../../../docs/styling.md)).
 
 ## Tuzilma (yuqoridan pastga)
 
@@ -15,11 +15,11 @@ eski uslubda ([docs/styling.md](../../../docs/styling.md)).
 
 ## Qoidalar
 
-Oraliq, shrift va karta — faqat `lib/dashboardTheme.ts` dan:
+Oraliq, shrift va karta — faqat `shared/ui/themeClasses.ts` dan:
 
 - Oraliqlar 4 / 8 / 16 / 24 px. Shriftlar 12 / 14 / 16 / 24 px (Geist).
 - Urg'u bitta — `brand`. Yashil/sariq/qizil faqat holat uchun, bezak uchun emas.
-- Ranglar — `index.css` dagi `data-palette="logo"`; komponentda hex yo'q.
+- Ranglar — `index.css` dagi tokenlar; komponentda hex yo'q.
 - Matn kontrasti ikkala temada ham kamida 4.5:1.
 
 ## Nima YO'Q

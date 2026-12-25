@@ -1,7 +1,7 @@
 import { useT } from '@/shared/i18n'
 import type { GroupDto, LessonDto } from '@/shared/types'
 import { Button } from '@/shared/ui'
-import { text } from '../../lib/dashboardTheme'
+import { text } from '@/shared/ui/themeClasses'
 import { formatTimeRange } from '../../lib/lessonTime'
 
 interface GroupHeaderProps {

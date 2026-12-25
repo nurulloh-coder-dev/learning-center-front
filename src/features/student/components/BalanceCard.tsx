@@ -1,6 +1,7 @@
 import { useT } from '@/shared/i18n'
 import { cn, formatAmount } from '@/shared/lib'
-import { Eyebrow, Panel } from '@/shared/ui'
+import { CardTitle, Panel } from '@/shared/ui'
+import { text } from '@/shared/ui/themeClasses'
 import type { StudentDto } from '@/shared/types'
 
 interface BalanceCardProps {
@@ -20,22 +21,18 @@ export function BalanceCard({ student }: BalanceCardProps) {
 
     return (
         <Panel>
-            <Eyebrow>{t('student.balance')}</Eyebrow>
-            <p className="mt-1 mb-4 text-sm text-fg-muted">{t('student.balanceHint')}</p>
-
+            <CardTitle>{t('student.balance')}</CardTitle>
+            
             {/* Balans hali kelmagan — o'quvchi kartasi yuklanmoqda yoki backend javobi to'liq emas. */}
-            {student?.balance === undefined && <span className="font-display text-2xl font-semibold text-fg-faint">—</span>}
+            {student?.balance === undefined && <p className={cn(text.metric, 'mt-4 text-fg-faint')}>—</p>}
 
             {student?.balance !== undefined && (
-                <span
-                    className={cn(
-                        'block font-display text-3xl font-semibold tabular-nums',
-                        student.balance < 0 ? 'text-danger-fg' : 'text-fg'
-                    )}
-                >
+                <p className={cn(text.metric, 'mt-4', student.balance < 0 && 'text-danger-fg')}>
                     {formatAmount(student.balance)}
-                </span>
+                </p>
             )}
+
+            <p className={cn(text.caption, 'mt-2')}>{t('student.balanceHint')}</p>
         </Panel>
     )
 }

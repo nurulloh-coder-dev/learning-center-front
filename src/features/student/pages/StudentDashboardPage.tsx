@@ -5,10 +5,11 @@ import { useTheme } from '@/app/providers/useTheme'
 import { errorMessage } from '@/shared/api'
 import { useMe } from '@/shared/hooks'
 import { useT } from '@/shared/i18n'
-import { AppShell, Button, EmptyState, ErrorBox, Panel } from '@/shared/ui'
+import { cn } from '@/shared/lib'
+import { AppShell, Button, Card, CardDescription, CardHeader, CardTitle, EmptyState, ErrorBox, Panel } from '@/shared/ui'
+import { space } from '@/shared/ui/themeClasses'
 import type { MonthOption } from '../components/AttendanceList'
 import { BalanceCard } from '../components/BalanceCard'
-import { CollapsibleSection } from '../components/CollapsibleSection'
 import { GroupAttendanceSection } from '../components/GroupAttendanceSection'
 import { ProfileHeader } from '../components/ProfileHeader'
 import { StudentInfoSection } from '../components/StudentInfoSection'
@@ -55,33 +56,24 @@ export function StudentDashboardPage() {
             token={session.token}
             theme={theme}
             toggleTheme={toggleTheme}
+            mainClassName={cn('flex flex-col', space.section)}
         >
-            <div className="mx-auto max-w-2xl">
-                {isLoading && (
-                    <Panel className="mb-5 py-8 text-center font-mono text-sm text-fg-faint">
-                        {t('common.loading')}
-                    </Panel>
-                )}
+            {isLoading && <Panel className="py-8 text-center text-sm text-fg-muted">{t('common.loading')}</Panel>}
 
-                {error != null && (
-                    <div className="mb-5">
-                        <ErrorBox>{errorMessage(error)}</ErrorBox>
-                    </div>
-                )}
+            {error != null && <ErrorBox>{errorMessage(error)}</ErrorBox>}
 
-                {!isLoading && me && <ProfileHeader user={me} group={selectedGroup} />}
+            {!isLoading && me && <ProfileHeader user={me} group={selectedGroup} />}
 
-                {!isLoading && me && studentError != null && (
-                    <div className="mb-5">
-                        <EmptyState title={t('student.notFound')} description={t('student.notFoundHint')} />
-                    </div>
-                )}
+            {!isLoading && me && studentError != null && (
+                <EmptyState title={t('student.notFound')} description={t('student.notFoundHint')} />
+            )}
 
-                <div className="mb-5">
-                    <BalanceCard student={student ?? null} />
-                </div>
+            {/* Telefonda tartib: balans, guruh, ma'lumotlar. Kompyuterda guruh chapda keng turadi. */}
+            <div className={cn('grid items-start lg:grid-cols-3 lg:grid-rows-[auto_auto_1fr]', space.section)}>
+                <BalanceCard student={student ?? null} />
 
-                <CollapsibleSection title={t('student.groupAttendanceSection')} defaultOpen>
+                <Card className="lg:col-span-2 lg:col-start-1 lg:row-span-3 lg:row-start-1">
+                    <CardTitle>{t('student.groupAttendanceSection')}</CardTitle>
                     <GroupAttendanceSection
                         groups={groups}
                         selectedGroupId={selectedGroupId}
@@ -94,24 +86,25 @@ export function StudentDashboardPage() {
                         month={month}
                         onMonthChange={setMonth}
                     />
-                </CollapsibleSection>
+                </Card>
 
-                <CollapsibleSection title={t('student.infoSection')}>
+                <Card>
+                    <CardTitle>{t('student.infoSection')}</CardTitle>
                     <StudentInfoSection parentPhone={student?.parentPhone} birthDate={me?.birthDate} />
-                </CollapsibleSection>
+                </Card>
 
-                <CollapsibleSection title={t('student.settingsSection')}>
-                    <p className="mb-3 text-sm text-fg-muted">{t('student.settingsHint')}</p>
-                    <Button variant="secondary" onClick={() => navigate('/settings')}>
-                        {t('nav.settings')}
-                    </Button>
-                </CollapsibleSection>
-
-                <div className="mt-4 flex justify-center">
-                    <Button variant="danger" className="min-h-[44px] w-full sm:w-auto px-6" onClick={signOut}>
-                        {t('common.signOut')}
-                    </Button>
-                </div>
+                <Card>
+                    <CardHeader>
+                        <CardTitle>{t('student.settingsSection')}</CardTitle>
+                        <CardDescription>{t('student.settingsHint')}</CardDescription>
+                    </CardHeader>
+                    <div className="flex flex-wrap gap-2 *:flex-1">
+                        <Button onClick={() => navigate('/settings')}>{t('nav.settings')}</Button>
+                        <Button variant="danger" onClick={signOut}>
+                            {t('common.signOut')}
+                        </Button>
+                    </div>
+                </Card>
             </div>
         </AppShell>
     )

@@ -1,6 +1,6 @@
 import { useT } from '@/shared/i18n'
-import { Avatar, Eyebrow, Panel } from '@/shared/ui'
-import { formatTime } from '@/shared/lib'
+import { Avatar, Panel } from '@/shared/ui'
+import { text } from '@/shared/ui/themeClasses'
 import type { GroupDto, UserDto } from '@/shared/types'
 
 interface ProfileHeaderProps {
@@ -9,35 +9,30 @@ interface ProfileHeaderProps {
     group?: GroupDto
 }
 
-/** Profil ekranining yuqori qismi: avatar, ism, telefon, daraja va guruh. */
+/** Panelning yuqori qismi: avatar, ism, telefon; o'ngda daraja va guruh. */
 export function ProfileHeader({ user, group }: ProfileHeaderProps) {
     const { t } = useT()
-    const timeTable = group?.timeTable
 
     return (
-        <Panel className="mb-5 flex flex-col items-center text-center">
-            <Avatar name={user.fullName} src={user.imageUrl} size="lg" fallback="silhouette" />
-
-            <h2 className="mt-3 font-display text-xl font-semibold text-fg">{user.fullName || '—'}</h2>
-            <p className="mt-1 text-sm text-fg-muted">{user.phone || '—'}</p>
-
-            <div className="mt-5 grid w-full grid-cols-2 gap-4 border-t border-border-base pt-5">
-                <div>
-                    <Eyebrow>{t('student.levelLabel')}</Eyebrow>
-                    <p className="mt-1 text-sm font-medium text-fg">{group?.level?.name || '—'}</p>
-                </div>
-                <div>
-                    <Eyebrow>{t('student.groupLabel')}</Eyebrow>
-                    <p className="mt-1 text-sm font-medium text-fg">{group?.name || '—'}</p>
-                    {timeTable?.startTime && (
-                        <p className="mt-0.5 font-mono text-[0.68rem] text-fg-faint">
-                            {timeTable.dayType && t(`group.dayType.${timeTable.dayType}`)}
-                            {' · '}
-                            {formatTime(timeTable.startTime)}–{formatTime(timeTable.endTime)}
-                        </p>
-                    )}
+        <Panel className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex min-w-0 items-center gap-4">
+                <Avatar name={user.fullName} src={user.imageUrl} size="lg" fallback="silhouette" />
+                <div className="min-w-0">
+                    <h2 className={`${text.heading} truncate`}>{user.fullName || '—'}</h2>
+                    <p className={text.body}>{user.phone || '—'}</p>
                 </div>
             </div>
+
+            <dl className="grid w-full grid-cols-2 gap-4 max-sm:border-t max-sm:border-border-base max-sm:pt-4 sm:flex sm:w-auto sm:gap-6">
+                <div>
+                    <dt className={text.caption}>{t('student.levelLabel')}</dt>
+                    <dd className="mt-1 text-sm font-medium text-fg">{group?.level?.name || '—'}</dd>
+                </div>
+                <div>
+                    <dt className={text.caption}>{t('student.groupLabel')}</dt>
+                    <dd className="mt-1 text-sm font-medium text-fg">{group?.name || '—'}</dd>
+                </div>
+            </dl>
         </Panel>
     )
 }

@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { useT } from '@/shared/i18n'
 import { cn } from '@/shared/lib'
+import { Card, CardDescription, CardHeader, CardTitle } from '@/shared/ui'
 import type { EntityKey } from '../types'
 
 interface OnboardingStepsProps {
@@ -89,12 +90,11 @@ export function OnboardingSteps({
     const nextIncompleteIndex = steps.findIndex((s) => !s.isCompleted)
 
     return (
-        // Kartasiz: rangli quti o'rniga sarlavha va bir qator qadamlar.
-        <section className="mb-6">
-            <div className="mb-2">
-                <h2 className="text-base font-semibold text-fg">{t('onboarding.title')}</h2>
-                <p className="mt-0.5 text-xs text-fg-muted">{t('onboarding.description')}</p>
-            </div>
+        <Card>
+            <CardHeader>
+                <CardTitle>{t('onboarding.title')}</CardTitle>
+                <CardDescription>{t('onboarding.description')}</CardDescription>
+            </CardHeader>
 
             <div className="flex flex-wrap gap-x-2 gap-y-1">
                 {steps.map((step, index) => {
@@ -112,7 +112,7 @@ export function OnboardingSteps({
                             <span
                                 className={cn(
                                     'flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold',
-                                    step.isCompleted && 'bg-success/20 text-success',
+                                    step.isCompleted && 'bg-success-soft text-success-fg',
                                     isNext && 'bg-brand text-brand-fg',
                                     !step.isCompleted && !isNext && 'bg-surface-hover text-fg-muted'
                                 )}
@@ -140,6 +140,6 @@ export function OnboardingSteps({
                     )
                 })}
             </div>
-        </section>
+        </Card>
     )
 }

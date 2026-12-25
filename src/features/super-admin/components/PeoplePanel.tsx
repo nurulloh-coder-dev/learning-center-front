@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { errorMessage } from '@/shared/api'
 import { useMe } from '@/shared/hooks'
 import { useT } from '@/shared/i18n'
-import { Avatar, Button, ErrorBox, Pagination, Panel, SearchInput } from '@/shared/ui'
+import { Avatar, Button, ErrorBox, Pagination, Panel, PanelToolbar, SearchInput } from '@/shared/ui'
 import type { UserCreatedResponseDto, UserDto } from '@/shared/types'
 import { AdminCreateModal } from './AdminCreateModal'
 import { AdminCredentialsModal } from './AdminCredentialsModal'
@@ -112,24 +112,24 @@ export function PeoplePanel({
 
     return (
         <Panel>
-            <div className="mb-3 flex flex-wrap items-center gap-2">
+            <PanelToolbar title={t(`superAdmin.section.${kind}`)}>
                 <SearchInput
-                    className="max-w-xs flex-1"
+                    className="min-w-40 flex-1 sm:w-64 sm:flex-none"
                     value={search}
                     onChange={(event) => onSearchChange(event.target.value)}
                     placeholder={t('superAdmin.search')}
                 />
                 {kind !== 'administrators' && (
-                    <Button size="sm" onClick={() => navigate(`/import/${kind}`)}>
+                    <Button onClick={() => navigate(`/import/${kind}`)}>
                         {t('import.button')}
                     </Button>
                 )}
                 {kind === 'administrators' && (
-                    <Button variant="primary" size="sm" onClick={() => setShowCreate(true)}>
+                    <Button variant="primary" onClick={() => setShowCreate(true)}>
                         {t('superAdmin.admin.new')}
                     </Button>
                 )}
-            </div>
+            </PanelToolbar>
 
             {error != null && <ErrorBox>{errorMessage(error)}</ErrorBox>}
             {regenerate.error != null && <ErrorBox>{errorMessage(regenerate.error)}</ErrorBox>}

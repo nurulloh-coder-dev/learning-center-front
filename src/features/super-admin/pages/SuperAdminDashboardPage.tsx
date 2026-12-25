@@ -3,7 +3,9 @@ import { useAuth, useSession } from '@/app/providers/useAuth'
 import { useTheme } from '@/app/providers/useTheme'
 import { useMyOrganization } from '@/shared/hooks'
 import { useT } from '@/shared/i18n'
+import { cn } from '@/shared/lib'
 import { AppShell } from '@/shared/ui'
+import { space } from '@/shared/ui/themeClasses'
 
 const AnalyticsPanel = lazy(() => import('../components/AnalyticsPanel'))
 import { BranchesPanel } from '../components/BranchesPanel'
@@ -72,15 +74,16 @@ export function SuperAdminDashboardPage() {
             token={session.token}
             theme={theme}
             toggleTheme={toggleTheme}
+            mainClassName={cn('flex flex-col', space.section)}
         >
             <MySubscriptionPanel
                 subscription={mySubscription.subscription}
                 isLoading={mySubscription.isLoading}
             />
 
-            <div className="min-w-0">
+            <div className={cn('flex min-w-0 flex-col', space.section)}>
                 {needsBranch && (
-                    <p className="mb-3 rounded-lg border border-amber/20 bg-amber-soft px-4 py-3 text-sm text-amber-fg">
+                    <p className="rounded-card border border-amber/20 bg-amber-soft px-4 py-3 text-sm text-amber-fg">
                         {t('superAdmin.branchRequired')}
                     </p>
                 )}

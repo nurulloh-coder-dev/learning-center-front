@@ -10,6 +10,8 @@ interface ChartContainerProps extends Omit<ComponentProps<'div'>, 'children'> {
  * shadcn/ui `chart` konteyneri. Recharts o'z ranglarini SVG atributida beradi;
  * bu klasslar ularni tokenlarga almashtiradi — tema o'zgarsa grafik ham
  * JS'siz qayta bo'yaladi.
+ *
+ * `shared/ui/index.ts` da YO'Q: recharts og'ir, uni faqat grafikli sahifa yuklasin.
  */
 export function ChartContainer({ className, children, ...props }: ChartContainerProps) {
     return (

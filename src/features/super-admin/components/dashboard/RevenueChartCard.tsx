@@ -1,6 +1,7 @@
-import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { Area, AreaChart, CartesianGrid, Tooltip, XAxis, YAxis } from 'recharts'
 import { useT } from '@/shared/i18n'
 import { formatAmount } from '@/shared/lib'
+import { ChartContainer, ChartTooltipCard } from '@/shared/ui/Chart'
 import type { MonthRevenueData } from '../../hooks/useMonthlyInvoiceRevenue'
 import { DashboardCard } from './DashboardCard'
 
@@ -11,11 +12,7 @@ interface RevenueChartCardProps {
     className?: string
 }
 
-/**
- * Oylik tushum — namunadagi "Savdo dinamikasi" kabi silliq egri, ostida
- * yumshoq gradient, nuqtalar va oq tooltip kartasi. Ranglar CSS tokenlardan:
- * tema almashsa grafik ham o'zi qayta bo'yaladi.
- */
+/** Oylik tushum — silliq egri, `/teacher` dagi davomat grafigi bilan bir uslubda. */
 export function RevenueChartCard({ data, isLoading, isError, className }: RevenueChartCardProps) {
     const { t } = useT()
 
@@ -27,48 +24,47 @@ export function RevenueChartCard({ data, isLoading, isError, className }: Revenu
                 ) : isError ? (
                     <div className="flex h-full items-center justify-center text-sm text-danger-fg">{t('analytics.error')}</div>
                 ) : (
-                    <ResponsiveContainer width="100%" height="100%">
+                    <ChartContainer className="h-full">
                         <AreaChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
                             <defs>
                                 <linearGradient id="revenueGradient" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stopColor="var(--color-accent)" stopOpacity={0.12} />
-                                    <stop offset="100%" stopColor="var(--color-accent)" stopOpacity={0} />
+                                    <stop offset="0%" stopColor="var(--color-brand)" stopOpacity={0.24} />
+                                    <stop offset="100%" stopColor="var(--color-brand)" stopOpacity={0} />
                                 </linearGradient>
                             </defs>
-                            <CartesianGrid strokeDasharray="4 4" vertical={false} stroke="var(--color-border-base)" />
-                            <XAxis dataKey="monthLabel" axisLine={false} tickLine={false} tick={{ fill: 'var(--color-fg-muted)', fontSize: 12 }} />
+                            <CartesianGrid vertical={false} />
+                            <XAxis dataKey="monthLabel" axisLine={false} tickLine={false} tickMargin={8} padding={{ left: 16, right: 16 }} />
                             <YAxis
                                 axisLine={false}
                                 tickLine={false}
-                                tick={{ fill: 'var(--color-fg-muted)', fontSize: 12 }}
                                 // Standart 60px "1 200 000" ga yetmaydi — boshi qirqilib
                                 // "200 000" ko'rinardi va summa 6 baravar kam tuyulardi.
                                 width={84}
                                 tickFormatter={(val) => formatAmount(val)}
                             />
                             <Tooltip
-                                cursor={{ stroke: 'var(--color-border-strong)', strokeDasharray: '4 4' }}
-                                contentStyle={{
-                                    backgroundColor: 'var(--color-surface-card)',
-                                    borderColor: 'var(--color-border-base)',
-                                    borderRadius: '0.75rem',
-                                    boxShadow: 'var(--shadow-card)',
-                                    color: 'var(--color-fg)',
+                                content={({ active, payload }) => {
+                                    const point = payload?.[0]?.payload as MonthRevenueData | undefined
+                                    if (!active || !point) return null
+                                    return (
+                                        <ChartTooltipCard>
+                                            <p className="text-base font-semibold text-fg">{formatAmount(point.amount)}</p>
+                                            <p>{point.monthLabel}</p>
+                                        </ChartTooltipCard>
+                                    )
                                 }}
-                                formatter={(value: unknown) => [formatAmount(typeof value === 'number' ? value : 0), t('analytics.revenue')]}
-                                labelStyle={{ color: 'var(--color-fg)', fontWeight: 600 }}
                             />
                             <Area
                                 type="monotone"
                                 dataKey="amount"
-                                stroke="var(--color-accent)"
+                                stroke="var(--color-brand)"
                                 strokeWidth={2.5}
                                 fill="url(#revenueGradient)"
-                                dot={{ r: 3.5, fill: 'var(--color-surface-card)', stroke: 'var(--color-accent)', strokeWidth: 2 }}
-                                activeDot={{ r: 5, fill: 'var(--color-accent)', stroke: 'var(--color-surface-card)', strokeWidth: 2 }}
+                                dot={{ r: 4, fill: 'var(--color-surface-card)', stroke: 'var(--color-brand)', strokeWidth: 2 }}
+                                activeDot={{ r: 5, fill: 'var(--color-brand)', stroke: 'var(--color-surface-card)', strokeWidth: 2 }}
                             />
                         </AreaChart>
-                    </ResponsiveContainer>
+                    </ChartContainer>
                 )}
             </div>
         </DashboardCard>

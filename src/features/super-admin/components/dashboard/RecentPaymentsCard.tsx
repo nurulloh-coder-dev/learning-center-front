@@ -22,7 +22,7 @@ export function RecentPaymentsCard({ className, rows, isLoading, hasError }: Rec
             title={t('analytics.recentPayments')}
             className={className}
             action={
-                <button type="button" onClick={() => navigate('/payments')} className="cursor-pointer text-xs font-semibold text-accent hover:underline">
+                <button type="button" onClick={() => navigate('/payments')} className="shrink-0 cursor-pointer text-xs font-semibold text-accent-fg hover:underline">
                     {t('analytics.viewAll')}
                 </button>
             }
@@ -39,7 +39,7 @@ export function RecentPaymentsCard({ className, rows, isLoading, hasError }: Rec
                         const isRefund = row.type === 'REFUND' || (row.amount ?? 0) < 0
                         return (
                             <li key={row.id} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
-                                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-surface-muted text-fg-muted">
+                                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent-fg [&_svg]:size-4.5">
                                     <WalletIcon />
                                 </span>
                                 <div className="min-w-0 flex-1">

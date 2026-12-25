@@ -1,5 +1,9 @@
 import { useT } from '@/shared/i18n'
+import { cn } from '@/shared/lib'
+import { StatCard } from '@/shared/ui'
+import { space } from '@/shared/ui/themeClasses'
 import type { EntityConfig, EntityKey } from '../types'
+import { AdminNavIcon } from './AdminSidebar'
 
 interface StatsRowProps {
     entities: EntityConfig[]
@@ -7,9 +11,7 @@ interface StatsRowProps {
 }
 
 /**
- * Bo'limlar soni — bitta qator, kartasiz (o'qituvchi paneli bilan bir xil).
- * Ilgari har son o'z kartochkasida, ikonka bilan edi; foydalanuvchi qarori:
- * "kartalar kerak emas, oddiy bo'lsin".
+ * Bo'limlar soni — `/teacher` dagi kartalar bilan bir xil.
  *
  * `null` — sonini o'qib bo'lmadi ("—"), `undefined` — hali yuklanmoqda ("···").
  * Ikkalasini ajratish muhim: nol emas, xato ekanini ko'rsatish kerak.
@@ -21,15 +23,19 @@ export function StatsRow({ entities, counts }: StatsRowProps) {
     const { t } = useT()
 
     return (
-        <dl className="mb-6 flex flex-wrap items-baseline gap-x-7 gap-y-2">
-            {entities.map((entity) => (
-                <div key={entity.key} className="flex items-baseline gap-2">
-                    <dt className="text-sm text-fg-muted">{t(entity.pluralKey)}</dt>
-                    <dd className="text-xl font-bold tracking-tight text-fg tabular-nums">
-                        {counts[entity.key] === null ? '—' : (counts[entity.key] ?? '···')}
-                    </dd>
-                </div>
-            ))}
-        </dl>
+        <div className={cn('grid grid-cols-2 xl:grid-cols-4', space.section)}>
+            {entities.map((entity) => {
+                const count = counts[entity.key]
+                return (
+                    <StatCard
+                        key={entity.key}
+                        label={t(entity.pluralKey)}
+                        value={count === null ? '—' : (count ?? '···')}
+                        muted={count == null}
+                        icon={<AdminNavIcon navKey={entity.key} />}
+                    />
+                )
+            })}
+        </div>
     )
 }

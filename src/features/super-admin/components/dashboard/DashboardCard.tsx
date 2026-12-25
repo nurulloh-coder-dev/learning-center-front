@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { cn } from '@/shared/lib'
+import { Card, CardDescription, CardHeader, CardTitle } from '@/shared/ui'
 
 interface DashboardCardProps {
     title: string
@@ -9,22 +9,18 @@ interface DashboardCardProps {
     children: ReactNode
 }
 
-/**
- * Dashboard bloki: sarlavha, ixtiyoriy tugma, kontent. Nomi tarixiy —
- * endi KARTASIZ: ramka, fon va soya o'rniga ustida yupqa chiziq
- * (o'qituvchi `DESIGN.md` → "Ierarxiya").
- */
+/** Dashboard kartasi: sarlavha, ixtiyoriy tugma, kontent. */
 export function DashboardCard({ title, subtitle, action, className, children }: DashboardCardProps) {
     return (
-        <section className={cn('flex flex-col border-t border-border-base pt-5', className)}>
-            <header className="mb-4 flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                    <h3 className="text-base font-semibold text-fg">{title}</h3>
-                    {subtitle && <p className="mt-0.5 text-xs text-fg-muted">{subtitle}</p>}
-                </div>
+        <Card className={className}>
+            <div className="flex items-start justify-between gap-2">
+                <CardHeader className="min-w-0">
+                    <CardTitle>{title}</CardTitle>
+                    {subtitle && <CardDescription>{subtitle}</CardDescription>}
+                </CardHeader>
                 {action}
-            </header>
+            </div>
             {children}
-        </section>
+        </Card>
     )
 }

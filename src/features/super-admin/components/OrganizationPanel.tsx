@@ -3,8 +3,9 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { errorMessage, queryKeys } from '@/shared/api'
 import { useMyOrganization } from '@/shared/hooks'
 import { useT } from '@/shared/i18n'
-import { normalizePhone } from '@/shared/lib'
-import { Avatar, Button, ErrorBox, Eyebrow, Field, Input, Panel, PhoneInput } from '@/shared/ui'
+import { cn, normalizePhone } from '@/shared/lib'
+import { Avatar, Button, CardTitle, ErrorBox, Field, Input, Panel, PhoneInput } from '@/shared/ui'
+import { space, text } from '@/shared/ui/themeClasses'
 import { updateOwnOrganization } from '../api/superAdminApi'
 import type { OrganizationDto } from '@/shared/types'
 
@@ -93,15 +94,13 @@ function OrganizationForm({
         : null
 
     return (
-        <Panel>
-            {/* Markaz nomi — sahifaning asosiy narsasi, shuning uchun
-                kattaroq va markazda. Qolgani uning ostida ikkinchi
-                darajada turadi. */}
-            <div className="mb-6 flex flex-col items-center gap-2 border-b border-border-base pb-6 text-center">
+        <div className={cn('grid items-start lg:grid-cols-3', space.section)}>
+            {/* Markaz nomi — sahifaning asosiy narsasi, forma esa ikkinchi darajada. */}
+            <Panel className="flex flex-col items-center gap-2 text-center">
                 <Avatar name={name} size="lg" fallback="initials" />
-                <h1 className="font-display text-2xl font-semibold text-fg">
+                <h2 className={cn(text.heading, 'max-w-full break-words')}>
                     {name || t('superAdmin.section.organization')}
-                </h1>
+                </h2>
                 {email && <p className="text-sm text-fg-muted">{email}</p>}
                 {websiteHref && (
                     <a
@@ -113,44 +112,46 @@ function OrganizationForm({
                         {website.trim()}
                     </a>
                 )}
-            </div>
+            </Panel>
 
-            <Eyebrow>{t('superAdmin.editDetails')}</Eyebrow>
+            <Panel className="lg:col-span-2">
+                <CardTitle>{t('superAdmin.editDetails')}</CardTitle>
 
-            <form onSubmit={handleSubmit} className="mt-4 flex max-w-lg flex-col gap-3.5">
-                <Field label={t('field.organizationName')}>
-                    <Input required value={name} onChange={(event) => setName(event.target.value)} />
-                </Field>
+                <form onSubmit={handleSubmit} className="mt-4 flex max-w-lg flex-col gap-4">
+                    <Field label={t('field.organizationName')}>
+                        <Input required value={name} onChange={(event) => setName(event.target.value)} />
+                    </Field>
 
-                <Field label={t('field.phone')}>
-                    <PhoneInput value={phone} onChange={setPhone} />
-                </Field>
+                    <Field label={t('field.phone')}>
+                        <PhoneInput value={phone} onChange={setPhone} />
+                    </Field>
 
-                <Field label={t('organization.email')}>
-                    <Input
-                        type="email"
-                        value={email}
-                        onChange={(event) => setEmail(event.target.value)}
-                    />
-                </Field>
+                    <Field label={t('organization.email')}>
+                        <Input
+                            type="email"
+                            value={email}
+                            onChange={(event) => setEmail(event.target.value)}
+                        />
+                    </Field>
 
-                <Field label={t('organization.website')}>
-                    <Input value={website} onChange={(event) => setWebsite(event.target.value)} />
-                </Field>
+                    <Field label={t('organization.website')}>
+                        <Input value={website} onChange={(event) => setWebsite(event.target.value)} />
+                    </Field>
 
-                {save.error != null && <ErrorBox>{errorMessage(save.error)}</ErrorBox>}
+                    {save.error != null && <ErrorBox>{errorMessage(save.error)}</ErrorBox>}
 
-                <div className="mt-1 flex items-center justify-end gap-3">
-                    {save.isSuccess && !save.isPending && (
-                        <span className="text-sm text-success-fg">
-                            {t('superAdmin.organizationSaved')}
-                        </span>
-                    )}
-                    <Button type="submit" variant="primary" disabled={save.isPending}>
-                        {save.isPending ? t('common.saving') : t('common.save')}
-                    </Button>
-                </div>
-            </form>
-        </Panel>
+                    <div className="mt-1 flex items-center justify-end gap-3">
+                        {save.isSuccess && !save.isPending && (
+                            <span className="text-sm text-success-fg">
+                                {t('superAdmin.organizationSaved')}
+                            </span>
+                        )}
+                        <Button type="submit" variant="primary" disabled={save.isPending}>
+                            {save.isPending ? t('common.saving') : t('common.save')}
+                        </Button>
+                    </div>
+                </form>
+            </Panel>
+        </div>
     )
 }

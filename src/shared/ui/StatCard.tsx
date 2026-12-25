@@ -6,8 +6,6 @@ interface StatCardProps {
     label: string
     value: ReactNode
     icon?: ReactNode
-    /** Eskirgan: ikonka doirasi doim urg'u rangida, qiymat e'tiborga olinmaydi. */
-    tone?: string
     /** Raqam ostidagi kichik yozuv — faqat HAQIQIY ma'lumot (masalan "+3 bu oyda"). */
     hint?: ReactNode
     /** Qiymat yo'q/xato — raqam xiraroq ko'rinadi. */

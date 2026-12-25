@@ -4,6 +4,7 @@ import { useAuth, useSession } from '@/app/providers/useAuth'
 import { useTheme } from '@/app/providers/useTheme'
 import { errorMessage } from '@/shared/api'
 import { useT } from '@/shared/i18n'
+import { cn } from '@/shared/lib'
 import { ErrorBox, Pagination, Panel } from '@/shared/ui'
 import { useAdminNav } from '../hooks/useAdminNav'
 import { AssignStudentsModal } from '../components/AssignStudentsModal'
@@ -25,6 +26,7 @@ import { useBranchOptions } from '../hooks/useBranchOptions'
 import { useGroupOptions } from '../hooks/useGroupOptions'
 import { useTeacherOptions } from '../hooks/useTeacherOptions'
 import { AppShell } from '@/shared/ui'
+import { space } from '@/shared/ui/themeClasses'
 import type { AdminRow, EntityKey } from '../types'
 
 // Sukut — "Hammasi" (bo'sh = filtrsiz): ilgari "Boshlanmoqda" edi va
@@ -93,6 +95,7 @@ export function AdminDashboardPage() {
             token={session.token}
             theme={theme}
             toggleTheme={toggleTheme}
+            mainClassName={cn('flex flex-col', space.section)}
         >
             <StatsRow entities={visibleEntities} counts={counts} />
 

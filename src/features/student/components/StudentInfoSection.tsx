@@ -22,7 +22,7 @@ export function StudentInfoSection({ parentPhone, birthDate }: StudentInfoSectio
                     key={row.labelKey}
                     className="flex items-center justify-between gap-3 border-b border-border-base py-2.5 text-sm last:border-b-0"
                 >
-                    <dt className="text-xs shrink-0 text-fg-faint">
+                    <dt className="shrink-0 text-fg-muted">
                         {t(row.labelKey)}
                     </dt>
                     <dd className="truncate text-right text-fg" title={row.value || '—'}>

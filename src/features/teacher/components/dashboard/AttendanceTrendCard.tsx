@@ -4,7 +4,7 @@ import { formatDayMonth } from '@/shared/lib'
 import type { AttendanceTrendPoint } from '../../lib/attendanceTrend'
 import { text } from '@/shared/ui/themeClasses'
 import { Card, CardDescription, CardHeader, CardTitle } from '@/shared/ui'
-import { ChartContainer, ChartTooltipCard } from '../ui/chart'
+import { ChartContainer, ChartTooltipCard } from '@/shared/ui/Chart'
 
 interface AttendanceTrendCardProps {
     points: AttendanceTrendPoint[]

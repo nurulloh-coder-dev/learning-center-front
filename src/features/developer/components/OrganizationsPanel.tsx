@@ -1,6 +1,6 @@
 import { errorMessage } from '@/shared/api'
 import { useT } from '@/shared/i18n'
-import { ErrorBox, Pagination, Panel, SearchInput } from '@/shared/ui'
+import { Button, ErrorBox, Pagination, Panel, PanelToolbar, SearchInput } from '@/shared/ui'
 import { OrganizationTable } from './OrganizationTable'
 import { useOrganizations } from '../hooks/useOrganizations'
 import type { OrganizationDto } from '@/shared/types'
@@ -11,6 +11,7 @@ interface OrganizationsPanelProps {
     search: string
     onPageChange: (page: number) => void
     onSearchChange: (search: string) => void
+    onCreate: () => void
     onAddSuperAdmin: (organization: OrganizationDto) => void
 }
 
@@ -21,6 +22,7 @@ export function OrganizationsPanel({
     search,
     onPageChange,
     onSearchChange,
+    onCreate,
     onAddSuperAdmin,
 }: OrganizationsPanelProps) {
     const { t } = useT()
@@ -32,13 +34,17 @@ export function OrganizationsPanel({
 
     return (
         <Panel>
-            <div className="mb-3 max-w-xs">
+            <PanelToolbar title={t('developer.organizationsTab')}>
                 <SearchInput
+                    className="min-w-40 flex-1 sm:w-64 sm:flex-none"
                     value={search}
                     onChange={(event) => onSearchChange(event.target.value)}
                     placeholder={t('organization.search')}
                 />
-            </div>
+                <Button variant="primary" onClick={onCreate}>
+                    {t('organization.new')}
+                </Button>
+            </PanelToolbar>
 
             {error != null && <ErrorBox>{errorMessage(error)}</ErrorBox>}
 

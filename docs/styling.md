@@ -53,6 +53,9 @@ kutubxonasi (MUI va h.k.) yo'q. Oldingi "kartasiz" va gradientli "kompas" uslubi
 - **Bo'lim — karta:** `Panel` yoki `Card`. Karta ichiga karta qo'yilmaydi; oyna
   ichidagi raqam uchun `StatCard compact`. Jadval karta ichida turadi, uning
   yopishqoq ustuni foni — `bg-surface-card`.
+- **Ro'yxat kartasining tepasi** — `PanelToolbar` (sarlavha, qidiruv, tugmalar);
+  sahifa tepasidagi raqamlar — `StatCard` qatori. **Grafik** — `shared/ui/Chart.tsx`
+  dan to'g'ridan-to'g'ri import qilinadi (recharts og'ir, `index.ts` da yo'q).
 - **`cn`** ziddiyatli klasslardan oxirgisini qoldiradi (`tailwind-merge`):
   `className` komponent klassini almashtira oladi.
 - **Asosiy tugma** — `primary`; ikkinchi darajali rangli — `purple` (chegarali ko'k).

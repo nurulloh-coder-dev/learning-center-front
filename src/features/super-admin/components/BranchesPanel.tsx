@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { errorMessage } from '@/shared/api'
 import { useT } from '@/shared/i18n'
-import { Button, ErrorBox, Eyebrow, Pagination, Panel, SearchInput } from '@/shared/ui'
+import { Button, ErrorBox, Pagination, Panel, PanelToolbar, SearchInput } from '@/shared/ui'
 import { BranchFormModal } from './BranchFormModal'
 import { SimpleTable, type SimpleColumn } from './SimpleTable'
 import { useBranches, useBranchMutations } from '../hooks/useSuperAdminData'
@@ -47,22 +47,17 @@ export function BranchesPanel({
 
     return (
         <Panel>
-            <header className="mb-5 flex flex-wrap items-end justify-between gap-3">
-                <div className="min-w-0">
-                    <Eyebrow>{t('superAdmin.section.branches')}</Eyebrow>
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                    <SearchInput
-                        className="min-w-40 flex-1 sm:w-56 sm:flex-none"
-                        placeholder={t('superAdmin.search')}
-                        value={search}
-                        onChange={(event) => onSearchChange(event.target.value)}
-                    />
-                    <Button variant="primary" size="sm" onClick={() => setForm({ value: null })}>
-                        {t('branch.new')}
-                    </Button>
-                </div>
-            </header>
+            <PanelToolbar title={t('superAdmin.section.branches')}>
+                <SearchInput
+                    className="min-w-40 flex-1 sm:w-64 sm:flex-none"
+                    placeholder={t('superAdmin.search')}
+                    value={search}
+                    onChange={(event) => onSearchChange(event.target.value)}
+                />
+                <Button variant="primary" onClick={() => setForm({ value: null })}>
+                    {t('branch.new')}
+                </Button>
+            </PanelToolbar>
 
             {branches.error != null && <ErrorBox>{errorMessage(branches.error)}</ErrorBox>}
             {mutations.remove.error != null && (

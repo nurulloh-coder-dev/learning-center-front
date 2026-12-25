@@ -4,8 +4,11 @@ import { useAuth, useSession } from '@/app/providers/useAuth'
 import { useTheme } from '@/app/providers/useTheme'
 import { errorMessage } from '@/shared/api'
 import { useT } from '@/shared/i18n'
-import { AppShell, Button, ErrorBox, Pagination, Panel, SearchInput } from '@/shared/ui'
+import { cn } from '@/shared/lib'
+import { AppShell, Button, ErrorBox, Pagination, Panel, PanelToolbar, SearchInput } from '@/shared/ui'
+import { space } from '@/shared/ui/themeClasses'
 import { fetchOrganizationOptions } from '../api/developerApi'
+import { DeveloperStats } from '../components/DeveloperStats'
 import { NewSubscriptionModal } from '../components/NewSubscriptionModal'
 import { OrganizationFormModal } from '../components/OrganizationFormModal'
 import { OrganizationsPanel } from '../components/OrganizationsPanel'
@@ -80,25 +83,9 @@ export function DeveloperDashboardPage() {
             token={session.token}
             theme={theme}
             toggleTheme={toggleTheme}
+            mainClassName={cn('flex flex-col', space.section)}
         >
-            {/* Bo'limlar chap menyuda — bu qatorda faqat bo'limning amali. */}
-            <div className="mb-5 flex justify-end">
-                {tab === 'organizations' && (
-                    <Button variant="primary" size="sm" onClick={() => setIsOrganizationFormOpen(true)}>
-                        {t('organization.new')}
-                    </Button>
-                )}
-                {tab === 'plans' && (
-                    <Button variant="primary" size="sm" onClick={() => setIsPlanFormOpen(true)}>
-                        {t('plan.new')}
-                    </Button>
-                )}
-                {tab === 'subscriptions' && (
-                    <Button variant="primary" size="sm" onClick={() => setIsSubscriptionFormOpen(true)}>
-                        {t('subscription.new')}
-                    </Button>
-                )}
-            </div>
+            <DeveloperStats token={session.token} />
 
             {tab === 'organizations' && (
                 <OrganizationsPanel
@@ -110,12 +97,18 @@ export function DeveloperDashboardPage() {
                         setSearch(next)
                         setPage(0)
                     }}
+                    onCreate={() => setIsOrganizationFormOpen(true)}
                     onAddSuperAdmin={setSuperAdminFor}
                 />
             )}
 
             {tab === 'plans' && (
                 <Panel>
+                    <PanelToolbar title={activeLabel}>
+                        <Button variant="primary" onClick={() => setIsPlanFormOpen(true)}>
+                            {t('plan.new')}
+                        </Button>
+                    </PanelToolbar>
                     {plansError != null && <ErrorBox>{errorMessage(plansError)}</ErrorBox>}
                     <PlanTable
                         plans={plans}
@@ -133,8 +126,9 @@ export function DeveloperDashboardPage() {
                 jadvali "Tashkilotlar" tabida ham ikkinchi bo'lib chiqardi. */}
             {tab === 'subscriptions' && (
                 <Panel>
-                    <div className="mb-3 max-w-xs">
+                    <PanelToolbar title={activeLabel}>
                         <SearchInput
+                            className="min-w-40 flex-1 sm:w-64 sm:flex-none"
                             value={search}
                             onChange={(event) => {
                                 setSearch(event.target.value)
@@ -144,7 +138,10 @@ export function DeveloperDashboardPage() {
                             }}
                             placeholder={t('subscription.search')}
                         />
-                    </div>
+                        <Button variant="primary" onClick={() => setIsSubscriptionFormOpen(true)}>
+                            {t('subscription.new')}
+                        </Button>
+                    </PanelToolbar>
 
                     {error != null && <ErrorBox>{errorMessage(error)}</ErrorBox>}
 

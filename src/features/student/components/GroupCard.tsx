@@ -12,15 +12,15 @@ export function GroupCard({ group }: { group: GroupDto }) {
     return (
         <div>
             <div className="mb-4 flex items-center justify-between gap-3">
-                <h3 className="truncate font-display text-lg font-semibold text-fg">{group.name || '—'}</h3>
+                <h3 className="truncate text-base font-semibold text-fg">{group.name || '—'}</h3>
                 {group.level?.name && <Badge tone="accent">{group.level.name}</Badge>}
             </div>
 
             <div className="mb-4 flex items-center gap-3">
                 <Avatar name={teacherUser?.fullName} src={teacherUser?.imageUrl} />
                 <div className="min-w-0">
-                    <p className="truncate font-display font-medium text-fg">{teacherUser?.fullName || '—'}</p>
-                    <p className="text-xs text-fg-faint">
+                    <p className="truncate text-sm font-medium text-fg">{teacherUser?.fullName || '—'}</p>
+                    <p className="text-xs text-fg-muted">
                         {t('teacher.role')}
                     </p>
                 </div>

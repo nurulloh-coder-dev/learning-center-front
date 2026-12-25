@@ -38,13 +38,13 @@ export function QuickLinksCard({ leadCount, branchCount, enrollmentCount, onOpen
 
     return (
         <DashboardCard title={t('analytics.quickLinks')}>
-            <ul className="flex flex-col">
+            <ul className="-mx-2 flex flex-col gap-1">
                 {rows.map((row) => {
                     const content = (
                         <>
-                            <span className="flex size-8 shrink-0 items-center justify-center text-fg-faint">{row.icon}</span>
+                            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent-fg [&_svg]:size-4.5">{row.icon}</span>
                             <span className="flex-1 truncate text-sm font-medium text-fg">{row.label}</span>
-                            {row.value != null && <span className="text-sm font-semibold tabular-nums text-fg-muted">{row.value}</span>}
+                            {row.value != null && <span className="text-sm font-semibold tabular-nums text-fg">{row.value}</span>}
                         </>
                     )
                     return (

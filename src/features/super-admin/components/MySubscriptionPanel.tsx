@@ -35,8 +35,8 @@ export function MySubscriptionPanel({
     if (!isExpired && !isEnding) return null
 
     return (
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-danger/15 bg-danger-soft px-4 py-3">
-            <p className="text-sm text-danger-fg">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-card border border-danger/20 bg-danger-soft px-4 py-3">
+            <p className="text-sm font-medium text-danger-fg">
                 {isExpired ? t('subscription.expiredWarning') : t('subscription.endingWarning')}
             </p>
             <p className="font-mono text-xs text-danger-fg">

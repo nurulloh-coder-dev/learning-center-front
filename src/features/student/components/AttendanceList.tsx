@@ -42,11 +42,11 @@ export function AttendanceList({ entries, isLoading, month, onMonthChange }: Att
                 />
             </div>
 
-            {isLoading && <p className="font-mono text-sm text-fg-faint py-4 text-center">{t('common.loading')}</p>}
+            {isLoading && <p className="py-4 text-sm text-fg-muted text-center">{t('common.loading')}</p>}
 
             {!isLoading && entries.length === 0 && (
                 <div className="py-2">
-                    <p className="text-center font-mono text-sm text-fg-faint">{t('student.noAttendance')}</p>
+                    <p className="text-center text-sm text-fg-muted">{t('student.noAttendance')}</p>
                 </div>
             )}
 
@@ -55,8 +55,8 @@ export function AttendanceList({ entries, isLoading, month, onMonthChange }: Att
                     {entries.map((entry, index) => (
                         <li key={index} className="flex items-center justify-between gap-3 py-2.5 text-sm">
                             <div className="min-w-0">
-                                <p className="truncate font-display font-medium text-fg">{entry.title || '—'}</p>
-                                <p className="font-mono text-[0.62rem] text-fg-faint">{formatDate(entry.date)}</p>
+                                <p className="truncate font-medium text-fg">{entry.title || '—'}</p>
+                                <p className="text-xs text-fg-muted">{formatDate(entry.date)}</p>
                             </div>
                             <div className="flex shrink-0 items-center gap-2">
                                 {entry.reason && (

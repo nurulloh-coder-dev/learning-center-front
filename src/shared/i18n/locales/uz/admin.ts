@@ -14,7 +14,6 @@ export const admin = {
     'entity.lessons.plural': 'Darslar',
     'entity.lessons.singular': 'Dars',
     'admin.role': 'Administrator',
-    'admin.records': 'Yozuvlar',
     'admin.search': '{{entity}} ichidan qidirish…',
     'admin.new': '+ Yangi {{entity}}',
     'admin.newRecord': 'Yangi yozuv',

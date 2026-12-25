@@ -11,7 +11,6 @@ export const admin: Record<AdminKeys, string> = {
     'entity.lessons.plural': 'Занятия',
     'entity.lessons.singular': 'Занятие',
     'admin.role': 'Администратор',
-    'admin.records': 'Записи',
     'admin.search': 'Поиск: {{entity}}…',
     'admin.new': '+ Добавить {{entity}}',
     'admin.newRecord': 'Новая запись',

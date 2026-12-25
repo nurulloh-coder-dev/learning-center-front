@@ -42,7 +42,7 @@ export function GroupAttendanceSection({
             </div>
 
             {groupsLoading && (
-                <p className="py-4 text-center font-mono text-sm text-fg-faint">{t('common.loading')}</p>
+                <p className="py-4 text-center text-sm text-fg-muted">{t('common.loading')}</p>
             )}
 
             {groupsError != null && <ErrorBox>{errorMessage(groupsError)}</ErrorBox>}
@@ -53,7 +53,7 @@ export function GroupAttendanceSection({
                 <EmptyState title={t('student.noGroups')} description={t('student.noGroupsHint')} />
             )}
 
-            <div className="mt-5 border-t border-border-base pt-5">
+            <div className="mt-4 border-t border-border-base pt-4">
                 {selectedGroup ? (
                     <AttendanceList
                         entries={attendanceEntries}

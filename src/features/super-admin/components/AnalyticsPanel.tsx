@@ -1,3 +1,5 @@
+import { cn } from '@/shared/lib'
+import { space } from '@/shared/ui/themeClasses'
 import { AnalyticsStatsRow } from './AnalyticsStatsRow'
 import { LeadFunnelCard } from './dashboard/LeadFunnelCard'
 import { QuickLinksCard } from './dashboard/QuickLinksCard'
@@ -24,12 +26,12 @@ export default function AnalyticsPanel({ token, onOpenSection = () => {} }: Anal
     const payments = useRecentPayments(token)
 
     return (
-        <div className="space-y-8">
+        <div className={cn('flex flex-col', space.section)}>
             <AnalyticsStatsRow items={analytics.items} />
 
-            <div className="grid gap-x-10 gap-y-8 lg:grid-cols-3">
+            <div className={cn('grid xl:grid-cols-3', space.section)}>
                 <RevenueChartCard
-                    className="lg:col-span-2"
+                    className="xl:col-span-2"
                     data={revenue.chartData}
                     isLoading={revenue.isLoading}
                     isError={revenue.isError}
@@ -37,9 +39,9 @@ export default function AnalyticsPanel({ token, onOpenSection = () => {} }: Anal
                 <LeadFunnelCard counts={leads.counts} isLoading={leads.isLoading} hasError={leads.error != null} />
             </div>
 
-            <div className="grid gap-x-10 gap-y-8 lg:grid-cols-3">
+            <div className={cn('grid xl:grid-cols-3', space.section)}>
                 <RecentPaymentsCard
-                    className="lg:col-span-2"
+                    className="xl:col-span-2"
                     rows={payments.rows}
                     isLoading={payments.isLoading}
                     hasError={payments.error != null}

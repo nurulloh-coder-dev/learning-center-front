@@ -73,7 +73,7 @@ export interface FormField {
     type: FormFieldType
     options?: { value: string; labelKey: TranslationKey }[]
     /** Variantlar serverdan kelsa (masalan o'qituvchilar yoki guruhlar ro'yxati). */
-    optionsSource?: 'teachers' | 'groups' | 'branches' | 'freeTeachers'
+    optionsSource?: 'teachers' | 'groups' | 'branches' | 'freeTeachers' | 'levels'
 }
 
 export type ModalMode = 'create' | 'edit'
@@ -86,6 +86,11 @@ export interface EntityFormConfig {
      * ma'noga ega.
      */
     lookupByPhone?: boolean
+    /**
+     * Maydonlari ko'p forma deyarli butun ekranni egallaydi va maydonlar
+     * ustunlarga taqsimlanadi — tor oynada administrator aylantirib charchardi.
+     */
+    wide?: boolean
     /** Faqat yaratish rejimida ko'rinadigan izoh (masalan boshlang'ich parol). */
     createHintKey?: TranslationKey
     getInitialValues: (row: AdminRow | null) => FormValues

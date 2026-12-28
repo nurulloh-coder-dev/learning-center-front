@@ -1048,3 +1048,18 @@ bo'lsa ham xabar kelishi uchun backend kerak:
 - VAPID ochiq kaliti frontga config sifatida (maxfiy kalit faqat serverda).
 
 Frontdagi qism (service worker'da `push` hodisasi) PWA bilan birga qo'shiladi.
+
+## Guruh boshlanish darajasi — `GroupCreateDto.levelId` (2026-12-28)
+
+**Ekran:** admin → Guruhlar → "Yangi guruh". Formada endi "Boshlanish
+darajasi" tanlagichi bor (variantlar — `GET /group-level/names`).
+
+**Frontend yuboradi:** `POST /group` tanasida `levelId: string | null`
+(tanlanmasa `null`). Backend hozir bu maydonni bilmaydi — Jackson noma'lum
+maydonni e'tiborsiz qoldiradi, ya'ni hozircha hech narsa buzilmaydi.
+
+**Kerak:** `GroupCreateDto` ga `String levelId`, guruh shu darajadan
+boshlansin. **Nega:** guruh har doim birinchi darajadan boshlanmaydi
+(masalan, boshqa markazdan o'tib kelgan guruh). Hozir guruh yaratishda
+"Kurs darajasi topilmadi" xatosi chiqyapti — u ham shu bilan bog'liq bo'lishi
+mumkin (tekshirilmagan).

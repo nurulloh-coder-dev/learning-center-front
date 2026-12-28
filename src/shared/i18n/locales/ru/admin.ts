@@ -52,6 +52,7 @@ export const admin: Record<AdminKeys, string> = {
     'field.room': 'Кабинет',
     'field.teacher': 'Преподаватель',
     'field.branch': 'Филиал',
+    'field.startLevel': 'Начальный уровень',
     'field.maxStudents': 'Макс. учеников',
     'field.days': 'Дни',
     'field.startTime': 'Начало',

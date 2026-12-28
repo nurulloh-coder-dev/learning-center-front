@@ -2,10 +2,10 @@ import type { FormEvent } from 'react'
 import { useSession } from '@/app/providers/useAuth'
 import { errorMessage } from '@/shared/api'
 import { useT } from '@/shared/i18n'
-import { formatHeader, normalizePhone } from '@/shared/lib'
+import { cn, formatHeader, normalizePhone } from '@/shared/lib'
 import { Button, ErrorBox, Field, Input, Modal, PhoneInput, Select, type SelectOption } from '@/shared/ui'
 import { useEntityDraft } from '../hooks/useEntityDraft'
-import { useGroupTeacherOptions } from '../hooks/useGroupTeacherOptions'
+import { useFormFieldOptions } from '../hooks/useFormFieldOptions'
 import { usePhoneLookup } from '../hooks/usePhoneLookup'
 import { NoFieldsModal } from './NoFieldsModal'
 import { PhoneLookupHints } from './PhoneLookupHints'
@@ -83,24 +83,17 @@ export function EntityFormModal({
             : formConfig.fields
         : []
 
-    const freeTeachersOptions = useGroupTeacherOptions(session.token, mode, values, initialValues, teacherOptions)
-
-    /** `optionsSource` → tayyor ro'yxat. Yangi manba qo'shish bir qator. */
-    const SERVER_OPTIONS: Record<NonNullable<FormField['optionsSource']>, SelectOption[]> = {
-        teachers: teacherOptions,
-        groups: groupOptions,
-        branches: branchOptions,
-        freeTeachers: freeTeachersOptions,
-    }
-
-    /*
-     * Filial bitta bo'lsa tanlov ma'nosiz — administrator bitta variantni
-     * bosib o'tirmasin. Forma tanlagichni yashiradi (pastda, `fields.map`
-     * ichida) va qiymatni faqat YUBORISHDA qo'yadi — `values` state'iga
-     * yozilmaydi, aks holda maydon hali ko'rinmayotgan paytda ham (variantlar
-     * hali yuklanayotganda) noto'g'ri qiymat "muzlab" qolishi mumkin edi.
-     */
-    const soleBranchId = branchOptions.length === 1 ? branchOptions[0].value : undefined
+    const { options: serverOptions, soleBranchId } = useFormFieldOptions({
+        token: session.token,
+        mode,
+        fields,
+        values,
+        initialValues,
+        teacherOptions,
+        groupOptions,
+        branchOptions,
+    })
+    const wide = formConfig?.wide === true
 
     function setValue(key: string, value: unknown) {
         if (key === 'phone') resetDecision()
@@ -134,36 +127,46 @@ export function EntityFormModal({
     }
 
     return (
-        <Modal eyebrow={eyebrow} title={title} onClose={onClose} draft={draft}>
-            <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
-                {formConfig
-                    ? fields
-                          // Bitta filial bo'lsa (yoki umuman bo'lmasa) tanlagich
-                          // yashiriladi — qiymat `handleSubmit` da qo'yiladi
-                          // (yoki bo'sh qoladi).
-                          .filter((field) => field.optionsSource !== 'branches' || branchOptions.length > 1)
-                          .map((field) => (
-                          <div key={field.key} className="flex flex-col gap-1.5">
-                              <Field label={t(field.labelKey)}>
-                                  {renderControl(field)}
+        <Modal
+            eyebrow={eyebrow}
+            title={title}
+            onClose={onClose}
+            draft={draft}
+            maxWidth={wide ? 'max-w-[min(90rem,96vw)]' : undefined}
+        >
+            <form
+                onSubmit={handleSubmit}
+                className={cn('flex flex-col', wide ? 'gap-5 sm:min-h-[70vh]' : 'gap-3.5')}
+            >
+                <div className={wide ? 'grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3' : 'flex flex-col gap-3.5'}>
+                    {formConfig
+                        ? fields
+                              // Filial umuman bo'lmasa tanlagich yashiriladi (tanlashga
+                              // narsa yo'q); bitta bo'lsa — qulflangan holda ko'rinadi.
+                              .filter((field) => field.optionsSource !== 'branches' || branchOptions.length > 0)
+                              .map((field) => (
+                              <div key={field.key} className="flex flex-col gap-1.5">
+                                  <Field label={t(field.labelKey)}>
+                                      {renderControl(field)}
+                                  </Field>
+                                  {field.key === 'phone' && (
+                                      <PhoneLookupHints
+                                          isLookup={isLookup}
+                                          found={found}
+                                          isSearching={isSearching}
+                                          decision={decision}
+                                          onConfirm={confirmExisting}
+                                          onReject={rejectExisting}
+                                      />
+                                  )}
+                              </div>
+                          ))
+                        : fallbackColumns.map((key) => (
+                              <Field key={key} label={formatHeader(key)}>
+                                  {renderTextInput(key)}
                               </Field>
-                              {field.key === 'phone' && (
-                                  <PhoneLookupHints
-                                      isLookup={isLookup}
-                                      found={found}
-                                      isSearching={isSearching}
-                                      decision={decision}
-                                      onConfirm={confirmExisting}
-                                      onReject={rejectExisting}
-                                  />
-                              )}
-                          </div>
-                      ))
-                    : fallbackColumns.map((key) => (
-                          <Field key={key} label={formatHeader(key)}>
-                              {renderTextInput(key)}
-                          </Field>
-                      ))}
+                          ))}
+                </div>
 
                 {mode === 'create' && formConfig?.createHintKey && (
                     <p className="text-[0.72rem] leading-snug text-fg-faint">
@@ -173,7 +176,7 @@ export function EntityFormModal({
 
                 {error != null && <ErrorBox>{errorMessage(error)}</ErrorBox>}
 
-                <div className="mt-1 flex justify-end gap-2.5">
+                <div className={cn('flex justify-end gap-2.5', wide ? 'mt-auto pt-2' : 'mt-1')}>
                     <Button onClick={cancel}>{t('common.cancel')}</Button>
                     <Button type="submit" variant="primary" disabled={isSaving}>
                         {isSaving ? t('common.saving') : t('common.save')}
@@ -188,16 +191,18 @@ export function EntityFormModal({
             const options: SelectOption[] = field.optionsSource
                 ? // Serverdan kelgan nomlar tarjima qilinmaydi — ular
                   // foydalanuvchi kiritgan ma'lumot.
-                  SERVER_OPTIONS[field.optionsSource]
+                  serverOptions[field.optionsSource]
                 : (field.options ?? []).map((option) => ({
                       value: option.value,
                       label: t(option.labelKey),
                   }))
+            const locked = field.optionsSource === 'branches' && soleBranchId !== undefined
             return (
                 <Select
                     placeholder={t('field.select')}
                     options={options}
-                    value={(values[field.key] as string | undefined) ?? ''}
+                    disabled={locked}
+                    value={locked ? soleBranchId : ((values[field.key] as string | undefined) ?? '')}
                     onChange={(event) => setValue(field.key, event.target.value)}
                 />
             )

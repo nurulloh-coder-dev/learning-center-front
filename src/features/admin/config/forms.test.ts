@@ -116,6 +116,21 @@ describe('groups form config', () => {
         expect(config.buildCreatePayload({ branchId: 'b1' })).toMatchObject({ branchId: 'b1' })
     })
 
+    it('yaratishda boshlanish darajasi tanlanadi va payload’ga levelId ketadi', () => {
+        const fields = typeof config.fields === 'function' ? config.fields('create') : config.fields
+        expect(fields.find((field) => field.key === 'levelId')?.optionsSource).toBe('levels')
+        expect(config.buildCreatePayload({ levelId: 'lv2' })).toMatchObject({ levelId: 'lv2' })
+    })
+
+    it('daraja tanlanmasa levelId null ketadi', () => {
+        expect(config.buildCreatePayload({ levelId: '' })).toMatchObject({ levelId: null })
+    })
+
+    it('tahrirlashda daraja maydoni yo’q', () => {
+        const fields = typeof config.fields === 'function' ? config.fields('edit') : config.fields
+        expect(fields.map((field) => field.key)).not.toContain('levelId')
+    })
+
     it('tahrirlashda filial maydoni yo’q', () => {
         const fields = typeof config.fields === 'function' ? config.fields('edit') : config.fields
         expect(fields.map((field) => field.key)).not.toContain('branchId')
@@ -205,6 +220,7 @@ describe('groups form config', () => {
             teacherId: 't1',
             timeTable: { dayType: 'ODD', startTime: '09:00', endTime: '10:30' },
             maxStudents: null,
+            levelId: null,
         })
     })
 

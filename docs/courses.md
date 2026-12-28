@@ -74,6 +74,17 @@ Yangi narsa qo'shish: kursga yangi maydon (masalan tavsif) — `CourseDto`
 - Diqqat: kurssiz o'qituvchi hech qaysi guruhga chiqmaydi — deploydan keyin
   mavjud o'qituvchilarga kurs belgilash kerak.
 
+## Guruh oynasi (o'quvchilar)
+
+- Guruhlar jadvalida **guruh nomi bosiladi** — `GroupDetailModal` ochiladi
+  (alohida "o'quvchi qo'shish" tugmasi olib tashlandi).
+- Oynada: guruh ma'lumoti (daraja, o'qituvchi, kunlar, xona, sana, holat,
+  `soni / limit`), **guruhdagi o'quvchilar** ro'yxati (ism, telefon, chiqarish —
+  sabab bilan) va **qo'shish** qidiruvi — unda guruhda bor o'quvchilar chiqmaydi.
+- Har amaldan keyin oynada "✓ … qo'shildi / chiqarildi" yoziladi, ro'yxat va
+  jadvaldagi son darhol yangilanadi. Guruh to'lsa qo'shish yopiladi.
+- Ro'yxat `GET /enrollments?groupId=` dan (`fullName`, `phone` bilan) keladi.
+
 ## Ochiq masala: kurssiz eski darajalar
 
 Kurslardan oldin yaratilgan darajalarda `course` bo'sh. Ular `/courses` da

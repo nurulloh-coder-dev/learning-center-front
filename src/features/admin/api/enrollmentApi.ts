@@ -13,6 +13,9 @@ export interface EnrollmentDto {
     /** Guruhdan chiqarish shu id bo'yicha ketadi. */
     id?: string
     studentId?: string
+    /** O'quvchining ismi va telefoni — guruh oynasida ro'yxat shundan chiziladi. */
+    fullName?: string
+    phone?: string
     groupId?: string
     reason?: string
 }

@@ -5,6 +5,9 @@ import { newKey, type DraftError, type McQuestionDraft } from '../lib/contentDra
 import { errorsAt } from './draftErrorText'
 import { FieldError, RowControls } from './EditorBits'
 
+/** Ekranda va telefonda sig'adigan chegara; backend tekshirmaydi — kelishilgan qoida. */
+export const MAX_OPTIONS = 6
+
 /**
  * Bitta savol: matn, variantlar va to'g'ri variant (radio). To'g'ri javob variantning
  * kaliti bilan saqlanadi — variant o'chirilsa yoki surilsa ham belgi o'z joyida qoladi.
@@ -69,10 +72,14 @@ export function McQuestionEditor({
                 })}
             </ul>
             <div className="pl-8">
-                <button type="button" className="mt-1.5 px-2 text-sm font-medium text-accent hover:underline"
-                    onClick={() => onChange({ ...question, options: [...question.options, { key: newKey(), text: '' }] })}>
-                    + {t('hw.mc.addOption')}
-                </button>
+                {question.options.length < MAX_OPTIONS ? (
+                    <button type="button" className="mt-1.5 px-2 text-sm font-medium text-accent hover:underline"
+                        onClick={() => onChange({ ...question, options: [...question.options, { key: newKey(), text: '' }] })}>
+                        + {t('hw.mc.addOption')}
+                    </button>
+                ) : (
+                    <p className="mt-1.5 px-2 text-xs text-fg-muted">{t('hw.mc.optionsMax', { count: MAX_OPTIONS })}</p>
+                )}
                 {errorsAt(t, errors, question.key).map((text) => (
                     <FieldError key={text}>{text}</FieldError>
                 ))}

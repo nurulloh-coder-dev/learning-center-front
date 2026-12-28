@@ -12,6 +12,7 @@ import {
     upsertContent,
     type HomeworkFilter,
 } from '../api/homeworkApi'
+import { notifyHomeworkChanged } from '../lib/homeworkSync'
 
 export function useHomeworkList(token: string, filter: HomeworkFilter, enabled = true) {
     return useQuery({
@@ -42,7 +43,10 @@ export function useCourseOptions(token: string) {
 
 export function useHomeworkMutations(token: string) {
     const queryClient = useQueryClient()
-    const invalidate = () => queryClient.invalidateQueries({ queryKey: ['homework'] })
+    const invalidate = () => {
+        notifyHomeworkChanged()
+        return queryClient.invalidateQueries({ queryKey: ['homework'] })
+    }
 
     const create = useMutation({
         mutationFn: (body: CreateHomeworkDto) => createHomework(token, body),

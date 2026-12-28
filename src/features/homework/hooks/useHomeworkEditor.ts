@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { ContentType, HomeworkDto } from '@/shared/types'
-import { emptyContent, fromDto, toDto, validateDraft, type ContentDraft } from '../lib/contentDraft'
+import { emptyContent, fromDto, toDto, validateDraft, type ContentDraft, type DraftError } from '../lib/contentDraft'
 
 export interface HomeworkMeta {
     title: string
@@ -12,6 +12,14 @@ interface CardState {
     draft: ContentDraft
     /** Serverdagi holat (JSON) — o'zgarish bormi, shunga solishtiriladi. Yangi bo'limda null. */
     saved: string | null
+}
+
+/** Sahifaga beriladigan bo'lim holati. */
+export interface EditorCard {
+    draft: ContentDraft
+    isNew: boolean
+    dirty: boolean
+    errors: DraftError[]
 }
 
 const snapshot = (draft: ContentDraft) => JSON.stringify(toDto(draft))
@@ -81,7 +89,7 @@ export function useHomeworkEditor(initial: HomeworkDto | null, defaults?: { cour
         setMeta,
         metaDirty: JSON.stringify(meta) !== savedMeta,
         markMetaSaved,
-        cards: cards.map((c) => ({ draft: c.draft, isNew: c.saved === null, dirty: isDirty(c), errors: validateDraft(c.draft) })),
+        cards: cards.map((c): EditorCard => ({ draft: c.draft, isNew: c.saved === null, dirty: isDirty(c), errors: validateDraft(c.draft) })),
         openKey,
         setOpenKey,
         updateDraft,

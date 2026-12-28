@@ -14,3 +14,11 @@ export function storagePath(courseId?: string | null, levelId?: string | null): 
 export function newHomeworkPath(courseId?: string | null, levelId?: string | null): string {
     return storagePath(courseId, levelId).replace('/homework', '/homework/new')
 }
+
+/**
+ * Studiya yangi oynada (tab) ochiladi — butun ekran unga qoladi, ombor esa o'z joyida
+ * turadi. Kirish httpOnly refresh cookie orqali yangi oynada ham tiklanadi.
+ */
+export function openStudio(path: string) {
+    window.open(path, '_blank', 'noopener')
+}

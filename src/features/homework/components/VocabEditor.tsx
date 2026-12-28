@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { useT } from '@/shared/i18n'
 import { Button, Input } from '@/shared/ui'
-import { emptyWord, move, newKey, type ContentDraft, type DraftError, type VocabWordDraft } from '../lib/contentDraft'
+import { emptyWord, move, newKey, type ContentDraft, type VocabWordDraft } from '../lib/contentDraft'
 import { errorsAt } from './draftErrorText'
 import { AddRowButton, FieldError, RowControls, TextArea, Toggle } from './EditorBits'
+import type { EditorProps } from './editorProps'
 
 type VocabDraft = Extract<ContentDraft, { type: 'VOCAB_PACK' }>
 
@@ -12,7 +13,7 @@ type VocabDraft = Extract<ContentDraft, { type: 'VOCAB_PACK' }>
  * o'zi, pastida tarjimalar. Ko'p so'zni bir yo'la qo'shish uchun "ro'yxatdan
  * qo'shish" — har qator "so'z; o'zbekcha; ruscha; inglizcha; transkripsiya".
  */
-export function VocabEditor({ draft, errors, onChange }: { draft: VocabDraft; errors: DraftError[]; onChange: (d: VocabDraft) => void }) {
+export function VocabEditor({ draft, errors, onChange, onActive, onAdded }: EditorProps<VocabDraft>) {
     const { t } = useT()
     const [bulkOpen, setBulkOpen] = useState(false)
     const [bulk, setBulk] = useState('')
@@ -75,7 +76,8 @@ export function VocabEditor({ draft, errors, onChange }: { draft: VocabDraft; er
                 {draft.items.map((item, index) => {
                     const name = t('hw.vocab.wordN', { n: index + 1 })
                     return (
-                        <li key={item.key} className="rounded-lg border border-border-base bg-surface-card p-3">
+                        <li key={item.key} data-block={item.key} onFocusCapture={() => onActive?.(item.key)}
+                            className="scroll-mt-4 rounded-lg border border-border-base bg-surface-card p-3">
                             <div className="flex items-start gap-2">
                                 <span className="mt-2 w-6 shrink-0 text-right font-mono text-xs text-fg-faint">{index + 1}</span>
                                 <div className="grid min-w-0 flex-1 gap-2 sm:grid-cols-[2fr_1fr_1fr]">
@@ -114,7 +116,11 @@ export function VocabEditor({ draft, errors, onChange }: { draft: VocabDraft; er
                     )
                 })}
             </ol>
-            <AddRowButton onClick={() => setItems([...draft.items, emptyWord()])}>{t('hw.vocab.addWord')}</AddRowButton>
+            <AddRowButton onClick={() => {
+                const word = emptyWord()
+                setItems([...draft.items, word])
+                onAdded?.(word.key)
+            }}>{t('hw.vocab.addWord')}</AddRowButton>
         </div>
     )
 }

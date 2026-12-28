@@ -110,7 +110,7 @@ export function handleCrud(
             db.lessons = [...db.lessons, lesson]
             return json(lesson)
         }
-        const created = { id: nextId(resource[0]), ...flatten(body) } as Row
+        const created = withCourses({ id: nextId(resource[0]), ...flatten(body) } as Row)
         ;(db[table] as unknown as Row[]).push(created)
 
         // O'quvchi va o'qituvchi yaratilganda backend generatsiya qilingan
@@ -126,7 +126,7 @@ export function handleCrud(
     if (method === 'PUT' && tail) {
         const rows = db[table] as unknown as Row[]
         const index = rows.findIndex((row) => row.id === tail)
-        if (index >= 0) rows[index] = { ...rows[index], ...flatten(body), id: tail }
+        if (index >= 0) rows[index] = withCourses({ ...rows[index], ...flatten(body), id: tail })
         return json(rows[index] ?? null)
     }
 
@@ -138,4 +138,12 @@ export function handleCrud(
     }
 
     return json({ message: `No mock for ${method} ${path}` }, 405)
+}
+
+/** Backend `courseIds` ni oladi, `courses: {id, name}[]` qaytaradi — demo ham shunday. */
+function withCourses(row: Row): Row {
+    if (!Array.isArray(row.courseIds)) return row
+    const { courseIds, ...rest } = row
+    const ids = courseIds as string[]
+    return { ...rest, courses: db.courses.filter((course) => ids.includes(course.id)) }
 }

@@ -1,5 +1,5 @@
 import { apiFetch } from '@/shared/api'
-import type { BranchDto, GroupOverviewDto, Page, TeacherDto, UserDto } from '@/shared/types'
+import type { BranchDto, CourseDto, GroupOverviewDto, Page, RoomConflictDto, TeacherDto, UserDto } from '@/shared/types'
 import type { AdminRow } from '../types'
 
 export interface EntityListParams {
@@ -52,11 +52,13 @@ export async function fetchFreeTeacherOptions(
     token: string,
     dayType?: string,
     startTime?: string,
-    endTime?: string
+    endTime?: string,
+    /** Kurs bo'yicha saralash: yangi guruhda daraja, tahrirlashda guruhning o'zi. */
+    scope: { levelId?: string; groupId?: string } = {}
 ) {
     const data = await apiFetch<{ id: string; name?: string }[]>('/teacher/filter-for-group-create', {
         token,
-        params: { dayType, startTime, endTime },
+        params: { dayType, startTime, endTime, levelId: scope.levelId, groupId: scope.groupId },
     })
     return (data ?? []).map((teacher) => ({
         value: teacher.id,
@@ -104,4 +106,31 @@ export async function fetchBranchOptions(token: string) {
  */
 export function fetchUserByPhone(token: string, phone: string) {
     return apiFetch<UserDto>('/user/phone', { token, params: { phone } })
+}
+
+export interface RoomConflictQuery {
+    branchId?: string
+    room: string
+    dayType: string
+    startTime: string
+    endTime: string
+    excludeGroupId?: string
+}
+
+/** Xona shu vaqtda bandmi — faqat ogohlantirish uchun. */
+export async function fetchRoomConflicts(token: string, query: RoomConflictQuery) {
+    const data = await apiFetch<RoomConflictDto[]>('/group/room-conflicts', {
+        token,
+        params: { ...query },
+    })
+    return data ?? []
+}
+
+/**
+ * O'qituvchi formasidagi kurslar. Shakli `courses` bo'limidagi ro'yxat bilan
+ * BIR XIL (`CourseDto[]`) — kalit ham bir: kurs qo'shilganda ikkalasi birga yangilanadi.
+ */
+export async function fetchCourseList(token: string) {
+    const page = await apiFetch<Page<CourseDto>>('/course', { token, params: { page: 0, size: 200 } })
+    return page?.content ?? []
 }

@@ -54,6 +54,23 @@ Yangi narsa qo'shish: kursga yangi maydon (masalan tavsif) — `CourseDto`
   Jadvaldagi "Darslar soni" — jami son.
 - Daraja o'chirilgach qolganlari 1..n qilib qayta raqamlanadi.
 
+## Kurs, o'qituvchi va guruh
+
+- **O'qituvchi formasi** — "Kurslar" belgilari (`courseIds`). Backend ularni
+  `TeacherDto.courses` qilib qaytaradi; tahrirlashda ro'yxat to'liq almashtiriladi.
+- **Guruh formasi** — maydonlar tartibi: nom → filial → daraja → sana → kun turi →
+  vaqt → xona → limit → **o'qituvchi oxirida**. Kurs alohida so'ralmaydi: u
+  darajadan ma'lum. Daraja yozib qidiriladi ("Matematika · A1").
+- O'qituvchi tanlagichi daraja va vaqt kiritilmaguncha yopiq. Keyin
+  `GET /teacher/filter-for-group-create?…&levelId=` (tahrirlashda `groupId=`)
+  faqat **shu kursdan** va shu vaqtda bo'sh o'qituvchilarni qaytaradi.
+  Backend boshqa kurs o'qituvchisini `teacher.course.mismatch` bilan rad etadi.
+- **Xona bandligi** — `GET /group/room-conflicts?branchId&room&dayType&startTime&endTime[&excludeGroupId]`.
+  Bu faqat ogohlantirish: administrator baribir saqlay oladi (eski guruh yangisi
+  boshlanishidan oldin tugashi mumkin).
+- Diqqat: kurssiz o'qituvchi hech qaysi guruhga chiqmaydi — deploydan keyin
+  mavjud o'qituvchilarga kurs belgilash kerak.
+
 ## Ochiq masala: kurssiz eski darajalar
 
 Kurslardan oldin yaratilgan darajalarda `course` bo'sh. Ular `/courses` da

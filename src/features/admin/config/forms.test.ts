@@ -71,15 +71,25 @@ describe('teachers form config', () => {
     const config = FORM_CONFIGS.teachers!
 
     it('create payload rolni TEACHER qilib qo’yadi va branchId ni qo’shadi', () => {
-        expect(config.buildCreatePayload({ fullName: 'A', phone: 'p', birthDate: 'd', branchId: 'b2' })).toEqual({
+        expect(
+            config.buildCreatePayload({ fullName: 'A', phone: 'p', birthDate: 'd', branchId: 'b2', courseIds: ['en', 'math'] })
+        ).toEqual({
             user: { fullName: 'A', phone: 'p', birthDate: 'd', role: 'TEACHER', branchId: 'b2' },
+            courseIds: ['en', 'math'],
         })
     })
 
     it('update payload rol va branchId yubormaydi', () => {
         expect(config.buildUpdatePayload({ fullName: 'A', phone: 'p', birthDate: 'd', branchId: 'b2' })).toEqual({
             user: { fullName: 'A', phone: 'p', birthDate: 'd' },
+            // Kurslar belgilanmagan bo'lsa ham ro'yxat ketadi — backend uni to'liq almashtiradi.
+            courseIds: [],
         })
+    })
+
+    it('tahrirlashda o‘qituvchining mavjud kurslari belgilangan holda ochiladi', () => {
+        const row: AdminRow = { id: 't1', userDto: { fullName: 'A' }, courses: [{ id: 'en', name: 'Ingliz tili' }] }
+        expect(config.getInitialValues(row).courseIds).toEqual(['en'])
     })
 
     it('yaratishda filial serverdan kelgan ro’yxatdan tanlanadi', () => {
@@ -164,10 +174,11 @@ describe('groups form config', () => {
         expect(config.getInitialValues(null)).toMatchObject({ startTime: '09:00', endTime: '10:30' })
     })
 
-    it('startDate maydoni room dan keyin joylashgan', () => {
+    it('daraja, sana va vaqt o‘qituvchidan oldin; o‘qituvchi eng oxirida', () => {
         const fields = typeof config.fields === 'function' ? config.fields('create') : config.fields
         const keys = fields.map((f) => f.key)
-        expect(keys.indexOf('startDate')).toBe(keys.indexOf('room') + 1)
+        expect(keys).toEqual(['name', 'branchId', 'levelId', 'startDate', 'dayType', 'startTime', 'endTime', 'room', 'maxStudents', 'teacherId'])
+        expect(fields.find((f) => f.key === 'levelId')?.searchable).toBe(true)
 
         const startDateField = fields.find((f) => f.key === 'startDate')
         expect(startDateField).toEqual({
@@ -177,11 +188,8 @@ describe('groups form config', () => {
         })
     })
 
-    it('teacherId maydoni endTime dan keyin joylashgan va optionsSource freeTeachers', () => {
+    it('teacherId maydoni bo‘sh o‘qituvchilar ro‘yxatidan', () => {
         const fields = typeof config.fields === 'function' ? config.fields('create') : config.fields
-        const keys = fields.map((f) => f.key)
-        expect(keys.indexOf('teacherId')).toBe(keys.indexOf('endTime') + 1)
-
         const teacherIdField = fields.find((f) => f.key === 'teacherId')
         expect(teacherIdField?.optionsSource).toBe('freeTeachers')
     })

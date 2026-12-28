@@ -29,6 +29,33 @@ export interface GroupLevelNameDto {
     name: string
 }
 
+/**
+ * `GET /group-level/names` — daraja va uning kursi. Turli kurslarda bir xil
+ * nomli daraja bo'lishi mumkin ("A1"), shuning uchun tanlagichda kurs nomi
+ * bilan birga ko'rsatiladi: "Ingliz tili · A1".
+ */
+export interface GroupLevelOptionDto extends GroupLevelNameDto {
+    courseId?: string | null
+    courseName?: string | null
+}
+
+/**
+ * `GET /group/room-conflicts` — shu xonani shu kunlarda, kesishgan vaqtda
+ * band qilgan tugamagan guruh. Faqat ogohlantirish: administrator baribir
+ * saqlashi mumkin (eski guruh yangisi boshlanishidan oldin tugashi mumkin).
+ */
+export interface RoomConflictDto {
+    groupId: string
+    groupName: string
+    room: string
+    teacherName?: string | null
+    dayType: DayType
+    startTime: string
+    endTime: string
+    startDate?: string | null
+    status: GroupStatus
+}
+
 export interface GroupLevelDto {
     id: string
     name: string

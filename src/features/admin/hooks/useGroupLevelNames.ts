@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { apiFetch, queryKeys } from '@/shared/api'
-import type { GroupLevelNameDto } from '@/shared/types'
+import type { GroupLevelOptionDto } from '@/shared/types'
 
 /**
  * Onboarding qadami uchun guruh darajalari ro'yxatini yuklaydi.
@@ -12,6 +12,6 @@ export function useGroupLevelNames(token: string, enabled = true) {
     return useQuery({
         enabled,
         queryKey: queryKeys.groupLevelNameOptions(),
-        queryFn: () => apiFetch<GroupLevelNameDto[]>('/group-level/names', { token }),
+        queryFn: () => apiFetch<GroupLevelOptionDto[]>('/group-level/names', { token }),
     })
 }

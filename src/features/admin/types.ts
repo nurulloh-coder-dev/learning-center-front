@@ -65,7 +65,8 @@ export interface AdminRow {
  */
 export type FormValues = Record<string, unknown>
 
-export type FormFieldType = 'text' | 'tel' | 'date' | 'time' | 'select' | 'number'
+/** `multiselect` — qiymati `string[]` (masalan o'qituvchining kurslari). */
+export type FormFieldType = 'text' | 'tel' | 'date' | 'time' | 'select' | 'multiselect' | 'number'
 
 export interface FormField {
     key: string
@@ -73,7 +74,9 @@ export interface FormField {
     type: FormFieldType
     options?: { value: string; labelKey: TranslationKey }[]
     /** Variantlar serverdan kelsa (masalan o'qituvchilar yoki guruhlar ro'yxati). */
-    optionsSource?: 'teachers' | 'groups' | 'branches' | 'freeTeachers' | 'levels'
+    optionsSource?: 'teachers' | 'groups' | 'branches' | 'freeTeachers' | 'levels' | 'courses'
+    /** Variantlar ko'p bo'lsa — yozib qidiriladigan tanlagich. */
+    searchable?: boolean
 }
 
 export type ModalMode = 'create' | 'edit'

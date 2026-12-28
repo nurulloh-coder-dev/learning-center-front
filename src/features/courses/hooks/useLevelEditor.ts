@@ -3,7 +3,7 @@ import { formatAmountInput } from '@/shared/lib'
 import type { GroupLevelDto } from '@/shared/types'
 import type { GroupLevelFormValues } from '../components/GroupLevelFormModal'
 import { moveLevel, sortByOrder, toOrderPayload } from '../lib/groupLevelOrder'
-import { toCreateGroupLevelPayload, toUpdateGroupLevelPayload } from '../lib/groupLevelPayload'
+import { lessonsPerMonth, toCreateGroupLevelPayload, toUpdateGroupLevelPayload } from '../lib/groupLevelPayload'
 import { useGroupLevelMutations, useGroupLevels } from './useGroupLevels'
 
 type LevelModal = { mode: 'create' | 'edit'; row: GroupLevelDto | null }
@@ -22,14 +22,15 @@ export function useLevelEditor(token: string, courseId: string) {
     const initialValues = useMemo<GroupLevelFormValues>(() => {
         const row = modal?.row
         if (!row) {
-            // Yangi daraja oxiriga tushadi — tartib raqamini administrator o'ylab o'tirmasin.
+            // Yangi daraja oxiriga tushadi. Tartib raqami formada so'ralmaydi —
+            // kerak bo'lsa jadvaldagi ▲/▼ bilan suriladi.
             const nextOrder = rows.reduce((max, level) => Math.max(max, level.orderNumber ?? 0), 0) + 1
-            return { name: '', lessonCount: '', orderNumber: String(nextOrder), durationInMonths: '', monthlyFee: '' }
+            return { name: '', lessonsPerMonth: '', orderNumber: String(nextOrder), durationInMonths: '', monthlyFee: '' }
         }
         return {
             id: row.id,
             name: row.name,
-            lessonCount: String(row.lessonCount ?? ''),
+            lessonsPerMonth: lessonsPerMonth(row.lessonCount, row.durationInMonths),
             orderNumber: String(row.orderNumber ?? ''),
             durationInMonths: String(row.durationInMonths ?? ''),
             // Backend hozircha `MonthlyFee` deb bosh harf bilan qaytarishi mumkin.

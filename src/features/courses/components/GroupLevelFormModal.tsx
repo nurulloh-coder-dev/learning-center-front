@@ -4,11 +4,14 @@ import { errorMessage } from '@/shared/api'
 import { useT } from '@/shared/i18n'
 import { AmountInput, Button, ErrorBox, Field, Input, Modal } from '@/shared/ui'
 import type { GroupLevelDto } from '@/shared/types'
+import { totalLessons } from '../lib/groupLevelPayload'
 
 export interface GroupLevelFormValues {
     id?: string
     name: string
-    lessonCount: string
+    /** Oyiga darslar soni; backendga `× durationInMonths` qilib yuboriladi. */
+    lessonsPerMonth: string
+    /** Formada ko'rinmaydi: yangi daraja oxiriga tushadi, joyini ▲/▼ bilan o'zgartiriladi. */
     orderNumber: string
     durationInMonths: string
     monthlyFee: string
@@ -36,6 +39,7 @@ export function GroupLevelFormModal({
     const { t } = useT()
     const draft = useDraft(`group-level:${row?.id ?? 'new'}`, initialValues)
     const { value: values, setValue: setValues } = draft
+    const total = totalLessons(values.lessonsPerMonth ?? '', values.durationInMonths ?? '')
 
     function setValue(key: keyof GroupLevelFormValues, value: string) {
         setValues((current) => ({ ...current, [key]: value }))
@@ -62,30 +66,6 @@ export function GroupLevelFormModal({
                     />
                 </Field>
 
-                <Field label={t('groupLevel.lessonCount')}>
-                    <Input
-                        type="number"
-                        min="0"
-                        max="500"
-                        step="1"
-                        value={values.lessonCount}
-                        onChange={(event) => setValue('lessonCount', event.target.value)}
-                    />
-                </Field>
-
-                {mode === 'create' && (
-                    <Field label={t('groupLevel.orderNumber')}>
-                        <Input
-                            type="number"
-                            min="0"
-                            max="1000"
-                            step="1"
-                            value={values.orderNumber}
-                            onChange={(event) => setValue('orderNumber', event.target.value)}
-                        />
-                    </Field>
-                )}
-
                 <Field label={t('groupLevel.durationInMonths')}>
                     <Input
                         type="number"
@@ -96,6 +76,23 @@ export function GroupLevelFormModal({
                         onChange={(event) => setValue('durationInMonths', event.target.value)}
                     />
                 </Field>
+
+                <div className="flex flex-col gap-1.5">
+                    <Field label={t('groupLevel.lessonsPerMonth')}>
+                        <Input
+                            type="number"
+                            min="0"
+                            max="100"
+                            step="1"
+                            value={values.lessonsPerMonth ?? ''}
+                            onChange={(event) => setValue('lessonsPerMonth', event.target.value)}
+                        />
+                    </Field>
+                    {/* Backendga jami son ketadi — administrator nimani saqlayotganini ko'rib tursin. */}
+                    {total > 0 && (
+                        <p className="text-xs text-fg-muted">{t('groupLevel.totalLessons', { count: total })}</p>
+                    )}
+                </div>
 
                 <Field label={t('groupLevel.monthlyFee')}>
                     <AmountInput

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useT } from '@/shared/i18n'
-import { Button } from '@/shared/ui'
+import { BackIcon, Button } from '@/shared/ui'
 
 interface CourseHeaderProps {
     name: string
@@ -14,11 +14,14 @@ export function CourseHeader({ name, onRename, onDelete, isDeleting }: CourseHea
     const { t } = useT()
     return (
         <header className="mb-6">
-            <Link to="/courses" className="text-sm text-fg-muted hover:text-fg">
-                <span aria-hidden="true">← </span>
+            <Link
+                to="/courses"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-border-base bg-surface-card pr-3 pl-2.5 text-sm font-medium text-fg-muted transition-colors hover:bg-surface-hover hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            >
+                <BackIcon size={16} />
                 {t('course.title')}
             </Link>
-            <div className="mt-2 flex flex-wrap items-end justify-between gap-3">
+            <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
                 <div className="min-w-0">
                     <h1 className="truncate font-display text-2xl font-semibold text-fg">{name}</h1>
                     <p className="mt-1 text-sm text-fg-muted">{t('course.levelsHint')}</p>

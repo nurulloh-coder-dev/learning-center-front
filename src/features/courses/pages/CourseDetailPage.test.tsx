@@ -62,16 +62,32 @@ describe('CourseDetailPage', () => {
         renderPage()
 
         await userEvent.click(await screen.findByRole('button', { name: 'Yangi daraja' }))
-        expect(screen.getByRole('spinbutton', { name: 'Tartib raqami' })).toHaveValue(3)
+        // Tartib raqami formada so'ralmaydi — u fonda "oxirgi + 1" bo'lib yuboriladi.
+        expect(screen.queryByRole('spinbutton', { name: 'Tartib raqami' })).not.toBeInTheDocument()
 
         await userEvent.type(screen.getByRole('textbox', { name: 'Nomi' }), 'B1')
-        await userEvent.type(screen.getByRole('spinbutton', { name: 'Darslar soni' }), '12')
-        await userEvent.type(screen.getByRole('spinbutton', { name: 'Muddati (oy)' }), '1')
+        await userEvent.type(screen.getByRole('spinbutton', { name: 'Muddati (oy)' }), '3')
+        await userEvent.type(screen.getByRole('spinbutton', { name: 'Oyiga darslar soni' }), '12')
+        expect(screen.getByText('Jami: 36 ta dars')).toBeInTheDocument()
         await userEvent.click(screen.getByRole('button', { name: 'Saqlash' }))
 
         await waitFor(() => expect(fetchMock.mock.calls.some(([, init]) => init?.method === 'POST')).toBe(true))
         const post = fetchMock.mock.calls.find(([, init]) => init?.method === 'POST')
-        expect(JSON.parse(String(post?.[1]?.body))).toMatchObject({ courseId: 'en', name: 'B1', orderNumber: 3 })
+        expect(JSON.parse(String(post?.[1]?.body))).toMatchObject({ courseId: 'en', name: 'B1', orderNumber: 3, lessonCount: 36, durationInMonths: 3 })
+    })
+
+    it('tahrirlashda oyiga darslar soni ko‘rsatiladi (jami ÷ oylar)', async () => {
+        mockApi((url) => {
+            if (url.pathname.endsWith('/course/en')) return { body: course }
+            if (url.pathname.endsWith('/group-level')) return { body: levels }
+            return undefined
+        })
+        renderPage()
+
+        // A2: jami 24 dars, 2 oy → oyiga 12.
+        const editButtons = await screen.findAllByRole('button', { name: 'Tahrirlash' })
+        await userEvent.click(editButtons[1])
+        expect(screen.getByRole('spinbutton', { name: 'Oyiga darslar soni' })).toHaveValue(12)
     })
 
     it('darajasi bor kursni o‘chirib bo‘lmasa, server sababini ko‘rsatadi', async () => {

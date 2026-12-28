@@ -25,7 +25,7 @@ function openNew() {
     renderWithProviders(<HomeworkEditorPage />, { route: '/homework/new?course=en&level=a1' })
 }
 
-const preview = () => within(screen.getByRole('region', { name: 'O‘quvchi ko‘rinishi' }))
+const preview = () => within(screen.getByRole('region', { name: 'Ko‘rinishi' }))
 
 describe('HomeworkEditorPage (studiya)', () => {
     it('avval bo‘lim turini so‘raydi, keyin yozilgan savol chapda jonli chiqadi', async () => {

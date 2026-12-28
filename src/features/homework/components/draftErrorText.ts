@@ -1,5 +1,6 @@
 import type { LocaleContextValue } from '@/shared/i18n'
 import type { DraftError } from '../lib/contentDraft'
+import { fromMarkup } from '../lib/gapComposer'
 
 type T = LocaleContextValue['t']
 
@@ -7,7 +8,8 @@ type T = LocaleContextValue['t']
 export function draftErrorText(t: T, error: DraftError): string {
     if (error.code !== 'gap') return t(`hw.error.${error.code}`)
     const gap = error.gap
-    return 'snippet' in gap ? t(`hw.gapError.${gap.code}`, { snippet: gap.snippet }) : t(`hw.gapError.${gap.code}`)
+    // Ichki belgilar ko'rsatilmaydi: `[?went*|?]` o'rniga o'qituvchi yozgan so'z — "went".
+    return 'snippet' in gap ? t(`hw.gapError.${gap.code}`, { snippet: fromMarkup(gap.snippet).plain.trim() }) : t(`hw.gapError.${gap.code}`)
 }
 
 /** Shu elementga tegishli xatolar matni. */

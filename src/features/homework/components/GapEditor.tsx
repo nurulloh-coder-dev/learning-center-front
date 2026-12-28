@@ -36,7 +36,7 @@ export function GapEditor({ draft, errors, onChange, onActive, onAdded }: Editor
                     <p className="mb-2 text-xs text-fg-muted">{t('hw.gap.bulkHint')}</p>
                     <TextArea aria-label={t('hw.gap.bulk')} value={bulk} onChange={(e) => setBulk(e.target.value)}
                         className="min-h-40 font-mono text-xs"
-                        placeholder={'1. Gehen Sie [!durch!] den Garten.\n---\n2. I [?go*|went?] home.'} />
+                        placeholder={'1. Gehen Sie durch den Garten.\n---\n2. I go home.'} />
                     <div className="mt-2 flex justify-end">
                         <Button size="sm" variant="primary" disabled={!bulk.trim()} onClick={addBulk}>
                             {t('hw.gap.bulkAdd')}

@@ -1,83 +1,49 @@
-import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth, useSession } from '@/app/providers/useAuth'
 import { useTheme } from '@/app/providers/useTheme'
 import { errorMessage } from '@/shared/api'
 import { useT } from '@/shared/i18n'
-import { AppShell, Button, ErrorBox, Pagination, SearchInput, Select } from '@/shared/ui'
-import { HomeworkRow } from '../components/HomeworkRow'
-import { useCourseOptions, useHomeworkList } from '../hooks/useHomework'
+import { AppShell, Button, ErrorBox } from '@/shared/ui'
+import { StorageCourses, StorageLevels } from '../components/StorageChoices'
+import { StorageList } from '../components/StorageList'
+import { StoragePath } from '../components/StoragePath'
+import { useHomeworkStorage } from '../hooks/useHomeworkStorage'
+import { newHomeworkPath } from '../lib/storagePath'
 
-/** O'qituvchining uy vazifalari ombori: kurs, daraja va nom bo'yicha saralanadi. */
+/** Vazifalar ombori: kurs → daraja → vazifalar (bitta tanlov bo'lsa, qadam o'tkazib yuboriladi). */
 export function HomeworkListPage() {
     const { t } = useT()
     const session = useSession()
     const { signOut } = useAuth()
     const { theme, toggleTheme } = useTheme()
     const navigate = useNavigate()
-    const [courseId, setCourseId] = useState('')
-    const [levelId, setLevelId] = useState('')
-    const [title, setTitle] = useState('')
-    const [page, setPage] = useState(0)
-
-    const courses = useCourseOptions(session.token).data ?? []
-    const list = useHomeworkList(session.token, { courseId: courseId || undefined, levelId: levelId || undefined, title, page })
-    const levels = courses.find((c) => c.id === courseId)?.levels ?? []
-    const allLevels = courses.flatMap((c) => c.levels)
-    const rows = list.data?.content ?? []
-    const filtered = !!(courseId || levelId || title.trim())
+    const s = useHomeworkStorage(session.token)
+    const newPath = newHomeworkPath(s.course?.id, s.level?.id)
 
     return (
         <AppShell subtitle={t('hw.title')} onSignOut={signOut} token={session.token} theme={theme} toggleTheme={toggleTheme}
-            actions={<Button variant="primary" size="sm" onClick={() => navigate('/homework/new')}>{t('hw.new')}</Button>}>
-            <header className="mb-5">
+            actions={<Button variant="primary" size="sm" onClick={() => navigate(newPath)}>{t('hw.new')}</Button>}>
+            <header className="mb-4">
                 <h1 className="font-display text-2xl font-semibold text-fg">{t('hw.title')}</h1>
                 <p className="mt-1 text-sm text-fg-muted">{t('hw.subtitle')}</p>
             </header>
 
-            <div className="mb-4 grid gap-2 sm:grid-cols-[1fr_1fr_1.4fr]">
-                <Select aria-label={t('hw.meta.course')} value={courseId} placeholder={t('hw.list.allCourses')}
-                    options={courses.map((c) => ({ value: c.id, label: c.name }))}
-                    onChange={(e) => { setCourseId(e.target.value); setLevelId(''); setPage(0) }} />
-                <Select aria-label={t('hw.meta.level')} value={levelId} placeholder={t('hw.list.allLevels')} disabled={!courseId}
-                    options={levels.map((l) => ({ value: l.id, label: l.name }))}
-                    onChange={(e) => { setLevelId(e.target.value); setPage(0) }} />
-                <SearchInput aria-label={t('hw.list.search')} placeholder={t('hw.list.search')} value={title}
-                    onChange={(e) => { setTitle(e.target.value); setPage(0) }} />
-            </div>
+            <StoragePath courseName={s.course?.name} levelName={s.level?.name}
+                onCourses={s.hasManyCourses ? s.toCourses : undefined}
+                onLevels={s.hasManyLevels ? s.toLevels : undefined} />
 
-            {list.error ? (
-                <ErrorBox>{errorMessage(list.error)}</ErrorBox>
-            ) : list.isLoading ? (
+            {s.error ? (
+                <ErrorBox>{errorMessage(s.error)}</ErrorBox>
+            ) : s.isLoading ? (
                 <p className="text-sm text-fg-muted">{t('common.loading')}</p>
-            ) : rows.length === 0 ? (
-                <div className="rounded-card border border-dashed border-border-strong px-6 py-12 text-center">
-                    <p className="text-base font-semibold text-fg">{filtered ? t('hw.list.noMatch') : t('hw.list.empty')}</p>
-                    {!filtered && <p className="mx-auto mt-1.5 max-w-md text-sm text-fg-muted">{t('hw.list.emptyHint')}</p>}
-                    {!filtered && (
-                        <div className="mt-5">
-                            <Button variant="primary" size="sm" onClick={() => navigate('/homework/new')}>{t('hw.new')}</Button>
-                        </div>
-                    )}
-                </div>
+            ) : s.step === 'course' ? (
+                <StorageCourses courses={s.courses} onPick={s.pickCourse} />
+            ) : s.step === 'level' ? (
+                <StorageLevels levels={s.levels} counts={s.countByLevel} onPick={s.pickLevel} />
             ) : (
-                <>
-                    <ul className="space-y-2">
-                        {rows.map((hw) => (
-                            <li key={hw.id}>
-                                <HomeworkRow homework={hw} onOpen={() => navigate(`/homework/${hw.id}`)}
-                                    courseName={courses.find((c) => c.id === hw.courseId)?.name ?? '—'}
-                                    levelName={allLevels.find((l) => l.id === hw.levelId)?.name ?? '—'} />
-                            </li>
-                        ))}
-                    </ul>
-                    {(list.data?.totalPages ?? 0) > 1 && (
-                        <div className="mt-4">
-                            <Pagination page={page} totalPages={list.data?.totalPages ?? 0}
-                                totalElements={list.data?.totalElements ?? 0} onPageChange={setPage} />
-                        </div>
-                    )}
-                </>
+                <StorageList items={s.items} search={s.search} onSearch={s.setSearch}
+                    onOpen={(id) => navigate(`/homework/${id}`)} onNew={() => navigate(newPath)}
+                    courseName={s.course?.name ?? '—'} levelName={s.level?.name ?? '—'} />
             )}
         </AppShell>
     )

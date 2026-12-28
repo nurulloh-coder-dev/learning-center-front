@@ -1,4 +1,4 @@
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { queryKeys } from '@/shared/api'
 import type { ContentDto, CreateHomeworkDto, HomeworkUpdateDto } from '@/shared/types'
 import {
@@ -13,11 +13,12 @@ import {
     type HomeworkFilter,
 } from '../api/homeworkApi'
 
-export function useHomeworkList(token: string, filter: HomeworkFilter) {
+export function useHomeworkList(token: string, filter: HomeworkFilter, enabled = true) {
     return useQuery({
         queryKey: queryKeys.homeworkList({ ...filter }),
         queryFn: () => fetchHomeworkPage(token, filter),
-        placeholderData: keepPreviousData,
+        // Oldingi kursning ma'lumoti ko'rsatilmasin — daraja sonlari adashib qolardi.
+        enabled,
     })
 }
 

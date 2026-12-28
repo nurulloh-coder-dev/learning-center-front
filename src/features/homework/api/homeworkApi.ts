@@ -16,12 +16,13 @@ export interface HomeworkFilter {
     levelId?: string
     title?: string
     page: number
+    size?: number
 }
 
-export function fetchHomeworkPage(token: string, { courseId, levelId, title, page }: HomeworkFilter) {
+export function fetchHomeworkPage(token: string, { courseId, levelId, title, page, size = 20 }: HomeworkFilter) {
     return apiFetch<Page<HomeworkDto>>('/homework', {
         token,
-        params: { courseId, levelId, title: title?.trim() || undefined, page, size: 20, sort: 'title' },
+        params: { courseId, levelId, title: title?.trim() || undefined, page, size, sort: 'title' },
     })
 }
 

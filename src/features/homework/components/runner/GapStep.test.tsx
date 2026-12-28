@@ -34,16 +34,17 @@ describe('GapStep', () => {
         expect(screen.getByRole('textbox', { name: '3-bo‘shliq' })).toHaveValue('brown')
     })
 
-    it('puts a chip into the focused gap and gives it back on ✕', async () => {
+    it('puts a chip into the focused gap; another chip replaces it and the first goes back', async () => {
         renderWithProviders(<Harness />)
         await userEvent.click(screen.getByRole('textbox', { name: '3-bo‘shliq' }))
         await userEvent.click(screen.getByRole('button', { name: 'red' }))
         expect(screen.getByRole('textbox', { name: '3-bo‘shliq' })).toHaveValue('red')
         expect(screen.getByRole('textbox', { name: '2-bo‘shliq' })).toHaveValue('')
 
-        await userEvent.click(screen.getByRole('button', { name: '“red” so‘zini qaytarish' }))
-        expect(screen.getByRole('textbox', { name: '3-bo‘shliq' })).toHaveValue('')
+        await userEvent.click(screen.getByRole('button', { name: 'big' }))
+        expect(screen.getByRole('textbox', { name: '3-bo‘shliq' })).toHaveValue('big')
         expect(screen.getByRole('button', { name: 'red' })).toBeEnabled()
+        expect(screen.queryByRole('button', { name: /qaytarish/ })).not.toBeInTheDocument()
     })
 
     it('shows choice gaps as a list with the options as sent', () => {

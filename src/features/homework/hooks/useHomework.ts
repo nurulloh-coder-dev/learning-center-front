@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { queryKeys } from '@/shared/api'
+import { compressImage } from '@/shared/lib'
 import type { ContentDto, CreateHomeworkDto, HomeworkUpdateDto } from '@/shared/types'
 import {
     createHomework,
@@ -11,7 +12,10 @@ import {
     updateHomework,
     upsertContent,
     type HomeworkFilter,
+    uploadHomeworkAudio,
+    uploadHomeworkImage,
 } from '../api/homeworkApi'
+import { rememberAudioUrl } from '../lib/audioUrls'
 import { notifyHomeworkChanged } from '../lib/homeworkSync'
 
 export function useHomeworkList(token: string, filter: HomeworkFilter, enabled = true) {
@@ -71,4 +75,19 @@ export function useHomeworkMutations(token: string) {
     })
 
     return { create, updateMeta, saveContent, removeContent, remove }
+}
+
+/**
+ * Vazifa uchun rasm va audio yuklash. Rasm avval kichraytiriladi (backend 2 MB dan kattasini
+ * rad etadi). Xato bo'lsa umumiy qizil xabar chiqadi (`queryClient` dagi MutationCache).
+ */
+export function useMediaUpload(token: string) {
+    const image = useMutation({
+        mutationFn: async (file: File) => uploadHomeworkImage(token, await compressImage(file)),
+    })
+    const audio = useMutation({
+        mutationFn: (file: File) => uploadHomeworkAudio(token, file),
+        onSuccess: (dto) => dto && rememberAudioUrl(dto.key, dto.url),
+    })
+    return { image, audio }
 }

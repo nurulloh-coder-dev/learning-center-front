@@ -13,19 +13,25 @@ import { segments } from '../lib/gapComposer'
  */
 const LAYER = 'px-3 py-2 font-body text-[15px] leading-8 break-words whitespace-pre-wrap'
 
-export function GapHighlighter({ model, selected, label, placeholder, textareaRef, invalid, onText, onCaret }: {
+export function GapHighlighter({ model, selected, label, placeholder, textareaRef, invalid, picking, onText, onCaret, onPick, onCancel }: {
     model: ComposerModel
     selected: number | null
     label: string
     placeholder: string
     textareaRef: Ref<HTMLTextAreaElement>
     invalid: boolean
+    /** Bo'shliq tugmasi bosilgan: keyingi bosilgan so'z bo'shliq bo'ladi. */
+    picking: boolean
     onText: (plain: string) => void
     onCaret: (start: number, end: number) => void
+    onPick: (start: number, end: number) => void
+    onCancel: () => void
 }) {
     return (
-        <div className={cn('relative rounded-lg border bg-surface-card focus-within:ring-2 focus-within:ring-accent/30',
-            invalid ? 'border-danger' : 'border-border-strong focus-within:border-accent')}>
+        <div className={cn('relative rounded-lg border bg-surface-card',
+            picking ? 'border-accent ring-2 ring-accent/30'
+                : invalid ? 'border-danger focus-within:ring-2 focus-within:ring-accent/30'
+                : 'border-border-strong focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/30')}>
             <div aria-hidden className={cn(LAYER, 'min-h-28 text-transparent')}>
                 {segments(model).map((part, i) =>
                     part.kind === 'gap' ? (
@@ -45,7 +51,11 @@ export function GapHighlighter({ model, selected, label, placeholder, textareaRe
                 spellCheck={false}
                 onChange={(e) => onText(e.target.value)}
                 onSelect={(e) => onCaret(e.currentTarget.selectionStart, e.currentTarget.selectionEnd)}
-                className={cn(LAYER, 'absolute inset-0 h-full w-full resize-none overflow-hidden bg-transparent text-fg caret-fg outline-none placeholder:text-fg-faint')} />
+                // Bosish tugagach kursor so'z ichida turadi — tanlash rejimida o'sha so'z olinadi.
+                onClick={(e) => picking && onPick(e.currentTarget.selectionStart, e.currentTarget.selectionEnd)}
+                onKeyDown={(e) => picking && e.key === 'Escape' && onCancel()}
+                className={cn(LAYER, 'absolute inset-0 h-full w-full resize-none overflow-hidden bg-transparent text-fg caret-fg outline-none placeholder:text-fg-faint',
+                    picking && 'cursor-pointer')} />
         </div>
     )
 }

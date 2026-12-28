@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { useT } from '@/shared/i18n'
 import { cn } from '@/shared/lib'
-import { Input } from '@/shared/ui'
 import { emptyMcPage, emptyQuestion, move, type ContentDraft, type DraftError, type McPageDraft } from '../lib/contentDraft'
 import { errorsAt } from './draftErrorText'
 import { AddRowButton, FieldError, RowControls, TextArea } from './EditorBits'
 import { McQuestionEditor } from './McQuestionEditor'
+import { AudioField, ImageField } from './MediaFields'
 import type { EditorProps } from './editorProps'
 
 type McDraft = Extract<ContentDraft, { type: 'MULTIPLE_CHOICE' }>
@@ -86,15 +86,10 @@ function McPageCard({ page, index, count, errors, onChange, onMove, onRemove }: 
                         className="min-h-40" onChange={(e) => onChange({ ...page, passage: e.target.value })} />
                 )}
                 {shown.includes('imageUrl') && (
-                    <div className="flex items-center gap-2">
-                        {page.imageUrl && <img src={page.imageUrl} alt="" className="size-10 rounded-md border border-border-base object-cover" />}
-                        <Input aria-label={t('hw.imageUrl')} placeholder={t('hw.imageUrl')} value={page.imageUrl}
-                            onChange={(e) => onChange({ ...page, imageUrl: e.target.value })} />
-                    </div>
+                    <ImageField value={page.imageUrl} onChange={(imageUrl) => onChange({ ...page, imageUrl })} />
                 )}
                 {shown.includes('audioKey') && (
-                    <Input aria-label={t('hw.mc.material.audioKey')} placeholder={t('hw.mc.audioHint')} value={page.audioKey}
-                        onChange={(e) => onChange({ ...page, audioKey: e.target.value })} />
+                    <AudioField value={page.audioKey} onChange={(audioKey) => onChange({ ...page, audioKey })} />
                 )}
             </div>
 

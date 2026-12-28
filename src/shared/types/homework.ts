@@ -147,3 +147,19 @@ export interface AttemptDto {
     attemptCount: number
     results: Record<string, boolean>
 }
+
+/* ---------- Vazifa uchun fayl yuklash ---------- */
+
+/** `POST /image/homework` javobi (backend `ImageDto`). */
+export interface HomeworkImageDto {
+    id: string | null
+    imageUrl: string
+    originalFileName: string | null
+}
+
+/** `POST /audio/homework` javobi; `key` — `McPageDto.audioKey` ga yoziladi. */
+export interface AudioUploadDto {
+    key: string
+    url: string
+    originalFileName: string | null
+}

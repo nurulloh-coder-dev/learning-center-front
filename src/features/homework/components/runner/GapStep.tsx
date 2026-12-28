@@ -7,7 +7,8 @@ import { splitStudentText } from '../../lib/gapSyntax'
 /**
  * Bo'shliqli matn. Yoziladigan bo'shliq — input, tanlanadigani — ro'yxat.
  * So'zlar banki bo'lsa: so'z bosilsa fokusdagi (yoki birinchi bo'sh) joyga tushadi,
- * ishlatilgani xira bo'ladi, to'ldirilgan joy yonidagi ✕ so'zni qaytaradi.
+ * ishlatilgani xira bo'ladi. To'ldirilgan joyga boshqa so'z bosilsa — almashadi, eskisi
+ * bankka o'zi qaytadi; o'chirib ham bo'ladi. Alohida ✕ tugmasi yo'q — chalg'itardi.
  */
 export function GapStep({ page, answers, onAnswer }: {
     page: StudentGapPage
@@ -66,20 +67,13 @@ export function GapStep({ page, answers, onAnswer }: {
                                 )
                             }
                             return (
-                                <span key={pi} className="relative mx-1 inline-block align-middle">
+                                <span key={pi} className="mx-1 inline-block align-middle">
                                     <input aria-label={label} value={value} autoComplete="off" spellCheck={false}
                                         onFocus={() => setFocused(part.index)}
                                         onChange={(e) => onAnswer(key(part.index), e.target.value)}
                                         className={cn('h-9 w-32 rounded-md border-b-2 bg-surface-muted px-2 text-center text-[15px] focus:outline-none',
                                             value ? 'border-accent text-accent-fg' : 'border-border-strong',
                                             focused === part.index && 'ring-2 ring-accent/30')} />
-                                    {value && page.wordBank && (
-                                        <button type="button" aria-label={t('hw.do.returnWord', { word: value })}
-                                            onClick={() => onAnswer(key(part.index), '')}
-                                            className="absolute -top-2 -right-2 grid size-5 place-items-center rounded-full bg-fg-muted text-[10px] text-fg-inverted">
-                                            ✕
-                                        </button>
-                                    )}
                                 </span>
                             )
                         })}

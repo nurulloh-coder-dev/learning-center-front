@@ -122,8 +122,12 @@ Tekshiruv: `canManageHomework` (`src/app/routes/routeAccess.ts`),
 
 ## Hali yo'q (backend)
 
-- **Rasm va audio yuklash.** `POST /image/upload` foydalanuvchining profil rasmini
-  almashtiradi — vazifa uchun yaramaydi. Hozircha rasm havolasi va audio kaliti qo'lda.
+- **Rasm va audio yuklash — frontendda hali yo'q.** Backendda endi bor:
+  `POST /image/homework` (jpg/png, **≤ 2 MB**) va `POST /audio/homework` (mp3/m4a, **≤ 15 MB**;
+  Spring'ning umumiy multipart chegarasi `MAX_FILE_SIZE` muhit o'zgaruvchisida). S3 fayllari
+  `Cache-Control: public, max-age=31536000, immutable` bilan saqlanadi. Rasm yuklashdan oldin
+  `compressImage` (`src/shared/lib`) bilan kichraytiriladi — profil rasmi (Sozlamalar) shunday
+  ishlaydi. Hozircha vazifada rasm havolasi va audio kaliti qo'lda.
 - **Kurs tili** (`courseLanguage`) — talaffuz uchun. Yo'qligida brauzer tili ishlatiladi.
 - **Muddat** (`dueAt`) — yo'q, shuning uchun "kechikkan" holati ko'rsatilmaydi.
 - **Bo'limlar tartibini o'zgartirish** — endpoint yo'q; yangi bo'lim oxiriga qo'shiladi.

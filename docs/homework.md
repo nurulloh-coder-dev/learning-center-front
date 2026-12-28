@@ -72,15 +72,16 @@ Tekshiruv: `canManageHomework` (`src/app/routes/routeAccess.ts`),
   va savollar. To'g'ri variant — radio. `answerIndex` faqat yuborishdan oldin variant
   kalitidan hisoblanadi, shuning uchun variant surilsa yoki o'chirilsa adashmaydi.
 - **Bo'shliq:** o'qituvchi ichki belgilarni (`[!…!]`, `[?…?]`) **ko'rmaydi** va matnni
-  **to'xtovsiz yozadi** — bitta maydon, rejim almashtirish yo'q. Bo'shliq qilish: kursorni
-  so'zga qo'yish (yoki so'zni belgilash) va "Yoziladigan bo'shliq" / "Tanlanadigan bo'shliq"
-  ni bosish. Bo'shliq so'zi matnning o'zida rangli fon bilan turadi (`GapHighlighter`:
+  **to'xtovsiz yozadi** — bitta maydon, rejim almashtirish yo'q. Bo'shliq qilish: **avval
+  tugma** ("Yoziladigan" yoki "Tanlanadigan bo'shliq"), **keyin matndagi so'z** bosiladi
+  (Esc yoki tugmaning o'zi — bekor). So'z oldindan belgilangan bo'lsa — tugmaning o'zi yetadi. Bo'shliq so'zi matnning o'zida rangli fon bilan turadi (`GapHighlighter`:
   orqada matn nusxasi, ustida shaffof `textarea` — inline `style` kerak emas). Kursor
   bo'shliq so'ziga tushsa — sozlamasi (variantlar, olib tashlash); bo'shliq ichida boshqa
   tugma bosilsa — turi almashadi. Matn ostida bo'shliqlar ro'yxati (bosilsa o'sha so'zga).
   Tanlovda to'g'ri javob — o'sha so'z, yana 1–2 ta variant (**jami ko'pi bilan 3**,
   `MAX_CHOICE_OPTIONS`); to'g'risining o'rni variantlardan hisoblanadi, doim birinchi emas.
-  O'quvchi ro'yxatida bo'sh qator — "…" yo'q.
+  O'quvchi ro'yxatida bo'sh qator — "…" yo'q. So'zlar bankida ✕ tugmasi yo'q: to'ldirilgan
+  joyga boshqa so'z bosilsa — almashadi, eskisi bankka o'zi qaytadi.
   Matn tahrirlansa, bo'shliqlar o'z so'zida qoladi; so'zi o'chsa — bo'shliq ham (ogohlantirish).
   Belgili matn `lib/gapComposer.ts` da yig'iladi; xato matnlarida ham belgilar o'rniga so'z.
   "So'zlar bankini ko'rsatish" yonida (i) — nima qilishini tushuntiradi.
@@ -123,15 +124,18 @@ Tekshiruv: `canManageHomework` (`src/app/routes/routeAccess.ts`),
 | `GET /student/assignments` | O'quvchining vazifalari, foizi bilan |
 | `GET /student/assignment/{id}` | Javoblari yashirilgan ko'rinish + har bo'limning eng yaxshi natijasi |
 | `POST /attempt` | Bitta bo'limni topshirish |
+| `POST /image/homework` | Vazifa rasmi (jpg/png, ≤ 2 MB) → `imageUrl`; avval `compressImage` bilan kichraytiriladi |
+| `POST /audio/homework` | Test sahifasi audiosi (mp3/m4a, ≤ 15 MB) → `key` (`audioKey` ga) va `url` |
+
+**Yuklash** (`components/MediaFields.tsx`): rasm — test, bo'shliq va rasmli lug'atda "Rasm
+yuklash" (havola maydoni ham qoladi); audio — testda "Audio yuklash", kalit o'qituvchiga
+ko'rsatilmaydi. Shu oynada yuklangan audio tahrirlagichda va chapdagi ko'rinishda o'ynaydi
+(`lib/audioUrls.ts`); serverdan kelgan eski audio uchun havola yo'q — "Audio biriktirilgan"
+yozuvi turadi. S3 fayllari `Cache-Control: public, max-age=31536000, immutable` bilan.
+Spring'ning multipart chegarasi `MAX_FILE_SIZE` muhit o'zgaruvchisida (sukut 10 MB).
 
 ## Hali yo'q (backend)
 
-- **Rasm va audio yuklash — frontendda hali yo'q.** Backendda endi bor:
-  `POST /image/homework` (jpg/png, **≤ 2 MB**) va `POST /audio/homework` (mp3/m4a, **≤ 15 MB**;
-  Spring'ning umumiy multipart chegarasi `MAX_FILE_SIZE` muhit o'zgaruvchisida). S3 fayllari
-  `Cache-Control: public, max-age=31536000, immutable` bilan saqlanadi. Rasm yuklashdan oldin
-  `compressImage` (`src/shared/lib`) bilan kichraytiriladi — profil rasmi (Sozlamalar) shunday
-  ishlaydi. Hozircha vazifada rasm havolasi va audio kaliti qo'lda.
 - **Kurs tili** (`courseLanguage`) — talaffuz uchun. Yo'qligida brauzer tili ishlatiladi.
 - **Muddat** (`dueAt`) — yo'q, shuning uchun "kechikkan" holati ko'rsatilmaydi.
 - **Bo'limlar tartibini o'zgartirish** — endpoint yo'q; yangi bo'lim oxiriga qo'shiladi.

@@ -10,12 +10,13 @@ import { GapHighlighter } from './GapHighlighter'
 import { GapList } from './GapList'
 import { GapSettings } from './GapSettings'
 import { InfoTip } from './InfoTip'
+import { ImageField } from './MediaFields'
 
 /**
  * Bitta sahifa. O'qituvchi ichki belgilarni (`[!…!]`, `[?…?]`) ko'rmaydi va matnni
- * to'xtovsiz yozadi: kursorni so'zga qo'yib (yoki so'zni belgilab) bo'shliq tugmasini
- * bossa — so'z bo'shliqqa aylanadi va matn ichida rangli bo'lib qoladi. Kursor bo'shliq
- * so'ziga tushsa, uning sozlamasi ochiladi. Belgili matn `lib/gapComposer.ts` da yig'iladi.
+ * to'xtovsiz yozadi. Bo'shliq: avval tugma (1 yoki 2), keyin matndagi so'z bosiladi —
+ * so'z matn ichida rangli bo'lib qoladi. Belgilangan matn bo'lsa, tugmaning o'zi yetadi.
+ * Kursor bo'shliq so'ziga tushsa, uning sozlamasi ochiladi. Belgili matn `lib/gapComposer.ts` da.
  */
 export function GapPageEditor({ page, index, count, errors, onChange, onMove, onRemove }: {
     page: GapPageDraft
@@ -32,7 +33,7 @@ export function GapPageEditor({ page, index, count, errors, onChange, onMove, on
     const [caret, setCaret] = useState({ start: 0, end: 0 })
     // "Tayyor" bosilgan bo'shliq — kursor boshqa joyga o'tmaguncha sozlamasi yopiq turadi.
     const [closedFor, setClosedFor] = useState<number | null>(null)
-    const [needWord, setNeedWord] = useState(false)
+    const [picking, setPicking] = useState<ComposerGap['kind'] | null>(null)
     const [dropped, setDropped] = useState(0)
     const [showImage, setShowImage] = useState(!!page.imageUrl)
     const name = t('hw.pageN', { n: index + 1 })
@@ -49,20 +50,21 @@ export function GapPageEditor({ page, index, count, errors, onChange, onMove, on
         })
     }
 
-    function makeGap(kind: ComposerGap['kind']) {
-        // Kursor bo'shliq ichida bo'lsa — uning turini almashtiramiz.
-        if (current) {
-            commit(updateGap(model, current.start, { kind }))
-            setClosedFor(null)
-            return moveCaret(current.end)
-        }
-        const range = rangeAt(model.plain, caret.start, caret.end)
-        if (!range) return setNeedWord(true)
-        setNeedWord(false)
+    /** Oraliqni bo'shliq qiladi; u allaqachon bo'shliq bo'lsa — turini almashtiradi. */
+    function mark(start: number, end: number, kind: ComposerGap['kind']) {
+        setPicking(null)
         setClosedFor(null)
-        commit(addGap(model, range.start, range.end, kind))
-        // Kursor so'z oxirida qoladi — o'qituvchi yozishda davom etadi, tanlovda esa variantlar oynasi ochiq.
-        moveCaret(range.end)
+        const inside = gapAt(model, start, end)
+        if (inside) return commit(updateGap(model, inside.start, { kind }))
+        const range = rangeAt(model.plain, start, end)
+        if (range) commit(addGap(model, range.start, range.end, kind))
+    }
+
+    function pressButton(kind: ComposerGap['kind']) {
+        // So'z belgilab qo'yilgan bo'lsa — darhol; aks holda keyingi bosilgan so'z kutiladi.
+        if (caret.end > caret.start) return mark(caret.start, caret.end, kind)
+        setPicking(picking === kind ? null : kind)
+        area.current?.focus()
     }
 
     return (
@@ -76,25 +78,27 @@ export function GapPageEditor({ page, index, count, errors, onChange, onMove, on
 
             <div className="mb-2 flex flex-wrap gap-2">
                 {/* mousedown'da fokus ketmasin — kursor o'rni yo'qolmaydi. */}
-                <Button size="sm" variant="secondary" onMouseDown={(e) => e.preventDefault()} onClick={() => makeGap('TEXT')}>
+                <Button size="sm" variant={picking === 'TEXT' ? 'primary' : 'secondary'} aria-pressed={picking === 'TEXT'}
+                    onMouseDown={(e) => e.preventDefault()} onClick={() => pressButton('TEXT')}>
                     ＿ {t('hw.gap.addTyped')}
                 </Button>
-                <Button size="sm" variant="secondary" onMouseDown={(e) => e.preventDefault()} onClick={() => makeGap('CHOICE')}>
+                <Button size="sm" variant={picking === 'CHOICE' ? 'primary' : 'secondary'} aria-pressed={picking === 'CHOICE'}
+                    onMouseDown={(e) => e.preventDefault()} onClick={() => pressButton('CHOICE')}>
                     ▾ {t('hw.gap.addChoice')}
                 </Button>
                 {!showImage && <Button size="sm" variant="ghost" onClick={() => setShowImage(true)}>+ {t('hw.mc.material.imageUrl')}</Button>}
             </div>
 
             {showImage && (
-                <div className="mb-2 flex items-center gap-2">
-                    {page.imageUrl && <img src={page.imageUrl} alt="" className="size-10 rounded-md border border-border-base object-cover" />}
-                    <Input aria-label={t('hw.imageUrl')} placeholder={t('hw.imageUrl')} value={page.imageUrl}
-                        onChange={(e) => onChange({ ...page, imageUrl: e.target.value })} />
+                <div className="mb-2">
+                    <ImageField value={page.imageUrl} onChange={(imageUrl) => onChange({ ...page, imageUrl })} />
                 </div>
             )}
 
             <GapHighlighter model={model} selected={selectedGap?.start ?? null} textareaRef={area}
                 label={t('hw.gap.text', { n: index + 1 })} placeholder={t('hw.gap.placeholder')} invalid={pageErrors.length > 0}
+                picking={!!picking} onCancel={() => setPicking(null)}
+                onPick={(start, end) => picking && mark(start, end, picking)}
                 onText={(plain) => {
                     const next = remap(model, plain)
                     if (next.dropped) setDropped((n) => n + next.dropped)
@@ -102,11 +106,10 @@ export function GapPageEditor({ page, index, count, errors, onChange, onMove, on
                 }}
                 onCaret={(start, end) => {
                     setCaret({ start, end })
-                    setNeedWord(false)
                     if (gapAt(model, start, end)?.start !== closedFor) setClosedFor(null)
                 }} />
-            <p className={cn('mt-1 text-xs', needWord ? 'font-medium text-warning-fg' : 'text-fg-faint')}>
-                {needWord ? t('hw.gap.needWord') : t('hw.gap.textHint')}
+            <p className={cn('mt-1 text-xs', picking ? 'font-medium text-accent' : 'text-fg-faint')}>
+                {picking ? t('hw.gap.pickWord') : t('hw.gap.textHint')}
             </p>
             {dropped > 0 && <p role="status" className="mt-1 text-xs text-warning-fg">{t('hw.gap.dropped', { count: dropped })}</p>}
             <GapList model={model} selected={selectedGap?.start ?? null} onPick={(start) => {

@@ -1,5 +1,6 @@
 import type { StudentChoicePage, StudentGapPage, StudentVocabWord } from '@/shared/types'
 import type { ContentDraft, GapPageDraft, McPageDraft, VocabWordDraft } from './contentDraft'
+import { audioUrlFor } from './audioUrls'
 import { checkGapText } from './gapSyntax'
 
 /**
@@ -13,8 +14,8 @@ export function toChoicePage(page: McPageDraft): StudentChoicePage {
         id: page.key,
         passage: page.passage.trim() || null,
         imageUrl: page.imageUrl.trim() || null,
-        // Audio kaliti hali faylga havola emas — ko'rinishda o'ynatib bo'lmaydi.
-        audioUrl: null,
+        // Shu oynada yuklangan audio o'ynaydi; serverdan kelgan kalitning havolasi bu yerda yo'q.
+        audioUrl: audioUrlFor(page.audioKey),
         questions: page.questions.map((q) => ({ id: q.key, question: q.question, options: q.options.map((o) => o.text) })),
     }
 }

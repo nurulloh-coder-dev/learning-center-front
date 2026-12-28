@@ -2,10 +2,12 @@ import { apiFetch } from '@/shared/api'
 import type {
     AttemptDto,
     AttemptRequest,
+    AudioUploadDto,
     ContentDto,
     CourseDto,
     CreateHomeworkDto,
     HomeworkDto,
+    HomeworkImageDto,
     HomeworkUpdateDto,
     Page,
     StudentAssignmentViewDto,
@@ -63,4 +65,18 @@ export function fetchAssignmentView(token: string, assignmentId: string) {
 
 export function submitAttempt(token: string, body: AttemptRequest) {
     return apiFetch<AttemptDto>('/attempt', { method: 'POST', token, body })
+}
+
+/** Vazifa rasmi (jpg/png, ≤ 2 MB) — profil rasmiga tegmaydi. Javobdagi `imageUrl` vazifaga yoziladi. */
+export function uploadHomeworkImage(token: string, file: File) {
+    const body = new FormData()
+    body.append('file', file)
+    return apiFetch<HomeworkImageDto>('/image/homework', { method: 'POST', token, body })
+}
+
+/** Test sahifasining audiosi (mp3/m4a, ≤ 15 MB). */
+export function uploadHomeworkAudio(token: string, file: File) {
+    const body = new FormData()
+    body.append('file', file)
+    return apiFetch<AudioUploadDto>('/audio/homework', { method: 'POST', token, body })
 }

@@ -5,6 +5,7 @@ import { emptyWord, move, newKey, type ContentDraft, type VocabWordDraft } from 
 import { errorsAt } from './draftErrorText'
 import { AddRowButton, FieldError, RowControls, TextArea, Toggle } from './EditorBits'
 import type { EditorProps } from './editorProps'
+import { ImageField } from './MediaFields'
 
 type VocabDraft = Extract<ContentDraft, { type: 'VOCAB_PACK' }>
 
@@ -94,14 +95,8 @@ export function VocabEditor({ draft, errors, onChange, onActive, onAdded }: Edit
                                     <Input aria-label={t('hw.lang.en')} placeholder={t('hw.lang.en')} value={item.translationEn ?? ''}
                                         onChange={(e) => patch(item.key, 'translationEn', e.target.value)} />
                                     {draft.withImage && (
-                                        <div className="flex items-center gap-2 sm:col-span-3">
-                                            {item.imageUrl ? (
-                                                <img src={item.imageUrl} alt="" className="size-10 shrink-0 rounded-md border border-border-base object-cover" />
-                                            ) : (
-                                                <span className="size-10 shrink-0 rounded-md border border-dashed border-border-strong" />
-                                            )}
-                                            <Input aria-label={t('hw.imageUrl')} placeholder={t('hw.imageUrl')} value={item.imageUrl ?? ''}
-                                                onChange={(e) => patch(item.key, 'imageUrl', e.target.value)} />
+                                        <div className="sm:col-span-3">
+                                            <ImageField value={item.imageUrl ?? ''} onChange={(url) => patch(item.key, 'imageUrl', url)} />
                                         </div>
                                     )}
                                 </div>

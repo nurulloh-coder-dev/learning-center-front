@@ -25,6 +25,11 @@ export const student = {
     'student.infoSection': 'Ma’lumotlarim',
     'student.settingsSection': 'Sozlamalar',
     'student.settingsHint': 'Profil va parolni sozlamalar sahifasida o‘zgartirasiz.',
+    'student.homework': 'Uy vazifalari',
+    'student.homeworkEmpty': 'Hozircha uy vazifasi yo‘q',
+    'student.homeworkProgress': '{{title}} vazifasi bo‘yicha natija',
+    'student.homeworkStart': 'Boshlash',
+    'student.homeworkDone': 'Bajarildi',
 } as const
 
 export type StudentKeys = keyof typeof student

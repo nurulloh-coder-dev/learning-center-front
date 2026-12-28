@@ -22,4 +22,9 @@ export const student: Record<StudentKeys, string> = {
     'student.infoSection': 'My info',
     'student.settingsSection': 'Settings',
     'student.settingsHint': 'Change your profile and password on the settings page.',
+    'student.homework': 'Homework',
+    'student.homeworkEmpty': 'No homework yet',
+    'student.homeworkProgress': 'Progress on homework {{title}}',
+    'student.homeworkStart': 'Start',
+    'student.homeworkDone': 'Done',
 }

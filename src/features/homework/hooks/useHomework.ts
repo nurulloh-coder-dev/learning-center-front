@@ -1,0 +1,69 @@
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { queryKeys } from '@/shared/api'
+import type { ContentDto, CreateHomeworkDto, HomeworkUpdateDto } from '@/shared/types'
+import {
+    createHomework,
+    deleteContent,
+    deleteHomework,
+    fetchCourseOptions,
+    fetchHomework,
+    fetchHomeworkPage,
+    updateHomework,
+    upsertContent,
+    type HomeworkFilter,
+} from '../api/homeworkApi'
+
+export function useHomeworkList(token: string, filter: HomeworkFilter) {
+    return useQuery({
+        queryKey: queryKeys.homeworkList({ ...filter }),
+        queryFn: () => fetchHomeworkPage(token, filter),
+        placeholderData: keepPreviousData,
+    })
+}
+
+export function useHomework(token: string, id: string | undefined) {
+    return useQuery({
+        queryKey: queryKeys.homework(id ?? ''),
+        queryFn: () => fetchHomework(token, id ?? ''),
+        enabled: !!id,
+        retry: false,
+    })
+}
+
+/** Kurslar bo'limi bilan bir xil kalit va shakl (`CourseDto[]`) — kesh bo'linadi. */
+export function useCourseOptions(token: string) {
+    return useQuery({
+        queryKey: queryKeys.courses(),
+        queryFn: () => fetchCourseOptions(token),
+        staleTime: 60_000,
+    })
+}
+
+export function useHomeworkMutations(token: string) {
+    const queryClient = useQueryClient()
+    const invalidate = () => queryClient.invalidateQueries({ queryKey: ['homework'] })
+
+    const create = useMutation({
+        mutationFn: (body: CreateHomeworkDto) => createHomework(token, body),
+        onSuccess: invalidate,
+    })
+    const updateMeta = useMutation({
+        mutationFn: ({ id, body }: { id: string; body: HomeworkUpdateDto }) => updateHomework(token, id, body),
+        onSuccess: invalidate,
+    })
+    const saveContent = useMutation({
+        // `key` — qaysi karta saqlanayotganini ko'rsatish uchun; so'rovga tushmaydi.
+        mutationFn: ({ id, content }: { id: string; content: ContentDto; key?: string }) => upsertContent(token, id, content),
+        onSuccess: invalidate,
+    })
+    const removeContent = useMutation({
+        mutationFn: ({ id, contentId }: { id: string; contentId: string }) => deleteContent(token, id, contentId),
+        onSuccess: invalidate,
+    })
+    const remove = useMutation({
+        mutationFn: (id: string) => deleteHomework(token, id),
+        onSuccess: invalidate,
+    })
+
+    return { create, updateMeta, saveContent, removeContent, remove }
+}

@@ -102,4 +102,11 @@ export const queryKeys = {
     images: (params?: Record<string, unknown>) => ['images', params] as const,
 
     adminCount: () => ['user', 'adminCount'] as const,
+
+    /** Uy vazifalari. `['homework']` prefiksi — saqlangach ro'yxat ham, ochiq vazifa ham yangilanadi. */
+    homeworkList: (params: Record<string, unknown>) => ['homework', 'list', params] as const,
+    homework: (id: string) => ['homework', 'detail', id] as const,
+    /** `assignment` prefiksi — topshirgach ro'yxatdagi foiz ham, ochiq vazifa ham yangilanadi. */
+    myAssignments: () => ['assignment', 'mine'] as const,
+    assignmentView: (id: string) => ['assignment', 'view', id] as const,
 } as const

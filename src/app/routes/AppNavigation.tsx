@@ -4,6 +4,7 @@ import { useSession } from '@/app/providers/useAuth'
 import { useT } from '@/shared/i18n'
 import {
     AppNavContext,
+    BookOpenIcon,
     CalendarIcon,
     DashboardIcon,
     FolderIcon,
@@ -45,6 +46,13 @@ export function AppNavigation({ children }: { children: ReactNode }) {
         // Guruh, dars, o'quvchi va o'qituvchi qo'shish — administrator panelida (`extraPanels`).
         if (role === 'SUPER_ADMIN') items.push(link('admin', '/admin', t('nav.academics'), <FolderIcon />))
         if (role === 'TEACHER') items.push(link('attendance', '/attendance', t('nav.attendance'), <CalendarIcon />))
+        if (role === 'TEACHER' || role === 'ADMINISTRATOR' || role === 'SUPER_ADMIN') {
+            // Tahrirlagich ichida ham menyuda "Uy vazifalari" belgilangan tursin.
+            items.push({
+                ...link('homework', '/homework', t('hw.title'), <BookOpenIcon />),
+                active: pathname === '/homework' || pathname.startsWith('/homework/'),
+            })
+        }
         if (role === 'ADMINISTRATOR' || role === 'SUPER_ADMIN') {
             // Kurs ichidagi sahifada ham menyuda "Kurslar" belgilangan tursin.
             items.push({

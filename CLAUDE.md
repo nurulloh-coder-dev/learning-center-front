@@ -185,7 +185,7 @@ src/
                               LocaleProvider (+ *-context.ts, use*.ts)
     routes/                   AppRoutes, RoleDashboard, NotFoundPage
   features/<bo'lim>/          auth admin teacher attendance payments import
-                              settings student super-admin courses
+                              settings student super-admin courses homework
     api/                      endpoint chaqiruvlari; React'ni bilmaydi
     hooks/                    useQuery/useMutation va holat mantiqi
     components/               shu bo'limga xos komponentlar
@@ -226,7 +226,7 @@ Bitta domen: `/` — landing (`landing/`), qolgani ilova; ajratishni
 Ilova: `/login` · rol paneli `/admin`, `/teacher`, `/student`,
 `/super-admin`, `/developer` (`src/app/routes/roleHome.ts`; `/` → shunga
 yo'naltiradi) · `/attendance` · `/payments` · `/courses`, `/courses/:id` ([docs/courses.md](docs/courses.md); eski `/group-levels` → `/courses`) · `/leads` ·
-`/settings` · `/import/students`, `/import/teachers` ([docs/import.md](docs/import.md))
+`/settings` · `/homework`, `/homework/new`, `/homework/:id`, `/homework/do/:assignmentId` ([docs/homework.md](docs/homework.md)) · `/import/students`, `/import/teachers` ([docs/import.md](docs/import.md))
 (`src/app/routes/AppRoutes.tsx`). **Yangi yo'l qo'shilsa —
 `Caddyfile` dagi `@app` ga ham.**
 `/f/:key` — ochiq lid formasi, tizimga kirmasdan ([docs/lead-form.md](docs/lead-form.md)).
@@ -275,4 +275,5 @@ sessiya uni qayta "kashf qiladi".
 | [docs/lead-form.md](docs/lead-form.md) | Ochiq lid formasi: qarorlar va endpointlar |
 | [docs/import.md](docs/import.md) | Excel/CSV import: oqim, moslash qoidalari, backend cheklovlari |
 | [docs/courses.md](docs/courses.md) | Kurslar va darajalar: ekranlar, endpointlar, qoidalar |
+| [docs/homework.md](docs/homework.md) | Uy vazifalari: tahrirlagich, bajarish, endpointlar, backendda yetishmaganlar |
 | [docs/SESSIYA-DAVOMI.md](docs/SESSIYA-DAVOMI.md) | Agent sessiyasi: ish tartibi, ochiq ishlar, tariflar — yangi sessiya shundan boshlaydi |

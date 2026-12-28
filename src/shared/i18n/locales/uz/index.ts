@@ -10,6 +10,7 @@ import { student } from './student'
 import { leads } from './leads'
 import { developer } from './developer'
 import { importSection } from './import'
+import { homework } from './homework'
 
 /**
  * O'zbekcha lug'at — kalitlarning HAQIQAT MANBAI.
@@ -32,6 +33,7 @@ export const uz = {
     ...leads,
     ...developer,
     ...importSection,
+    ...homework,
 }
 
 export type TranslationKey = keyof typeof uz

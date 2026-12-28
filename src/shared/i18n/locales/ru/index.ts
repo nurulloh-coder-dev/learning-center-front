@@ -11,6 +11,7 @@ import { student } from './student'
 import { leads } from './leads'
 import { developer } from './developer'
 import { importSection } from './import'
+import { homework } from './homework'
 
 /**
  * Ruscha.
@@ -36,4 +37,5 @@ export const ru: Translations = {
     ...leads,
     ...developer,
     ...importSection,
+    ...homework,
 }

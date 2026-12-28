@@ -1,5 +1,5 @@
 import { apiFetch } from '@/shared/api'
-import type { GroupDto, MyAttendanceDto, StudentDto } from '@/shared/types'
+import type { GroupDto, MyAttendanceDto, StudentAssignmentItemDto, StudentDto } from '@/shared/types'
 
 const GROUP_ENDPOINT = '/group'
 const ATTENDANCE_ENDPOINT = '/attendance'
@@ -41,4 +41,9 @@ export async function fetchMyAttendance(
             params: { previousMonths },
         })) ?? []
     )
+}
+
+/** O'quvchining uy vazifalari, eng yangisi birinchi, foizi bilan. */
+export async function fetchMyAssignments(token: string): Promise<StudentAssignmentItemDto[]> {
+    return (await apiFetch<StudentAssignmentItemDto[]>(`${STUDENT_ENDPOINT}/assignments`, { token })) ?? []
 }

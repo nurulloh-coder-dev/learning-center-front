@@ -5,6 +5,9 @@ import { LoginPage } from '@/features/auth/pages/LoginPage'
 import { AttendancePage } from '@/features/attendance/pages/AttendancePage'
 import { CourseDetailPage } from '@/features/courses/pages/CourseDetailPage'
 import { CoursesPage } from '@/features/courses/pages/CoursesPage'
+import { HomeworkDoPage } from '@/features/homework/pages/HomeworkDoPage'
+import { HomeworkEditorPage } from '@/features/homework/pages/HomeworkEditorPage'
+import { HomeworkListPage } from '@/features/homework/pages/HomeworkListPage'
 import { ImportPage } from '@/features/import/pages/ImportPage'
 import { LeadReminder } from '@/features/leads/components/LeadReminder'
 import { LeadsPage } from '@/features/leads/pages/LeadsPage'
@@ -84,6 +87,24 @@ export function AppRoutes() {
                     element={
                         <RequireRole roles={['ADMINISTRATOR', 'SUPER_ADMIN']}>
                             <CourseDetailPage />
+                        </RequireRole>
+                    }
+                />
+                {/* Uy vazifalari: o'qituvchi tuzadi (backend ham shu uch rolga ochiq), o'quvchi bajaradi. */}
+                {['/homework', '/homework/new', '/homework/:homeworkId'].map((path) => (
+                    <Route key={path} path={path}
+                        element={
+                            <RequireRole roles={['ADMINISTRATOR', 'SUPER_ADMIN', 'TEACHER']}>
+                                {path === '/homework' ? <HomeworkListPage /> : <HomeworkEditorPage />}
+                            </RequireRole>
+                        }
+                    />
+                ))}
+                <Route
+                    path="/homework/do/:assignmentId"
+                    element={
+                        <RequireRole roles={['STUDENT']}>
+                            <HomeworkDoPage />
                         </RequireRole>
                     }
                 />

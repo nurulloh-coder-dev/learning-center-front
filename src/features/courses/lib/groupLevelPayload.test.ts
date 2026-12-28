@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { toCreateGroupLevelPayload, toUpdateGroupLevelPayload } from './groupLevelPayload'
 
 describe('group level payloads', () => {
-    it('creates DTO without id and with numeric fields coerced', () => {
+    it('creates DTO with the course id, without id, and with numeric fields coerced', () => {
         expect(
             toCreateGroupLevelPayload({
                 name: 'B1',
@@ -10,8 +10,9 @@ describe('group level payloads', () => {
                 orderNumber: '2',
                 durationInMonths: '4',
                 monthlyFee: '450000',
-            })
+            }, 'course-en')
         ).toEqual({
+            courseId: 'course-en',
             name: 'B1',
             lessonCount: 20,
             orderNumber: 2,
@@ -28,7 +29,7 @@ describe('group level payloads', () => {
                 orderNumber: '2',
                 durationInMonths: '4',
                 monthlyFee: '',
-            }).monthlyFee
+            }, 'course-en').monthlyFee
         ).toBe(0)
     })
 

@@ -76,7 +76,7 @@ panel va kontent; telefonda menyu gamburger tugmasi bilan yon tomondan chiqadi.
   `useDeveloperNav`). Ular menyuning tepasida. Bo'limlar **faqat** shu
   menyuda turadi — sarlavha ostida tasma yoki tab qatori qo'shilmaydi
   (telefonda ham drawer yetarli; bir ro'yxat ikki joyda chalkashtiradi).
-- **Umumiy havolalar** (Bosh sahifa, Darajalar, Lidlar, To'lovlar, Davomat,
+- **Umumiy havolalar** (Bosh sahifa, Kurslar, Lidlar, To'lovlar, Davomat,
   Sozlamalar) — `app/routes/AppNavigation.tsx`, rol va ruxsatga qarab,
   `AppNavContext` orqali. `shared` `app` dan import qilmaydi — shuning uchun
   context. Faqat `AppRoutes` ruxsat bergan marshrutlar qo'shiladi.

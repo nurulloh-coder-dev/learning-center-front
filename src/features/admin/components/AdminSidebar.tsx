@@ -7,7 +7,7 @@ const NAV_ICON: Record<string, ReactNode> = {
     teachers: <TeacherIcon />,
     groups: <FolderIcon />,
     lessons: <BookOpenIcon />,
-    'group-levels': <LayersIcon />,
+    courses: <LayersIcon />,
     leads: <TargetIcon />,
     payments: <WalletIcon />,
 }

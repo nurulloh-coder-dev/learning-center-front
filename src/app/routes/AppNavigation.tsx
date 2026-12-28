@@ -46,7 +46,11 @@ export function AppNavigation({ children }: { children: ReactNode }) {
         if (role === 'SUPER_ADMIN') items.push(link('admin', '/admin', t('nav.academics'), <FolderIcon />))
         if (role === 'TEACHER') items.push(link('attendance', '/attendance', t('nav.attendance'), <CalendarIcon />))
         if (role === 'ADMINISTRATOR' || role === 'SUPER_ADMIN') {
-            items.push(link('group-levels', '/group-levels', t('groupLevel.title'), <LayersIcon />))
+            // Kurs ichidagi sahifada ham menyuda "Kurslar" belgilangan tursin.
+            items.push({
+                ...link('courses', '/courses', t('course.title'), <LayersIcon />),
+                active: pathname === '/courses' || pathname.startsWith('/courses/'),
+            })
             if (can('LEAD_MANAGEMENT')) items.push(link('leads', '/leads', t('lead.title'), <TargetIcon />))
             if (can('INVOICE_MANAGEMENT')) items.push(link('payments', '/payments', t('invoice.title'), <WalletIcon />))
         }

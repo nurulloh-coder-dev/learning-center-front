@@ -117,7 +117,7 @@ qarab ajratadi:
 | Yo'l | Nima |
 | --- | --- |
 | `/`, landing sahifalari | landing (`/srv/site`) |
-| `/login`, `/admin`, `/teacher`, `/student`, `/super-admin`, `/developer`, `/attendance`, `/payments`, `/group-levels`, `/leads`, `/settings`, `/f/<kalit>` | ilova (`/srv/app`) |
+| `/login`, `/admin`, `/teacher`, `/student`, `/super-admin`, `/developer`, `/attendance`, `/payments`, `/group-levels`, `/courses`, `/leads`, `/settings`, `/f/<kalit>` | ilova (`/srv/app`) |
 | `/api/*` | backend |
 
 Ikkinchi (landing) xizmat **ochilmaydi**. Ilovaga yangi yo'l qo'shilsa —

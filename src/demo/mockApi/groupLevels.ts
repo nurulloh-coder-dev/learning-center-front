@@ -1,23 +1,61 @@
 import type { GroupLevelDto } from '@/shared/types'
 import { db, json, nextId, noContent } from './state'
 
+/** Kurs kartasi: kurs va uning darajalari nomlari, tartib bilan (backend `CourseDto`). */
+function courseDto(course: { id: string; name: string }) {
+    const levels = db.groupLevels
+        .filter((gl) => gl.courseId === course.id)
+        .sort((a, b) => a.orderNumber - b.orderNumber)
+        .map((gl) => ({ id: gl.id, name: gl.name }))
+    return { ...course, levels }
+}
+
 export function handleGroupLevels(
     path: string,
     method: string,
+    url: URL,
     body: Record<string, unknown>
 ): Response | null {
+    if (path === '/course' && method === 'GET') {
+        return json({ content: db.courses.map(courseDto), totalPages: 1, totalElements: db.courses.length })
+    }
+    if (path === '/course' && method === 'POST') {
+        const course = { id: nextId('crs'), name: String(body.name ?? '').trim() }
+        db.courses = [...db.courses, course]
+        return json(courseDto(course))
+    }
+    if (path.startsWith('/course/')) {
+        const id = path.slice('/course/'.length)
+        const course = db.courses.find((item) => item.id === id)
+        if (!course) return json({ message: 'Kurs topilmadi.' }, 404)
+        if (method === 'GET') return json(courseDto(course))
+        if (method === 'PUT') {
+            db.courses = db.courses.map((item) => (item.id === id ? { ...item, name: String(body.name ?? item.name) } : item))
+            return json(courseDto({ ...course, name: String(body.name ?? course.name) }))
+        }
+        if (method === 'DELETE') {
+            // Backend kabi: darajasi bor kurs o'chirilmaydi.
+            if (db.groupLevels.some((gl) => gl.courseId === id)) {
+                return json({ message: "Bu kursda hali darajalar bor. Avval ularni o'chiring." }, 409)
+            }
+            db.courses = db.courses.filter((item) => item.id !== id)
+            return noContent()
+        }
+    }
     if (path === '/group-level/names' && method === 'GET') {
         return json(db.groupLevels.map((gl) => ({ id: gl.id, name: gl.name })))
     }
     if (path === '/group-level' && method === 'GET') {
-        return json(db.groupLevels)
+        const courseId = url.searchParams.get('courseId')
+        return json(courseId ? db.groupLevels.filter((gl) => gl.courseId === courseId) : db.groupLevels)
     }
     if (path === '/group-level' && method === 'POST') {
         const level: GroupLevelDto = {
             id: nextId('lvl'),
             name: String(body.name ?? ''),
             lessonCount: Number(body.lessonCount ?? 0),
-            orderNumber: db.groupLevels.length + 1,
+            orderNumber: Number(body.orderNumber ?? db.groupLevels.length + 1),
+            courseId: String(body.courseId ?? ''),
             durationInMonths: Number(body.durationInMonths ?? 0),
             monthlyFee: Number(body.monthlyFee ?? 0),
         }

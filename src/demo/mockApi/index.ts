@@ -79,7 +79,7 @@ export function installMockApi() {
         const leadsRes = handleLeads(path, method, url, body)
         if (leadsRes) return leadsRes
 
-        const groupLevelsRes = handleGroupLevels(path, method, body)
+        const groupLevelsRes = handleGroupLevels(path, method, url, body)
         if (groupLevelsRes) return groupLevelsRes
 
         const analyticsRes = handleAnalytics(path, method)

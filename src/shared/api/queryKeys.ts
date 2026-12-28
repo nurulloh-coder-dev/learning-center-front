@@ -35,7 +35,11 @@ export const queryKeys = {
         ['teacher', 'options', 'free', dayType, startTime, endTime] as const,
     groupOptions: () => ['group', 'options'] as const,
     branchOptions: () => ['branch', 'options'] as const,
-    groupLevels: () => ['group-level', 'list'] as const,
+    /** Argumentsiz — barcha darajalar ro'yxatlari (invalidatsiya uchun prefiks). */
+    groupLevels: (courseId?: string) =>
+        courseId ? (['group-level', 'list', courseId] as const) : (['group-level', 'list'] as const),
+    courses: () => ['course', 'list'] as const,
+    course: (id: string) => ['course', 'detail', id] as const,
     groupLevelNameOptions: () => ['group-level', 'name-options'] as const,
     /**
      * Lid formasidagi kurs tanlagichi — `groupLevelNameOptions` bilan BIR XIL

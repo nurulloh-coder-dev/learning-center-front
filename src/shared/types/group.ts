@@ -42,6 +42,8 @@ export interface GroupLevelDto {
      */
     monthlyFee?: number
     MonthlyFee?: number
+    /** Daraja qaysi kursga tegishli. Kurslardan oldin yaratilgan eski darajalarda `null`. */
+    courseId?: string | null
 }
 
 export interface GroupDto {

@@ -76,7 +76,7 @@ describe('OnboardingSteps', () => {
         )
 
         await user.click(screen.getByText(/daraja \(kurs\) qo‘shish/i))
-        expect(mockNavigate).toHaveBeenCalledWith('/group-levels')
+        expect(mockNavigate).toHaveBeenCalledWith('/courses')
 
         await user.click(screen.getByText(/o‘qituvchi qo‘shish/i))
         expect(onTabChange).toHaveBeenCalledWith('teachers')

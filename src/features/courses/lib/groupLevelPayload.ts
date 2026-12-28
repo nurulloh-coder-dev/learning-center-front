@@ -8,6 +8,8 @@ export interface GroupLevelFormInput {
 }
 
 export interface GroupLevelCreatePayload {
+    /** Daraja har doim biror kursga tegishli — backend busiz 400 qaytaradi. */
+    courseId: string
     name: string
     lessonCount: number
     orderNumber: number
@@ -31,8 +33,9 @@ function parsePositiveNumber(raw: string): number {
     return Number.isFinite(value) ? value : 0
 }
 
-export function toCreateGroupLevelPayload(values: GroupLevelFormInput): GroupLevelCreatePayload {
+export function toCreateGroupLevelPayload(values: GroupLevelFormInput, courseId: string): GroupLevelCreatePayload {
     return {
+        courseId,
         name: values.name.trim(),
         lessonCount: parsePositiveNumber(values.lessonCount),
         orderNumber: parsePositiveNumber(values.orderNumber),

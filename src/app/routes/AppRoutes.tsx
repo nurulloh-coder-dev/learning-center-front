@@ -3,7 +3,8 @@ import { useAuth } from '@/app/providers/useAuth'
 import { AdminDashboardPage } from '@/features/admin/pages/AdminDashboardPage'
 import { LoginPage } from '@/features/auth/pages/LoginPage'
 import { AttendancePage } from '@/features/attendance/pages/AttendancePage'
-import { GroupLevelsPage } from '@/features/group-levels/pages/GroupLevelsPage'
+import { CourseDetailPage } from '@/features/courses/pages/CourseDetailPage'
+import { CoursesPage } from '@/features/courses/pages/CoursesPage'
 import { ImportPage } from '@/features/import/pages/ImportPage'
 import { LeadReminder } from '@/features/leads/components/LeadReminder'
 import { LeadsPage } from '@/features/leads/pages/LeadsPage'
@@ -71,13 +72,23 @@ export function AppRoutes() {
                     }
                 />
                 <Route
-                    path="/group-levels"
+                    path="/courses"
                     element={
                         <RequireRole roles={['ADMINISTRATOR', 'SUPER_ADMIN']}>
-                            <GroupLevelsPage />
+                            <CoursesPage />
                         </RequireRole>
                     }
                 />
+                <Route
+                    path="/courses/:courseId"
+                    element={
+                        <RequireRole roles={['ADMINISTRATOR', 'SUPER_ADMIN']}>
+                            <CourseDetailPage />
+                        </RequireRole>
+                    }
+                />
+                {/* Darajalar endi kurs ichida — eski havola va xatchoplar kurslarga olib boradi. */}
+                <Route path="/group-levels" element={<Navigate to="/courses" replace />} />
                 <Route
                     path="/leads"
                     element={

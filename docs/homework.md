@@ -19,18 +19,31 @@ ro'yxatida `HOMEWORK_MANAGEMENT` bor odamga, **roli qanday bo'lishidan qat'i naz
 berish va olish — backendda (`Permission` enum'i, `UserOrganization.permissions`);
 super-admin formasidagi ruxsat belgilari ro'yxatiga u ataylab qo'shilmagan.
 Tekshiruv: `canManageHomework` (`src/app/routes/routeAccess.ts`),
-`RequireHomeworkManagement`. Bu ham HIMOYA EMAS — backenddagi `HomeworkController`
-hozir rol bo'yicha ochiq (`SUPER_ADMIN`, `ADMINISTRATOR`, `TEACHER`); uni
-`hasAuthority('HOMEWORK_MANAGEMENT')` ga o'tkazish kerak.
+`RequireHomeworkManagement`. Bu qulaylik; himoya backendda —
+`HomeworkController` `hasAuthority('HOMEWORK_MANAGEMENT')` bilan yopilgan.
 
 ## Ekranlar
 
 | Yo'l | Kim | Nima |
 | --- | --- | --- |
-| `/homework` | `HOMEWORK_MANAGEMENT` ruxsati borlar | **Vazifalar ombori**: kurs, daraja, nom bo'yicha filtr |
+| `/homework` | `HOMEWORK_MANAGEMENT` ruxsati borlar | **Vazifalar ombori**: kurs → daraja → vazifalar (pastda) |
 | `/homework/new` | ↑ | Yangi vazifa — hammasi bitta `POST` bilan yaratiladi |
 | `/homework/:id` | ↑ | Tahrirlash — nom va har bo'lim **alohida** saqlanadi |
 | `/homework/do/:assignmentId` | o'quvchi | Bajarish; kirish — dashboarddagi "Uy vazifalari" kartasi |
+
+### Ombor: kurs → daraja → vazifalar
+
+- Ochiluvchi ro'yxat (dropdown) yo'q. Avval **kurs kartalari** nuqtali "kanvasda" (Railway'dagidek):
+  bitta bo'lsa o'rtada, ko'p bo'lsa yonma-yon tiziladi va qatorga o'tadi. Keyin shu kursning
+  **daraja kartalari** — har birida vazifa soni. Keyin **ro'yxat** va nom bo'yicha qidiruv.
+- **Bitta kurs yoki bitta daraja bo'lsa — o'sha qadam ko'rsatilmaydi.**
+- Tanlov manzilda: `/homework?course=…&level=…` — "Orqaga" va tahrirlagichdagi qaytish
+  havolasi shu darajaga qaytaradi. "Yangi vazifa" shu kurs va darajani oldindan to'ldiradi.
+- Kursning hamma vazifasi **bitta so'rov** bilan olinadi (`GET /homework?courseId=…&size=200`);
+  daraja sonlari va ro'yxat shundan hisoblanadi. Bitta kursda 200 dan ortiq vazifa bo'lsa,
+  ortig'i ko'rinmaydi — shunda backendga daraja bo'yicha son beradigan endpoint kerak bo'ladi.
+- Mantiq: `useHomeworkStorage`; ko'rinish: `ChoiceCanvas`, `StorageChoices`, `StoragePath`,
+  `StorageList`; manzil: `lib/storagePath.ts`.
 
 ### O'qituvchi tahrirlagichi
 

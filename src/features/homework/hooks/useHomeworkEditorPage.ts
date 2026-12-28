@@ -1,4 +1,5 @@
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
+import { storagePath } from '../lib/storagePath'
 import { toDto } from '../lib/contentDraft'
 import { useCourseOptions, useHomework, useHomeworkMutations } from './useHomework'
 import { useHomeworkEditor } from './useHomeworkEditor'
@@ -10,10 +11,12 @@ import { useHomeworkEditor } from './useHomeworkEditor'
  */
 export function useHomeworkEditorPage(token: string, id: string | undefined) {
     const navigate = useNavigate()
+    const [params] = useSearchParams()
     const homework = useHomework(token, id)
     const courses = useCourseOptions(token)
     const mutations = useHomeworkMutations(token)
-    const editor = useHomeworkEditor(homework.data ?? null)
+    // Ombordan "Yangi vazifa" bosilgan bo'lsa, tanlangan kurs va daraja oldindan to'ladi.
+    const editor = useHomeworkEditor(homework.data ?? null, { courseId: params.get('course') ?? '', levelId: params.get('level') ?? '' })
     const isNew = !id
 
     const metaComplete = !!(editor.meta.title.trim() && editor.meta.courseId && editor.meta.levelId)
@@ -54,7 +57,7 @@ export function useHomeworkEditorPage(token: string, id: string | undefined) {
 
     function deleteHomework() {
         if (!id) return
-        mutations.remove.mutate(id, { onSuccess: () => navigate('/homework', { replace: true }) })
+        mutations.remove.mutate(id, { onSuccess: () => navigate(storagePath(editor.meta.courseId, editor.meta.levelId), { replace: true }) })
     }
 
     const error =
@@ -63,6 +66,8 @@ export function useHomeworkEditorPage(token: string, id: string | undefined) {
 
     return {
         isNew,
+        /** Qaytish — shu vazifaning kurs va darajasiga. */
+        backPath: storagePath(editor.meta.courseId, editor.meta.levelId),
         homework,
         courses: courses.data ?? [],
         editor,

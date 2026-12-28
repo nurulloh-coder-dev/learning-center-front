@@ -24,9 +24,9 @@ const cardOf = (draft: ContentDraft, isSaved: boolean): CardState => ({ draft, s
  * qoralamaga aylantiriladi, bo'lim saqlangach esa o'sha bo'lim javobdan qayta olinadi
  * (boshqa kartalardagi saqlanmagan yozuvlar yo'qolmasin).
  */
-export function useHomeworkEditor(initial: HomeworkDto | null) {
+export function useHomeworkEditor(initial: HomeworkDto | null, defaults?: { courseId: string; levelId: string }) {
     const [loadedId, setLoadedId] = useState<string | null>(null)
-    const [meta, setMeta] = useState<HomeworkMeta>({ title: '', courseId: '', levelId: '' })
+    const [meta, setMeta] = useState<HomeworkMeta>(() => ({ title: '', courseId: defaults?.courseId ?? '', levelId: defaults?.levelId ?? '' }))
     const [savedMeta, setSavedMeta] = useState<string>('')
     const [cards, setCards] = useState<CardState[]>([])
     const [openKey, setOpenKey] = useState<string | null>(null)

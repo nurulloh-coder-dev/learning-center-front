@@ -27,7 +27,7 @@ export function HomeworkEditorPage() {
     return (
         <AppShell subtitle={t('hw.title')} onSignOut={signOut} token={session.token} theme={theme} toggleTheme={toggleTheme}>
             <div className="mx-auto max-w-4xl pb-24">
-                <button type="button" onClick={() => navigate('/homework')}
+                <button type="button" onClick={() => navigate(page.backPath)}
                     className="mb-3 inline-flex items-center gap-1.5 text-sm font-medium text-fg-muted hover:text-fg">
                     <BackIcon /> {t('hw.title')}
                 </button>

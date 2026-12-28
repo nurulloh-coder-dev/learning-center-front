@@ -3,13 +3,15 @@ import { useSession } from '@/app/providers/useAuth'
 import { errorMessage } from '@/shared/api'
 import { useT } from '@/shared/i18n'
 import { cn, formatHeader, normalizePhone } from '@/shared/lib'
-import { Button, ErrorBox, Field, Input, Modal, type SelectOption } from '@/shared/ui'
+import { ErrorBox, Field, Input, Modal, type SelectOption } from '@/shared/ui'
 import { useEntityDraft } from '../hooks/useEntityDraft'
 import { useFormFieldOptions } from '../hooks/useFormFieldOptions'
 import { usePhoneLookup } from '../hooks/usePhoneLookup'
+import { missingRequiredFields } from '../lib/requiredFields'
 import { CheckboxGroup } from './CheckboxGroup'
-import { FormFieldControl } from './FormFieldControl'
-import { GroupRoomConflicts, TeacherPickerHint } from './GroupFormHints'
+import { FormActions } from './FormActions'
+import { FieldLabel, FormFieldControl } from './FormFieldControl'
+import { GroupFieldHints } from './GroupFormHints'
 import { NoFieldsModal } from './NoFieldsModal'
 import { PhoneLookupHints } from './PhoneLookupHints'
 import type { EntityFormConfig, FormField, FormValues, ModalMode } from '../types'
@@ -96,6 +98,9 @@ export function EntityFormModal({
         branchOptions,
     })
     const wide = formConfig?.wide === true
+    // Filial umuman bo'lmasa tanlagich yashiriladi (tanlashga narsa yo'q).
+    const visibleFields = fields.filter((field) => field.optionsSource !== 'branches' || branchOptions.length > 0)
+    const missing = missingRequiredFields(visibleFields, values, soleBranchId ? { branchId: soleBranchId } : {})
 
     function setValue(key: string, value: unknown) {
         if (key === 'phone') resetDecision()
@@ -110,6 +115,8 @@ export function EntityFormModal({
 
     function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault()
+        // Enter bilan ham yuborib bo'lmasin — tugma yopiq bo'lsa so'rov ham yo'q.
+        if (missing.length > 0) return
         draft.discard()
         // Bo'shliqlar faqat ko'rinish uchun edi: serverga tozalangan
         // ko'rinishda ketmasa, "+998 90 …" va "+99890…" ikki xil raqam
@@ -142,11 +149,7 @@ export function EntityFormModal({
             >
                 <div className={wide ? 'grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3' : 'flex flex-col gap-3.5'}>
                     {formConfig
-                        ? fields
-                              // Filial umuman bo'lmasa tanlagich yashiriladi (tanlashga
-                              // narsa yo'q); bitta bo'lsa — qulflangan holda ko'rinadi.
-                              .filter((field) => field.optionsSource !== 'branches' || branchOptions.length > 0)
-                              .map((field) => (
+                        ? visibleFields.map((field) => (
                               <div key={field.key} className="flex flex-col gap-1.5">
                                   {field.type === 'multiselect' ? (
                                       <CheckboxGroup
@@ -157,19 +160,14 @@ export function EntityFormModal({
                                           emptyText={t('field.noCourses')}
                                       />
                                   ) : (
-                                      <Field label={t(field.labelKey)}>
+                                      <Field label={<FieldLabel field={field} />}>
                                           {renderControl(field)}
                                       </Field>
                                   )}
-                                  {field.optionsSource === 'freeTeachers' && <TeacherPickerHint state={teacherState} />}
-                                  {field.key === 'room' && (
-                                      <GroupRoomConflicts
-                                          mode={mode}
-                                          values={values}
-                                          initialValues={initialValues}
-                                          soleBranchId={soleBranchId}
-                                      />
-                                  )}
+                                  <GroupFieldHints
+                                      field={field}
+                                      {...{ mode, values, initialValues, soleBranchId, teacherState }}
+                                  />
                                   {field.key === 'phone' && (
                                       <PhoneLookupHints
                                           isLookup={isLookup}
@@ -197,12 +195,12 @@ export function EntityFormModal({
 
                 {error != null && <ErrorBox>{errorMessage(error)}</ErrorBox>}
 
-                <div className={cn('flex justify-end gap-2.5', wide ? 'mt-auto pt-2' : 'mt-1')}>
-                    <Button onClick={cancel}>{t('common.cancel')}</Button>
-                    <Button type="submit" variant="primary" disabled={isSaving}>
-                        {isSaving ? t('common.saving') : t('common.save')}
-                    </Button>
-                </div>
+                <FormActions
+                    wide={wide}
+                    isSaving={isSaving}
+                    missingLabels={missing.map((field) => t(field.labelKey))}
+                    onCancel={cancel}
+                />
             </form>
         </Modal>
     )
@@ -226,6 +224,10 @@ export function EntityFormModal({
                 options={options}
                 lockedValue={lockedValue}
                 disabled={lookupLocked || teacherLocked}
+                // Ro'yxat bo'sh bo'lsa "Tanlang" chalg'itadi — sababini darhol aytamiz.
+                placeholder={
+                    field.optionsSource === 'freeTeachers' && teacherState === 'empty' ? t('group.teacherNone') : undefined
+                }
                 onChange={(next) => setValue(field.key, next)}
             />
         )

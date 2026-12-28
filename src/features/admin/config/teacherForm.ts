@@ -10,12 +10,12 @@ export const TEACHER_FORM: EntityFormConfig = {
     lookupByPhone: true,
     fields: (mode) => {
         const base: FormField[] = [
-            { key: 'fullName', labelKey: 'field.fullName', type: 'text' },
-            { key: 'phone', labelKey: 'field.phone', type: 'tel' },
+            { key: 'fullName', labelKey: 'field.fullName', type: 'text', required: true },
+            { key: 'phone', labelKey: 'field.phone', type: 'tel', required: true },
             { key: 'birthDate', labelKey: 'field.birthDate', type: 'date' },
         ]
         if (mode === 'create') {
-            base.push({ key: 'branchId', labelKey: 'field.branch', type: 'select', optionsSource: 'branches' })
+            base.push({ key: 'branchId', labelKey: 'field.branch', type: 'select', optionsSource: 'branches', required: true })
         }
         // Guruh yaratishda o'qituvchilar shu kurslar bo'yicha saralanadi.
         base.push({ key: 'courseIds', labelKey: 'field.courses', type: 'multiselect', optionsSource: 'courses' })

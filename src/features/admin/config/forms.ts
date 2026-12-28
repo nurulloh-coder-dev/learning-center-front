@@ -40,13 +40,13 @@ export const FORM_CONFIGS: Partial<Record<EntityKey, EntityFormConfig>> = {
         // umuman yo'q, backend uni tahrirlashda almashtirishga ruxsat bermaydi.
         fields: (mode) => {
             const base: FormField[] = [
-                { key: 'fullName', labelKey: 'field.fullName', type: 'text' },
-                { key: 'phone', labelKey: 'field.phone', type: 'tel' },
+                { key: 'fullName', labelKey: 'field.fullName', type: 'text', required: true },
+                { key: 'phone', labelKey: 'field.phone', type: 'tel', required: true },
                 { key: 'birthDate', labelKey: 'field.birthDate', type: 'date' },
                 { key: 'parentPhone', labelKey: 'field.parentPhone', type: 'tel' },
             ]
             if (mode === 'create') {
-                base.push({ key: 'branchId', labelKey: 'field.branch', type: 'select', optionsSource: 'branches' })
+                base.push({ key: 'branchId', labelKey: 'field.branch', type: 'select', optionsSource: 'branches', required: true })
             }
             return base
         },
@@ -94,11 +94,11 @@ export const FORM_CONFIGS: Partial<Record<EntityKey, EntityFormConfig>> = {
         // faqat tahrirlashda `status` maydoni qo'shiladi (yaratishda backend
         // uni o'zi STARTING qilib qo'yadi).
         fields: (mode) => {
-            const base: FormField[] = [{ key: 'name', labelKey: 'field.groupName', type: 'text' }]
+            const base: FormField[] = [{ key: 'name', labelKey: 'field.groupName', type: 'text', required: true }]
             if (mode === 'create') {
                 // Backend (`a81133b`) `GroupCreateDto.branchId` ni majburiy qildi —
                 // busiz guruh yaratish 400 qaytaradi. Tahrirlashda filial o'zgarmaydi.
-                base.push({ key: 'branchId', labelKey: 'field.branch', type: 'select', optionsSource: 'branches' })
+                base.push({ key: 'branchId', labelKey: 'field.branch', type: 'select', optionsSource: 'branches', required: true })
                 // Guruh har doim birinchi darajadan boshlanmaydi (masalan, boshqa
                 // markazdan kelgan guruh). Boshlang'ich daraja faqat yaratishda
                 // tanlanadi — keyin dars oqimi uni o'zi oldinga suradi. Kurs
@@ -109,18 +109,19 @@ export const FORM_CONFIGS: Partial<Record<EntityKey, EntityFormConfig>> = {
                     type: 'select',
                     optionsSource: 'levels',
                     searchable: true,
+                    required: true,
                 })
             }
             // O'qituvchi ENG OXIRIDA: uning ro'yxati daraja (kurs), kun turi
             // va vaqtga bog'liq — bular kiritilmaguncha tanlagich yopiq turadi.
             base.push(
-                { key: 'startDate', labelKey: 'group.startDate', type: 'date' },
-                { key: 'dayType', labelKey: 'field.dayType', type: 'select', options: DAY_TYPE_OPTIONS },
-                { key: 'startTime', labelKey: 'field.startTime', type: 'time' },
-                { key: 'endTime', labelKey: 'field.endTime', type: 'time' },
-                { key: 'room', labelKey: 'field.room', type: 'text' },
+                { key: 'startDate', labelKey: 'group.startDate', type: 'date', required: true },
+                { key: 'dayType', labelKey: 'field.dayType', type: 'select', options: DAY_TYPE_OPTIONS, required: true },
+                { key: 'startTime', labelKey: 'field.startTime', type: 'time', required: true },
+                { key: 'endTime', labelKey: 'field.endTime', type: 'time', required: true },
+                { key: 'room', labelKey: 'field.room', type: 'text', required: true },
                 { key: 'maxStudents', labelKey: 'field.maxStudents', type: 'number' },
-                { key: 'teacherId', labelKey: 'field.teacher', type: 'select', optionsSource: 'freeTeachers' },
+                { key: 'teacherId', labelKey: 'field.teacher', type: 'select', optionsSource: 'freeTeachers', required: true },
             )
             if (mode === 'edit') {
                 base.push({ key: 'status', labelKey: 'field.status', type: 'select', options: STATUS_OPTIONS })
@@ -189,7 +190,7 @@ export const FORM_CONFIGS: Partial<Record<EntityKey, EntityFormConfig>> = {
             const name: FormField = { key: 'topic', labelKey: 'field.lessonName', type: 'text' }
             if (mode === 'edit') return [name]
             return [
-                { key: 'groupId', labelKey: 'field.groupName', type: 'select', optionsSource: 'groups' },
+                { key: 'groupId', labelKey: 'field.groupName', type: 'select', optionsSource: 'groups', required: true },
                 name,
             ]
         },

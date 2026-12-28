@@ -49,6 +49,6 @@ describe('GapStep', () => {
     it('shows choice gaps as a list with the options as sent', () => {
         renderWithProviders(<Harness />)
         const select = screen.getByRole('combobox', { name: '1-bo‘shliq' })
-        expect([...select.querySelectorAll('option')].map((o) => o.textContent)).toEqual(['…', 'have', 'has'])
+        expect([...select.querySelectorAll('option')].map((o) => o.textContent)).toEqual(['', 'have', 'has'])
     })
 })

@@ -159,3 +159,25 @@ export function updateGap(model: ComposerModel, start: number, patch: Partial<Co
 export function removeGap(model: ComposerModel, start: number): ComposerModel {
     return { ...model, gaps: model.gaps.filter((g) => g.start !== start) }
 }
+
+/**
+ * Bo'shliq qilinadigan oraliq: belgilangan matn (chetdagi bo'sh joysiz) yoki, belgilanmagan
+ * bo'lsa, kursor turgan so'z. Kursor so'z ichida ham, uning chetida ham bo'lishi mumkin.
+ */
+export function rangeAt(plain: string, start: number, end: number): { start: number; end: number } | null {
+    if (end > start) {
+        const chunk = plain.slice(start, end)
+        const from = start + (chunk.length - chunk.trimStart().length)
+        const to = end - (chunk.length - chunk.trimEnd().length)
+        return to > from ? { start: from, end: to } : null
+    }
+    for (const m of plain.matchAll(WORD)) {
+        if (m.index <= start && start <= m.index + m[0].length) return { start: m.index, end: m.index + m[0].length }
+    }
+    return null
+}
+
+/** Kursor (yoki belgilash) qaysi bo'shliq ichida — o'sha bo'shliqning sozlamasi ochiladi. */
+export function gapAt(model: ComposerModel, start: number, end: number): ComposerGap | undefined {
+    return model.gaps.find((g) => g.start <= start && end <= g.end)
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addGap, choiceOrder, fromMarkup, remap, segments, toMarkup } from './gapComposer'
+import { addGap, choiceOrder, fromMarkup, gapAt, rangeAt, remap, segments, toMarkup } from './gapComposer'
 
 describe('gapComposer', () => {
     it('round-trips markup through the plain-text model', () => {
@@ -40,5 +40,19 @@ describe('gapComposer', () => {
         expect(choiceOrder('went', ['go', 'gone'])).toBe(choiceOrder('went', ['go', 'gone']))
         const spots = new Set(['a', 'b', 'c', 'd', 'e', 'f'].map((w) => choiceOrder(w, ['x', 'y'])))
         expect(spots.size).toBeGreaterThan(1)
+    })
+
+    it('finds the word under the caret, or trims a selection', () => {
+        const plain = 'I was going home.'
+        expect(rangeAt(plain, 3, 3)).toEqual({ start: 2, end: 5 })
+        expect(rangeAt(plain, 5, 5)).toEqual({ start: 2, end: 5 })
+        expect(rangeAt(plain, 1, 6)).toEqual({ start: 2, end: 5 })
+        expect(rangeAt('a   b', 2, 2)).toBeNull()
+    })
+
+    it('knows which gap the caret is in', () => {
+        const model = fromMarkup('I [!was!] home')
+        expect(gapAt(model, 3, 3)?.start).toBe(2)
+        expect(gapAt(model, 7, 7)).toBeUndefined()
     })
 })

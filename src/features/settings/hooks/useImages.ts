@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { queryKeys } from '@/shared/api'
 import { deleteImage, getImages, setMainImage, uploadImage } from '../api/imagesApi'
 import type { GetImagesParams } from '../api/imagesApi'
+import { compressImage } from '@/shared/lib'
 
 /**
  * Foydalanuvchining rasmlari ro'yxatini yuklaydi.
@@ -34,7 +35,8 @@ export function useUploadImage(token?: string) {
     const invalidate = useInvalidateImagesAndMe()
 
     return useMutation({
-        mutationFn: (file: File) => uploadImage(file, token),
+        // Backend 2 MB dan katta rasmni rad etadi — telefon suratini avval kichraytiramiz.
+        mutationFn: async (file: File) => uploadImage(await compressImage(file), token),
         onSuccess: invalidate,
     })
 }

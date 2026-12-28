@@ -71,13 +71,17 @@ Tekshiruv: `canManageHomework` (`src/app/routes/routeAccess.ts`),
 - **Test:** sahifalar; har sahifada ixtiyoriy matn / rasm / audio (chip bilan qo'shiladi)
   va savollar. To'g'ri variant — radio. `answerIndex` faqat yuborishdan oldin variant
   kalitidan hisoblanadi, shuning uchun variant surilsa yoki o'chirilsa adashmaydi.
-- **Bo'shliq:** o'qituvchi ichki belgilarni (`[!…!]`, `[?…?]`) **ko'rmaydi**. "Matn" da oddiy
-  matn yozadi; "Yoziladigan bo'shliq" yoki "Tanlanadigan bo'shliq" ni bosib, matndagi
-  so'zni bosadi — u bo'shliqqa aylanadi (ko'k yoki sariq yorliq). Tanlovda to'g'ri javob —
-  o'sha so'z, yana 1–2 ta boshqa variant yoziladi (**jami ko'pi bilan 3**,
+- **Bo'shliq:** o'qituvchi ichki belgilarni (`[!…!]`, `[?…?]`) **ko'rmaydi** va matnni
+  **to'xtovsiz yozadi** — bitta maydon, rejim almashtirish yo'q. Bo'shliq qilish: kursorni
+  so'zga qo'yish (yoki so'zni belgilash) va "Yoziladigan bo'shliq" / "Tanlanadigan bo'shliq"
+  ni bosish. Bo'shliq so'zi matnning o'zida rangli fon bilan turadi (`GapHighlighter`:
+  orqada matn nusxasi, ustida shaffof `textarea` — inline `style` kerak emas). Kursor
+  bo'shliq so'ziga tushsa — sozlamasi (variantlar, olib tashlash); bo'shliq ichida boshqa
+  tugma bosilsa — turi almashadi. Matn ostida bo'shliqlar ro'yxati (bosilsa o'sha so'zga).
+  Tanlovda to'g'ri javob — o'sha so'z, yana 1–2 ta variant (**jami ko'pi bilan 3**,
   `MAX_CHOICE_OPTIONS`); to'g'risining o'rni variantlardan hisoblanadi, doim birinchi emas.
-  Yorliq bosilsa — variantlar yoki "Bo'shliqni olib tashlash". Matn keyin tahrirlansa,
-  bo'shliqlar o'z so'zida qoladi; so'zi o'chsa — bo'shliq ham (ogohlantirish chiqadi).
+  O'quvchi ro'yxatida bo'sh qator — "…" yo'q.
+  Matn tahrirlansa, bo'shliqlar o'z so'zida qoladi; so'zi o'chsa — bo'shliq ham (ogohlantirish).
   Belgili matn `lib/gapComposer.ts` da yig'iladi; xato matnlarida ham belgilar o'rniga so'z.
   "So'zlar bankini ko'rsatish" yonida (i) — nima qilishini tushuntiradi.
   "Matndan sahifalar" — `---` qatori yangi sahifa boshlaydi (backend `---` ni ko'rmaydi).
@@ -122,8 +126,12 @@ Tekshiruv: `canManageHomework` (`src/app/routes/routeAccess.ts`),
 
 ## Hali yo'q (backend)
 
-- **Rasm va audio yuklash.** `POST /image/upload` foydalanuvchining profil rasmini
-  almashtiradi — vazifa uchun yaramaydi. Hozircha rasm havolasi va audio kaliti qo'lda.
+- **Rasm va audio yuklash — frontendda hali yo'q.** Backendda endi bor:
+  `POST /image/homework` (jpg/png, **≤ 2 MB**) va `POST /audio/homework` (mp3/m4a, **≤ 15 MB**;
+  Spring'ning umumiy multipart chegarasi `MAX_FILE_SIZE` muhit o'zgaruvchisida). S3 fayllari
+  `Cache-Control: public, max-age=31536000, immutable` bilan saqlanadi. Rasm yuklashdan oldin
+  `compressImage` (`src/shared/lib`) bilan kichraytiriladi — profil rasmi (Sozlamalar) shunday
+  ishlaydi. Hozircha vazifada rasm havolasi va audio kaliti qo'lda.
 - **Kurs tili** (`courseLanguage`) — talaffuz uchun. Yo'qligida brauzer tili ishlatiladi.
 - **Muddat** (`dueAt`) — yo'q, shuning uchun "kechikkan" holati ko'rsatilmaydi.
 - **Bo'limlar tartibini o'zgartirish** — endpoint yo'q; yangi bo'lim oxiriga qo'shiladi.

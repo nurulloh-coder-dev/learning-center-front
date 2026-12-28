@@ -60,7 +60,7 @@ export function GapStep({ page, answers, onAnswer }: {
                                     <select key={pi} aria-label={label} value={value} onChange={(e) => onAnswer(key(part.index), e.target.value)}
                                         className={cn('mx-1 h-9 rounded-md border bg-surface-card px-2 text-[15px] align-middle',
                                             value ? 'border-accent text-accent-fg' : 'border-dashed border-border-strong text-fg-faint')}>
-                                        <option value="">…</option>
+                                        <option value="" />
                                         {gap.options?.map((o) => <option key={o} value={o}>{o}</option>)}
                                     </select>
                                 )

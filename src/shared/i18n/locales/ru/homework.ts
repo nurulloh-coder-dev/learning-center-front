@@ -32,6 +32,8 @@ export const homework: Record<HomeworkKeys, string> = {
     'hw.meta.title': 'Название',
     'hw.meta.course': 'Курс',
     'hw.meta.level': 'Уровень',
+    'hw.meta.place': 'Курс и уровень',
+    'hw.meta.change': 'Изменить',
     'hw.meta.pick': 'Выберите',
     'hw.meta.courseFirst': 'Сначала выберите курс',
     'hw.meta.titleHint': 'Название должно совпадать с названием урока (например, 5.5): когда в группе этого уровня откроют урок «5.5», задание выдастся этой группе само.',

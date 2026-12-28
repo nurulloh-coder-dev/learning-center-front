@@ -38,7 +38,8 @@ Tekshiruv: `canManageHomework` (`src/app/routes/routeAccess.ts`),
   **daraja kartalari** — har birida vazifa soni. Keyin **ro'yxat** va nom bo'yicha qidiruv.
 - **Bitta kurs yoki bitta daraja bo'lsa — o'sha qadam ko'rsatilmaydi.**
 - Tanlov manzilda: `/homework?course=…&level=…` — "Orqaga" va tahrirlagichdagi qaytish
-  havolasi shu darajaga qaytaradi. "Yangi vazifa" shu kurs va darajani oldindan to'ldiradi.
+  havolasi shu darajaga qaytaradi. "Yangi vazifa" shu kurs va darajani oldindan to'ldiradi —
+  tahrirlagichda ular qayta so'ralmaydi, faqat "Kurs · Daraja" yozuvi va "O'zgartirish" turadi.
 - Kursning hamma vazifasi **bitta so'rov** bilan olinadi (`GET /homework?courseId=…&size=200`);
   daraja sonlari va ro'yxat shundan hisoblanadi. Bitta kursda 200 dan ortiq vazifa bo'lsa,
   ortig'i ko'rinmaydi — shunda backendga daraja bo'yicha son beradigan endpoint kerak bo'ladi.

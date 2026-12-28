@@ -32,6 +32,8 @@ export const homework: Record<HomeworkKeys, string> = {
     'hw.meta.title': 'Title',
     'hw.meta.course': 'Course',
     'hw.meta.level': 'Level',
+    'hw.meta.place': 'Course and level',
+    'hw.meta.change': 'Change',
     'hw.meta.pick': 'Choose',
     'hw.meta.courseFirst': 'Choose a course first',
     'hw.meta.titleHint': 'Use the lesson’s title (for example 5.5): when a group of this level gets lesson “5.5”, this homework is given to that group automatically.',

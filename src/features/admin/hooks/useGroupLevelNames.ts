@@ -8,8 +8,9 @@ import type { GroupLevelNameDto } from '@/shared/types'
  * Darajalar sonini aniqlash uchun alohida `/count` endpoint'i yo'q.
  * Shuning uchun `/group-level/names` chaqirilib, massiv uzunligi tekshiriladi.
  */
-export function useGroupLevelNames(token: string) {
+export function useGroupLevelNames(token: string, enabled = true) {
     return useQuery({
+        enabled,
         queryKey: queryKeys.groupLevelNameOptions(),
         queryFn: () => apiFetch<GroupLevelNameDto[]>('/group-level/names', { token }),
     })

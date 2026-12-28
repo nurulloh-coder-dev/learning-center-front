@@ -55,6 +55,7 @@ export const admin = {
     'field.room': 'Xona',
     'field.teacher': "O'qituvchi",
     'field.branch': 'Filial',
+    'field.startLevel': 'Boshlanish darajasi',
     'field.maxStudents': "Eng ko'p o'quvchi",
     'field.days': 'Kunlar',
     'field.startTime': 'Boshlanish vaqti',

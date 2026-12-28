@@ -130,12 +130,22 @@ export const FORM_CONFIGS: Partial<Record<EntityKey, EntityFormConfig>> = {
     },
 
     groups: {
+        wide: true,
         // Create va Update bir xil ichma-ich `timeTable` shaklini oladi;
         // faqat tahrirlashda `status` maydoni qo'shiladi (yaratishda backend
         // uni o'zi STARTING qilib qo'yadi).
         fields: (mode) => {
-            const base: FormField[] = [
-                { key: 'name', labelKey: 'field.groupName', type: 'text' },
+            const base: FormField[] = [{ key: 'name', labelKey: 'field.groupName', type: 'text' }]
+            if (mode === 'create') {
+                // Backend (`a81133b`) `GroupCreateDto.branchId` ni majburiy qildi —
+                // busiz guruh yaratish 400 qaytaradi. Tahrirlashda filial o'zgarmaydi.
+                base.push({ key: 'branchId', labelKey: 'field.branch', type: 'select', optionsSource: 'branches' })
+                // Guruh har doim birinchi darajadan boshlanmaydi (masalan, boshqa
+                // markazdan kelgan guruh). Boshlang'ich daraja faqat yaratishda
+                // tanlanadi — keyin dars oqimi uni o'zi oldinga suradi.
+                base.push({ key: 'levelId', labelKey: 'field.startLevel', type: 'select', optionsSource: 'levels' })
+            }
+            base.push(
                 { key: 'room', labelKey: 'field.room', type: 'text' },
                 { key: 'startDate', labelKey: 'group.startDate', type: 'date' },
                 { key: 'dayType', labelKey: 'field.dayType', type: 'select', options: DAY_TYPE_OPTIONS },
@@ -143,12 +153,7 @@ export const FORM_CONFIGS: Partial<Record<EntityKey, EntityFormConfig>> = {
                 { key: 'endTime', labelKey: 'field.endTime', type: 'time' },
                 { key: 'teacherId', labelKey: 'field.teacher', type: 'select', optionsSource: 'freeTeachers' },
                 { key: 'maxStudents', labelKey: 'field.maxStudents', type: 'number' },
-            ]
-            if (mode === 'create') {
-                // Backend (`a81133b`) `GroupCreateDto.branchId` ni majburiy qildi —
-                // busiz guruh yaratish 400 qaytaradi. Tahrirlashda filial o'zgarmaydi.
-                base.push({ key: 'branchId', labelKey: 'field.branch', type: 'select', optionsSource: 'branches' })
-            }
+            )
             if (mode === 'edit') {
                 base.push({ key: 'status', labelKey: 'field.status', type: 'select', options: STATUS_OPTIONS })
             }
@@ -178,6 +183,8 @@ export const FORM_CONFIGS: Partial<Record<EntityKey, EntityFormConfig>> = {
                 startDate: values.startDate,
                 teacherId: values.teacherId,
                 branchId: values.branchId,
+                // Tanlanmagan bo'lsa `null` — qaysi darajadan boshlashni backend hal qiladi.
+                levelId: values.levelId || null,
                 timeTable: {
                     dayType: values.dayType,
                     startTime: values.startTime,

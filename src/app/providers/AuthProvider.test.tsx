@@ -65,3 +65,39 @@ describe('AuthProvider after signOut', () => {
         expect(fetchMock.mock.calls.some(([url]) => String(url).endsWith('/auth/refresh-token'))).toBe(false)
     })
 })
+
+function RestoringState() {
+    const { isRestoring } = useAuth()
+    return <p>{isRestoring ? 'tiklanmoqda' : 'tayyor'}</p>
+}
+
+describe('AuthProvider when the backend does not answer', () => {
+    // Railway'da o'chgan backendga so'rov osilib qolardi va kirish sahifasi
+    // o'rniga bo'sh ekran turardi.
+    it('stops waiting for the session after a few seconds', async () => {
+        vi.useFakeTimers()
+        try {
+            vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})))
+            render(
+                <QueryClientProvider client={new QueryClient()}>
+                    <AuthProvider>
+                        <RestoringState />
+                    </AuthProvider>
+                </QueryClientProvider>
+            )
+            expect(screen.getByText('tiklanmoqda')).toBeInTheDocument()
+
+            await act(async () => {
+                vi.advanceTimersByTime(5_000)
+            })
+            expect(screen.getByText('tiklanmoqda')).toBeInTheDocument()
+
+            await act(async () => {
+                vi.advanceTimersByTime(1_500)
+            })
+            expect(screen.getByText('tayyor')).toBeInTheDocument()
+        } finally {
+            vi.useRealTimers()
+        }
+    })
+})

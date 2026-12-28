@@ -18,6 +18,9 @@ import type { Session } from '@/shared/types'
  * jimgina yangilanadi va so'rov qaytariladi. Busiz foydalanuvchi 15
  * daqiqadan keyin bo'sh ekran ko'rardi.
  */
+/** Sessiyani tiklashni shuncha kutamiz, keyin kirish sahifasi ochiladi. */
+const RESTORE_TIMEOUT_MS = 6_000
+
 export function AuthProvider({ children }: { children: ReactNode }) {
     const [session, setSession] = useState<Session | null>(null)
     const [isRestoring, setIsRestoring] = useState(true)
@@ -33,6 +36,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     useEffect(() => {
         let cancelled = false
+        /*
+         * Backend ishlamay qolsa so'rov ba'zan javobsiz osilib qoladi (Railway'da
+         * o'chgan servisga so'rov kutib turadi) — ekran bo'm-bo'sh qolardi. Shuncha
+         * kutib, kirish sahifasini baribir ko'rsatamiz; javob keyin kelsa ham qabul qilinadi.
+         */
+        const giveUp = setTimeout(() => {
+            if (!cancelled) setIsRestoring(false)
+        }, RESTORE_TIMEOUT_MS)
 
         refreshSession()
             .then((response) => {
@@ -41,11 +52,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             // 401 — cookie yo'q yoki eskirgan, ya'ni kirilmagan. Bu xato emas.
             .catch(() => {})
             .finally(() => {
+                clearTimeout(giveUp)
                 if (!cancelled) setIsRestoring(false)
             })
 
         return () => {
             cancelled = true
+            clearTimeout(giveUp)
         }
     }, [])
 

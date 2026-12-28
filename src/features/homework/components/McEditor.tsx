@@ -6,13 +6,18 @@ import { emptyMcPage, emptyQuestion, move, type ContentDraft, type DraftError, t
 import { errorsAt } from './draftErrorText'
 import { AddRowButton, FieldError, RowControls, TextArea } from './EditorBits'
 import { McQuestionEditor } from './McQuestionEditor'
+import type { EditorProps } from './editorProps'
 
 type McDraft = Extract<ContentDraft, { type: 'MULTIPLE_CHOICE' }>
 type Material = 'passage' | 'imageUrl' | 'audioKey'
 const MATERIALS: Material[] = ['passage', 'imageUrl', 'audioKey']
 
-/** Test: sahifalar. Har sahifada ixtiyoriy material (matn, rasm, audio) va savollar. */
-export function McEditor({ draft, errors, onChange }: { draft: McDraft; errors: DraftError[]; onChange: (d: McDraft) => void }) {
+/**
+ * Test: sahifalar. Har sahifada ixtiyoriy material (matn, rasm, audio) va savollar.
+ * "Yangi savol" — yangi SAHIFA: o'quvchi har savolni alohida sahifada ko'radi. Bitta
+ * matnga bir nechta savol kerak bo'lsa (reading), sahifa ichidagi "Savol qo'shish".
+ */
+export function McEditor({ draft, errors, onChange, onActive, onAdded }: EditorProps<McDraft>) {
     const { t } = useT()
     const setPages = (pages: McPageDraft[]) => onChange({ ...draft, pages })
     const setPage = (page: McPageDraft) => setPages(draft.pages.map((p) => (p.key === page.key ? page : p)))
@@ -20,11 +25,17 @@ export function McEditor({ draft, errors, onChange }: { draft: McDraft; errors: 
     return (
         <div className="space-y-4">
             {draft.pages.map((page, index) => (
-                <McPageCard key={page.key} page={page} index={index} count={draft.pages.length} errors={errors}
-                    onChange={setPage} onMove={(d) => setPages(move(draft.pages, index, d))}
-                    onRemove={draft.pages.length > 1 ? () => setPages(draft.pages.filter((p) => p.key !== page.key)) : undefined} />
+                <div key={page.key} data-block={page.key} onFocusCapture={() => onActive?.(page.key)} className="scroll-mt-4">
+                    <McPageCard page={page} index={index} count={draft.pages.length} errors={errors}
+                        onChange={setPage} onMove={(d) => setPages(move(draft.pages, index, d))}
+                        onRemove={draft.pages.length > 1 ? () => setPages(draft.pages.filter((p) => p.key !== page.key)) : undefined} />
+                </div>
             ))}
-            <AddRowButton onClick={() => setPages([...draft.pages, emptyMcPage()])}>{t('hw.addPage')}</AddRowButton>
+            <AddRowButton onClick={() => {
+                const page = emptyMcPage()
+                setPages([...draft.pages, page])
+                onAdded?.(page.key)
+            }}>{t('hw.mc.addQuestionPage')}</AddRowButton>
         </div>
     )
 }
@@ -94,7 +105,7 @@ function McPageCard({ page, index, count, errors, onChange, onMove, onRemove }: 
                         onMove={(d) => setQuestions(move(page.questions, i, d))}
                         onRemove={page.questions.length > 1 ? () => setQuestions(page.questions.filter((x) => x.key !== q.key)) : undefined} />
                 ))}
-                <AddRowButton onClick={() => setQuestions([...page.questions, emptyQuestion()])}>{t('hw.mc.addQuestion')}</AddRowButton>
+                <AddRowButton onClick={() => setQuestions([...page.questions, emptyQuestion()])}>{t('hw.mc.addQuestionHere')}</AddRowButton>
                 {errorsAt(t, errors, page.key).map((text) => (
                     <FieldError key={text}>{text}</FieldError>
                 ))}

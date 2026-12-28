@@ -139,6 +139,6 @@ Batafsil qoidalar: [`docs/architecture.md`](docs/architecture.md).
 | [docs/lead-form.md](docs/lead-form.md)                 | Ochiq lid formasi (`/f/<kalit>`): qarorlar va endpointlar |
 | [docs/import.md](docs/import.md)                       | O'quvchi/o'qituvchini Excel/CSV dan import qilish |
 | [docs/courses.md](docs/courses.md)                     | Kurslar va ularning darajalari: ekranlar, endpointlar, qoidalar |
-| [docs/homework.md](docs/homework.md)                   | Uy vazifalari: o'qituvchi tahrirlagichi, o'quvchi bajarishi, endpointlar |
+| [docs/homework.md](docs/homework.md)                   | Uy vazifalari: ombor (kurs → daraja), studiya (chapda o'quvchi ko'rinishi, o'ngda to'ldirish), o'quvchi bajarishi, endpointlar |
 | [docs/ARXITEKTURA-TARIXI.md](docs/ARXITEKTURA-TARIXI.md) | Nega shunday qilingan + loyihaning hozirgi holati |
 | [CLAUDE.md](CLAUDE.md)                                 | Buzilmasligi kerak bo'lgan qoidalar               |

@@ -1,101 +1,67 @@
 import { useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
-import { useAuth, useSession } from '@/app/providers/useAuth'
-import { useTheme } from '@/app/providers/useTheme'
+import { useParams } from 'react-router-dom'
+import { useSession } from '@/app/providers/useAuth'
 import { errorMessage } from '@/shared/api'
 import { useT } from '@/shared/i18n'
-import { AppShell, BackIcon, Button, ErrorBox } from '@/shared/ui'
-import { ContentCard } from '../components/ContentCard'
-import { ContentTypePicker } from '../components/ContentTypePicker'
-import { HomeworkMetaPanel } from '../components/HomeworkMetaPanel'
+import { ErrorBox } from '@/shared/ui'
+import { SectionTabs } from '../components/studio/SectionTabs'
+import { StudioHeader } from '../components/studio/StudioHeader'
+import { StudioPreview } from '../components/studio/StudioPreview'
+import { StudioSection } from '../components/studio/StudioSection'
+import { StudioTypeChooser } from '../components/studio/StudioTypeChooser'
+import { useActiveBlock } from '../hooks/useActiveBlock'
 import { useHomeworkEditorPage } from '../hooks/useHomeworkEditorPage'
+import { blockKeys } from '../lib/previewView'
 
-/** Uy vazifasini yaratish va tahrirlash: yuqorida nomi, pastida bo'lim kartalari. */
+/**
+ * Vazifa studiyasi — butun ekran, ombordan yangi oynada (tab) ochiladi. Avval bo'lim
+ * turi tanlanadi; keyin ekran ikkiga bo'linadi: chapda o'quvchi ko'radigan sahifa,
+ * o'ngda uni to'ldirish. O'ngda qaysi savolda bo'lsangiz, chapda o'sha sahifa.
+ */
 export function HomeworkEditorPage() {
     const { t } = useT()
     const session = useSession()
-    const { signOut } = useAuth()
-    const { theme, toggleTheme } = useTheme()
-    const navigate = useNavigate()
     const { homeworkId } = useParams()
     const page = useHomeworkEditorPage(session.token, homeworkId)
     const { editor } = page
-    const [confirmDelete, setConfirmDelete] = useState(false)
-
-    const heading = page.isNew ? t('hw.new') : editor.meta.title || t('hw.title')
+    const [choosing, setChoosing] = useState(false)
+    const section = editor.cards.find((c) => c.draft.key === editor.openKey) ?? editor.cards[0]
+    const { setContainer, active, activate, reveal } = useActiveBlock(section ? blockKeys(section.draft) : [])
+    const showChooser = choosing || !section
 
     return (
-        <AppShell subtitle={t('hw.title')} onSignOut={signOut} token={session.token} theme={theme} toggleTheme={toggleTheme}>
-            <div className="mx-auto max-w-4xl pb-24">
-                <button type="button" onClick={() => navigate(page.backPath)}
-                    className="mb-3 inline-flex items-center gap-1.5 text-sm font-medium text-fg-muted hover:text-fg">
-                    <BackIcon /> {t('hw.title')}
-                </button>
-                <h1 className="mb-4 font-display text-2xl font-semibold text-fg">{heading}</h1>
+        <div className="flex h-dvh flex-col bg-surface">
+            <StudioHeader page={page} />
+            {page.error && <div className="px-4 pt-3"><ErrorBox>{errorMessage(page.error)}</ErrorBox></div>}
 
-                {page.homework.error ? (
-                    <ErrorBox>{errorMessage(page.homework.error)}</ErrorBox>
-                ) : page.homework.isLoading ? (
-                    <p className="text-sm text-fg-muted">{t('common.loading')}</p>
-                ) : (
-                    <div className="space-y-4">
-                        <HomeworkMetaPanel meta={editor.meta} courses={page.courses} onChange={editor.setMeta}
-                            footer={!page.isNew && (
-                                <div className="mt-3 flex justify-end">
-                                    <Button size="sm" variant="primary" onClick={page.saveMeta}
-                                        disabled={!editor.metaDirty || !page.metaComplete || page.isSavingMeta}>
-                                        {page.isSavingMeta ? t('common.saving') : t('common.save')}
-                                    </Button>
-                                </div>
-                            )} />
-
-                        {page.error && <ErrorBox>{errorMessage(page.error)}</ErrorBox>}
-
-                        {editor.cards.length === 0 && <p className="text-sm text-fg-muted">{t('hw.content.none')}</p>}
-                        {editor.cards.map((card, index) => (
-                            <ContentCard key={card.draft.key} draft={card.draft} index={index} isNew={card.isNew}
-                                dirty={card.dirty} errors={card.errors} open={editor.openKey === card.draft.key}
-                                canSaveAlone={!page.isNew} isSaving={page.savingKey === card.draft.key}
-                                onToggle={() => editor.setOpenKey(editor.openKey === card.draft.key ? null : card.draft.key)}
-                                onChange={(d) => editor.updateDraft(card.draft.key, d)}
-                                onSave={() => page.saveContent(card.draft.key)}
-                                onDelete={() => page.deleteContent(card.draft.key)} />
-                        ))}
-
-                        <ContentTypePicker onPick={editor.addContent} />
-
-                        {!page.isNew && (
-                            <div className="flex flex-wrap items-center justify-end gap-2 pt-4">
-                                {confirmDelete ? (
-                                    <>
-                                        <span className="text-sm text-danger-fg">{t('hw.deleteConfirm')}</span>
-                                        <Button size="sm" variant="secondary" onClick={() => setConfirmDelete(false)}>{t('common.cancel')}</Button>
-                                        <Button size="sm" variant="danger" disabled={page.isDeleting} onClick={page.deleteHomework}>{t('common.delete')}</Button>
-                                    </>
-                                ) : (
-                                    <Button size="sm" variant="ghost" onClick={() => setConfirmDelete(true)}>{t('hw.delete')}</Button>
-                                )}
+            {page.homework.error ? (
+                <div className="p-6"><ErrorBox>{errorMessage(page.homework.error)}</ErrorBox></div>
+            ) : page.homework.isLoading ? (
+                <p className="p-6 text-sm text-fg-muted">{t('common.loading')}</p>
+            ) : (
+                <>
+                    <SectionTabs cards={editor.cards} activeKey={section?.draft.key ?? null} choosing={showChooser}
+                        onSelect={(key) => { setChoosing(false); editor.setOpenKey(key) }}
+                        onAdd={() => setChoosing(true)} />
+                    {showChooser ? (
+                        <StudioTypeChooser onCancel={section ? () => setChoosing(false) : undefined}
+                            onPick={(type) => { editor.addContent(type); setChoosing(false) }} />
+                    ) : (
+                        // `key` — bo'lim almashsa o'ng tomon boshidan ochiladi.
+                        <div key={section.draft.key} className="grid min-h-0 flex-1 lg:grid-cols-2">
+                            <StudioPreview draft={section.draft} activeKey={active} onPick={reveal} />
+                            <div ref={setContainer} className="min-h-0 overflow-y-auto border-border-base lg:border-l">
+                                <StudioSection card={section} canSaveAlone={!page.isNew}
+                                    isSaving={page.savingKey === section.draft.key}
+                                    onChange={(d) => editor.updateDraft(section.draft.key, d)}
+                                    onSave={() => page.saveContent(section.draft.key)}
+                                    onDelete={() => page.deleteContent(section.draft.key)}
+                                    onActive={activate} onAdded={reveal} />
                             </div>
-                        )}
-                    </div>
-                )}
-            </div>
-
-            {page.isNew && (
-                <div className="fixed inset-x-0 bottom-0 z-20 border-t border-border-base bg-surface-card/95 px-4 py-3 backdrop-blur">
-                    <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-end gap-3">
-                        <span className="text-sm text-fg-muted">
-                            {!page.metaComplete ? t('hw.create.needMeta')
-                                : editor.cards.length === 0 ? t('hw.create.needContent')
-                                : page.errorCount > 0 ? t('hw.create.fixErrors', { count: page.errorCount })
-                                : t('hw.create.ready')}
-                        </span>
-                        <Button variant="primary" disabled={!page.canCreate || page.isCreating} onClick={page.create}>
-                            {page.isCreating ? t('common.saving') : t('hw.create.submit')}
-                        </Button>
-                    </div>
-                </div>
+                        </div>
+                    )}
+                </>
             )}
-        </AppShell>
+        </div>
     )
 }

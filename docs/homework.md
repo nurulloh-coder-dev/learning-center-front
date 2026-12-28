@@ -27,8 +27,8 @@ Tekshiruv: `canManageHomework` (`src/app/routes/routeAccess.ts`),
 | Yo'l | Kim | Nima |
 | --- | --- | --- |
 | `/homework` | `HOMEWORK_MANAGEMENT` ruxsati borlar | **Vazifalar ombori**: kurs → daraja → vazifalar (pastda) |
-| `/homework/new` | ↑ | Yangi vazifa — hammasi bitta `POST` bilan yaratiladi |
-| `/homework/:id` | ↑ | Tahrirlash — nom va har bo'lim **alohida** saqlanadi |
+| `/homework/new` | ↑ | Studiya, yangi vazifa — hammasi bitta `POST` bilan yaratiladi |
+| `/homework/:id` | ↑ | Studiya, tahrirlash — nom va har bo'lim **alohida** saqlanadi |
 | `/homework/do/:assignmentId` | o'quvchi | Bajarish; kirish — dashboarddagi "Uy vazifalari" kartasi |
 
 ### Ombor: kurs → daraja → vazifalar
@@ -38,17 +38,33 @@ Tekshiruv: `canManageHomework` (`src/app/routes/routeAccess.ts`),
   **daraja kartalari** — har birida vazifa soni. Keyin **ro'yxat** va nom bo'yicha qidiruv.
 - **Bitta kurs yoki bitta daraja bo'lsa — o'sha qadam ko'rsatilmaydi.**
 - Tanlov manzilda: `/homework?course=…&level=…` — "Orqaga" va tahrirlagichdagi qaytish
-  havolasi shu darajaga qaytaradi. "Yangi vazifa" shu kurs va darajani oldindan to'ldiradi.
+  havolasi shu darajaga qaytaradi. "Yangi vazifa" shu kurs va darajani oldindan to'ldiradi —
+  studiyada ular qayta so'ralmaydi, faqat "Kurs · Daraja" yozuvi va "O'zgartirish" turadi.
+- Vazifa (yoki "Yangi vazifa") **yangi brauzer oynasida (tab)** ochiladi (`openStudio`).
+  Studiyada saqlangan narsa ombor oynasida o'zi yangilanadi: `lib/homeworkSync.ts`
+  (`BroadcastChannel`) — ombor xabarni olib ro'yxatni qayta so'raydi.
 - Kursning hamma vazifasi **bitta so'rov** bilan olinadi (`GET /homework?courseId=…&size=200`);
   daraja sonlari va ro'yxat shundan hisoblanadi. Bitta kursda 200 dan ortiq vazifa bo'lsa,
   ortig'i ko'rinmaydi — shunda backendga daraja bo'yicha son beradigan endpoint kerak bo'ladi.
 - Mantiq: `useHomeworkStorage`; ko'rinish: `ChoiceCanvas`, `StorageChoices`, `StoragePath`,
   `StorageList`; manzil: `lib/storagePath.ts`.
 
-### O'qituvchi tahrirlagichi
+### Studiya (o'qituvchi tahrirlagichi)
 
-- Bo'lim = karta: rangli belgi (Lug'at `Aa`, Test `✓`, Bo'shliq `_ _`), soni, holati
-  ("Saqlanmagan", "O'zgartirilgan", "N ta xato"). Bosilsa ochiladi.
+- **Butun ekran**, chap menyusiz. Yuqorida: "← Ombor", nomi, kurs · daraja, saqlash.
+  Ostida bo'lim yorliqlari (rangli belgi: Lug'at `Aa`, Test `✓`, Bo'shliq `_ _`;
+  sariq nuqta — saqlanmagan, qizil — xato) va "+ Bo'lim qo'shish".
+- Avval **bo'lim turi** tanlanadi (katta uch karta). Keyin ekran **ikkiga bo'linadi**:
+  **chapda o'quvchi ko'radigan sahifa**, **o'ngda uni to'ldirish**. Chapdagisi — bajarish
+  oynasidagi komponentlarning o'zi (`McStep`, `GapStep`, `VocabStepView`), qoralamadan
+  jonli chiziladi (`lib/previewView.ts`): yozilgan har harf darhol chiqadi.
+- O'ngdagi har blok (test sahifasi, bo'shliq sahifasi, lug'at so'zi) chapdagi bitta
+  sahifaga mos (`data-block`, `hooks/useActiveBlock.ts`): o'qituvchi yuqoriga aylantirsa
+  yoki boshqa blokka bossa, chapda o'shaning sahifasi. Chapdagi ‹ › o'ngni ham suradi.
+- **Test:** "Yangi savol" — **yangi sahifa** (o'quvchi har savolni alohida sahifada ko'radi);
+  bitta matnga bir nechta savol uchun — sahifa ichidagi "Shu sahifaga yana savol".
+  **Ko'pi bilan 6 ta variant** (`MAX_OPTIONS`) — faqat frontendda, backend tekshirmaydi.
+- **Lug'at** ko'rinishida mashq turi tanlanadi (Rasm / Yozish / Juftlash / Talaffuz).
 - **Lug'at:** so'z, transkripsiya, muqobil yozilish, uch til tarjimasi, rasm havolasi.
   "Ro'yxatdan qo'shish" — `so'z; o'zbekcha; ruscha; inglizcha; transkripsiya` qatorlari.
   "Rasmli" yoqilsa har so'zga rasm majburiy.

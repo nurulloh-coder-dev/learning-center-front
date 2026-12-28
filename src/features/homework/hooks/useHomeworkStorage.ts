@@ -1,5 +1,7 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
 import { useSearchParams } from 'react-router-dom'
+import { onHomeworkChanged } from '../lib/homeworkSync'
 import { useHomeworkList, useCourseOptions } from './useHomework'
 
 /** Bitta kurs vazifalari shu sondan oshmaydi deb olamiz — darajalar bo'yicha sanash uchun bitta so'rov. */
@@ -17,6 +19,9 @@ export type StorageStep = 'course' | 'level' | 'list'
 export function useHomeworkStorage(token: string) {
     const [params, setParams] = useSearchParams()
     const [search, setSearch] = useState('')
+    const queryClient = useQueryClient()
+    // Studiya boshqa oynada saqlasa — ro'yxat va daraja sonlari yangilansin.
+    useEffect(() => onHomeworkChanged(() => queryClient.invalidateQueries({ queryKey: ['homework'] })), [queryClient])
     const coursesQuery = useCourseOptions(token)
     const courses = useMemo(() => coursesQuery.data ?? [], [coursesQuery.data])
 

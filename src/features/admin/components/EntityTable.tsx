@@ -1,6 +1,6 @@
 import { useT } from '@/shared/i18n'
 import { formatCell, formatHeader } from '@/shared/lib'
-import { DataTable, EditIcon, IconButton, TrashIcon, UserPlusIcon } from '@/shared/ui'
+import { DataTable, EditIcon, IconButton, TrashIcon } from '@/shared/ui'
 import type { DataTableColumn } from '@/shared/ui'
 import type { ColumnConfig } from '../config/columns'
 import type { AdminRow } from '../types'
@@ -13,8 +13,11 @@ interface EntityTableProps {
     isLoading: boolean
     /** "… topilmadi" xabarida ishlatiladigan bo'lim nomi. */
     entityLabel: string
-    /** Faqat guruhlar tabida — o'quvchi biriktirish tugmasi. */
-    onAssignStudents?: (row: AdminRow) => void
+    /**
+     * Berilsa, birinchi ustun (nomi) tugmaga aylanadi va qatorni ochadi —
+     * guruhlarda o'quvchilar shu oynada boshqariladi.
+     */
+    onOpen?: (row: AdminRow) => void
     onEdit: (row: AdminRow) => void
     onDelete: (row: AdminRow) => void
 }
@@ -25,7 +28,7 @@ export function EntityTable({
     columnConfigs,
     isLoading,
     entityLabel,
-    onAssignStudents,
+    onOpen,
     onEdit,
     onDelete,
 }: EntityTableProps) {
@@ -43,10 +46,21 @@ export function EntityTable({
         return formatCell(config?.get ? config.get(row) : row[key])
     }
 
-    const tableColumns: DataTableColumn<AdminRow>[] = columns.map((key) => ({
+    const tableColumns: DataTableColumn<AdminRow>[] = columns.map((key, index) => ({
         key,
         header: headerLabel(key),
-        render: (row) => renderCell(row, key),
+        render: (row) =>
+            onOpen && index === 0 ? (
+                <button
+                    type="button"
+                    className="w-full cursor-pointer text-left font-medium text-brand hover:underline focus-visible:outline-2 focus-visible:outline-brand"
+                    onClick={() => onOpen(row)}
+                >
+                    {renderCell(row, key)}
+                </button>
+            ) : (
+                renderCell(row, key)
+            ),
     }))
 
     return (
@@ -60,11 +74,6 @@ export function EntityTable({
             actionsHeader={t('admin.actions')}
             renderActions={(row) => (
                 <>
-                    {onAssignStudents && (
-                        <IconButton label={t('admin.addStudents')} onClick={() => onAssignStudents(row)}>
-                            <UserPlusIcon />
-                        </IconButton>
-                    )}
                     <IconButton label={t('common.edit')} onClick={() => onEdit(row)}>
                         <EditIcon />
                     </IconButton>

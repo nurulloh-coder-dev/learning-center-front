@@ -6,7 +6,7 @@ import { errorMessage } from '@/shared/api'
 import { useT } from '@/shared/i18n'
 import { ErrorBox, Pagination, Panel } from '@/shared/ui'
 import { useAdminNav } from '../hooks/useAdminNav'
-import { AssignStudentsModal } from '../components/AssignStudentsModal'
+import { GroupDetailModal } from '../components/GroupDetailModal'
 import { EntityFormModal } from '../components/EntityFormModal'
 import { EntityListHeader } from '../components/EntityListHeader'
 import { EntityTable } from '../components/EntityTable'
@@ -44,7 +44,7 @@ export function AdminDashboardPage() {
     const [page, setPage] = useState(0)
     const [search, setSearch] = useState('')
     const [statusFilter, setStatusFilter] = useState(ALL_STATUSES)
-    const [assignGroup, setAssignGroup] = useState<AdminRow | null>(null)
+    const [openGroup, setOpenGroup] = useState<AdminRow | null>(null)
 
     const entity = entityByKey(activeTab)
     const formConfig = FORM_CONFIGS[activeTab]
@@ -154,7 +154,7 @@ export function AdminDashboardPage() {
                         columnConfigs={columnConfigs}
                         isLoading={list.isLoading}
                         entityLabel={plural.toLowerCase()}
-                        onAssignStudents={activeTab === 'groups' ? setAssignGroup : undefined}
+                        onOpen={activeTab === 'groups' ? setOpenGroup : undefined}
                         onEdit={flow.openEdit}
                         onDelete={handleDelete}
                     />
@@ -194,8 +194,8 @@ export function AdminDashboardPage() {
                 <CredentialsModal credentials={credentials} onClose={flow.closeCredentials} />
             )}
 
-            {assignGroup && (
-                <AssignStudentsModal group={assignGroup} onClose={() => setAssignGroup(null)} />
+            {openGroup && (
+                <GroupDetailModal group={openGroup} onClose={() => setOpenGroup(null)} />
             )}
         </>
     )

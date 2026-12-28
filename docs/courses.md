@@ -8,7 +8,7 @@ daraja bitta kursga tegishli. Kurssiz daraja yaratib bo'lmaydi — backendda
 
 | Yo'l | Nima | Fayl |
 | --- | --- | --- |
-| `/courses` | Kurslar kartalari: nomi, darajalar soni, birinchi 6 ta daraja tartib bilan | `features/courses/pages/CoursesPage.tsx` |
+| `/courses` | Kurslar kartalari: nomi, darajalar soni, birinchi 6 ta daraja tartib bilan; butun karta bosiladi | `features/courses/pages/CoursesPage.tsx` |
 | `/courses/:courseId` | Bitta kurs: nomini o'zgartirish, o'chirish, darajalarni qo'shish/tahrirlash/surish/o'chirish | `features/courses/pages/CourseDetailPage.tsx` |
 | `/group-levels` | Eski yo'l — `/courses` ga yo'naltiradi | `app/routes/AppRoutes.tsx` |
 
@@ -47,7 +47,11 @@ Yangi narsa qo'shish: kursga yangi maydon (masalan tavsif) — `CourseDto`
 
 - Guruh darajani tugatgach **o'sha kursning** keyingi darajasiga o'tadi
   (boshqa kursga sakramaydi). Keyingisi bo'lmasa guruh `COMPLETED`.
-- Yangi daraja formasida tartib raqami oldindan "oxirgi + 1" bo'lib turadi.
+- Yangi daraja formasida tartib raqami so'ralmaydi: u fonda "oxirgi + 1" bo'lib
+  yuboriladi, joyini jadvaldagi ▲/▼ bilan o'zgartirish mumkin.
+- Formada **oyiga** darslar soni so'raladi; backendga `lessonCount = oyiga × oylar`
+  yuboriladi (ostida "Jami: N ta dars" ko'rinadi). Tahrirlashda teskari hisoblanadi.
+  Jadvaldagi "Darslar soni" — jami son.
 - Daraja o'chirilgach qolganlari 1..n qilib qayta raqamlanadi.
 
 ## Ochiq masala: kurssiz eski darajalar

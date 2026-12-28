@@ -18,7 +18,7 @@ export function CourseCard({ course }: { course: CourseDto }) {
     return (
         <Link
             to={`/courses/${course.id}`}
-            className="group flex h-full min-w-0 flex-col rounded-card border border-border-base bg-surface-card p-5 text-fg shadow-[var(--shadow-card)] transition-colors hover:border-border-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="flex h-full min-w-0 flex-col rounded-card border border-border-base bg-surface-card p-5 text-fg shadow-[var(--shadow-card)] transition-colors hover:border-border-strong hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         >
             <div className="flex items-baseline justify-between gap-3">
                 <h2 className="truncate text-base font-semibold">{course.name}</h2>
@@ -47,10 +47,6 @@ export function CourseCard({ course }: { course: CourseDto }) {
 
             {hidden > 0 && <p className="pl-7 text-xs text-fg-muted">{t('course.moreLevels', { count: hidden })}</p>}
 
-            <span className="mt-auto pt-4 text-sm font-medium text-brand group-hover:underline">
-                {t('course.open')}
-                <span aria-hidden="true"> →</span>
-            </span>
         </Link>
     )
 }

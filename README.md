@@ -90,7 +90,7 @@ src/
     providers/         Theme, Auth, QueryClient
     routes/            AppRoutes, RoleDashboard
   features/            biznes bo'limlari (har biri o'zicha to'liq)
-    auth/  admin/  teacher/  attendance/  payments/  settings/  student/  super-admin/  leads/
+    auth/  admin/  teacher/  attendance/  payments/  settings/  student/  super-admin/  leads/  courses/
       api/         shu bo'lim endpoint'lari
       hooks/       TanStack Query hooklari va holat mantiqi
       components/  shu bo'limga tegishli komponentlar
@@ -138,5 +138,6 @@ Batafsil qoidalar: [`docs/architecture.md`](docs/architecture.md).
 | [docs/backend-api-request.md](docs/backend-api-request.md) | Backend jamoasiga: kerakli API'lar, ustuvorlik bo'yicha |
 | [docs/lead-form.md](docs/lead-form.md)                 | Ochiq lid formasi (`/f/<kalit>`): qarorlar va endpointlar |
 | [docs/import.md](docs/import.md)                       | O'quvchi/o'qituvchini Excel/CSV dan import qilish |
+| [docs/courses.md](docs/courses.md)                     | Kurslar va ularning darajalari: ekranlar, endpointlar, qoidalar |
 | [docs/ARXITEKTURA-TARIXI.md](docs/ARXITEKTURA-TARIXI.md) | Nega shunday qilingan + loyihaning hozirgi holati |
 | [CLAUDE.md](CLAUDE.md)                                 | Buzilmasligi kerak bo'lgan qoidalar               |

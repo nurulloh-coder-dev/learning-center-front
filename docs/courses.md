@@ -1,0 +1,58 @@
+# Kurslar va darajalar
+
+**Model:** markazda kurslar bor (Ingliz tili, Matematika, IELTS …), har bir
+daraja bitta kursga tegishli. Kurssiz daraja yaratib bo'lmaydi — backendda
+`Level.course` majburiy, `POST /group-level` `courseId` siz 400 qaytaradi.
+
+## Ekranlar
+
+| Yo'l | Nima | Fayl |
+| --- | --- | --- |
+| `/courses` | Kurslar kartalari: nomi, darajalar soni, birinchi 6 ta daraja tartib bilan | `features/courses/pages/CoursesPage.tsx` |
+| `/courses/:courseId` | Bitta kurs: nomini o'zgartirish, o'chirish, darajalarni qo'shish/tahrirlash/surish/o'chirish | `features/courses/pages/CourseDetailPage.tsx` |
+| `/group-levels` | Eski yo'l — `/courses` ga yo'naltiradi | `app/routes/AppRoutes.tsx` |
+
+Kim ko'radi: `ADMINISTRATOR` va `SUPER_ADMIN` (chap menyuda "Kurslar").
+Yozish (kurs/daraja qo'shish, o'zgartirish, o'chirish) backendda
+`GROUP_MANAGEMENT` ruxsatini talab qiladi; super-admin'da u doim bor.
+
+## Bo'lim tuzilishi (`src/features/courses/`)
+
+```
+api/         coursesApi.ts (kurs CRUD), groupLevelsApi.ts (kurs ichidagi darajalar)
+hooks/       useCourses.ts, useGroupLevels.ts, useLevelEditor.ts (kurs sahifasining holati)
+components/  CourseCard, CourseHeader, CourseFormModal, GroupLevelTable, GroupLevelFormModal
+lib/         groupLevelOrder.ts (tartib), groupLevelPayload.ts (forma → DTO)
+pages/       CoursesPage, CourseDetailPage
+```
+
+Yangi narsa qo'shish: kursga yangi maydon (masalan tavsif) — `CourseDto`
+(`shared/types/course.ts`), `CourseFormModal` va backenddagi
+`CourseCreateDto`/`CourseUpdateDto`. Kurs sahifasiga yangi blok —
+`CourseDetailPage` ga, mantig'i alohida hook'da.
+
+## Endpointlar
+
+| So'rov | Javob / izoh |
+| --- | --- |
+| `GET /course?page=&size=&search=` | `Page<CourseDto>`; `CourseDto = { id, name, levels: [{ id, name }] }`, darajalar tartib bilan |
+| `GET /course/{id}` | `CourseDto` |
+| `POST /course` `{ name }` | 201; nom tashkilot ichida takrorlanmaydi (katta-kichik harf farqsiz) → 409 |
+| `PUT /course/{id}` `{ name }` | yangi nom ham takrorlanmasligi kerak → 409 |
+| `DELETE /course/{id}` | 204; darajasi bor kurs o'chirilmaydi → 409, sababi server xabarida |
+| `GET /group-level?courseId=` | shu kursning darajalari (`courseId` siz — tashkilotdagi hammasi) |
+| `POST /group-level` | `courseId` majburiy; tartib raqami va nom **kurs ichida** takrorlanmaydi |
+
+## Qoidalar
+
+- Guruh darajani tugatgach **o'sha kursning** keyingi darajasiga o'tadi
+  (boshqa kursga sakramaydi). Keyingisi bo'lmasa guruh `COMPLETED`.
+- Yangi daraja formasida tartib raqami oldindan "oxirgi + 1" bo'lib turadi.
+- Daraja o'chirilgach qolganlari 1..n qilib qayta raqamlanadi.
+
+## Ochiq masala: kurssiz eski darajalar
+
+Kurslardan oldin yaratilgan darajalarda `course` bo'sh. Ular `/courses` da
+ko'rinmaydi, va `Level.course` majburiy bo'lgani uchun ularni tahrirlash ham
+xato beradi. Production'da shunday darajalar bo'lsa, ularni bitta kursga
+biriktirish kerak (bir martalik ommaviy yozuv — ruxsat so'rab qilinadi).

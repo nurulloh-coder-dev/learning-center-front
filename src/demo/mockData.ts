@@ -131,11 +131,21 @@ export const branches: BranchDto[] = [
     { id: 'b3', name: 'Samarqand', address: 'Registon 4, Samarqand' },
 ]
 
+/** Kurslar — darajalarsiz; darajalar `groupLevels` da `courseId` bilan. */
+export const courses: { id: string; name: string }[] = [
+    { id: 'crs-en', name: 'Ingliz tili' },
+    { id: 'crs-math', name: 'Matematika' },
+    { id: 'crs-ielts', name: 'IELTS' },
+]
+
 export const groupLevels: GroupLevelDto[] = [
-    { id: 'lvl-a1', name: 'A1 Beginner', lessonCount: 16, orderNumber: 1, durationInMonths: 3, monthlyFee: 400000 },
-    { id: 'lvl-a2', name: 'A2 Elementary', lessonCount: 20, orderNumber: 2, durationInMonths: 4, monthlyFee: 450000 },
-    { id: 'lvl-b1', name: 'B1 Intermediate', lessonCount: 24, orderNumber: 3, durationInMonths: 4, monthlyFee: 500000 },
-    { id: 'lvl-b2', name: 'B2 Upper-Intermediate', lessonCount: 24, orderNumber: 4, durationInMonths: 5, monthlyFee: 550000 },
+    { id: 'lvl-a1', name: 'A1 Beginner', lessonCount: 16, orderNumber: 1, durationInMonths: 3, monthlyFee: 400000, courseId: 'crs-en' },
+    { id: 'lvl-a2', name: 'A2 Elementary', lessonCount: 20, orderNumber: 2, durationInMonths: 4, monthlyFee: 450000, courseId: 'crs-en' },
+    { id: 'lvl-b1', name: 'B1 Intermediate', lessonCount: 24, orderNumber: 3, durationInMonths: 4, monthlyFee: 500000, courseId: 'crs-en' },
+    { id: 'lvl-b2', name: 'B2 Upper-Intermediate', lessonCount: 24, orderNumber: 4, durationInMonths: 5, monthlyFee: 550000, courseId: 'crs-en' },
+    { id: 'lvl-m1', name: 'Boshlang‘ich', lessonCount: 12, orderNumber: 1, durationInMonths: 3, monthlyFee: 350000, courseId: 'crs-math' },
+    { id: 'lvl-m2', name: 'O‘rta', lessonCount: 12, orderNumber: 2, durationInMonths: 3, monthlyFee: 380000, courseId: 'crs-math' },
+    { id: 'lvl-m3', name: 'DTM tayyorlov', lessonCount: 24, orderNumber: 3, durationInMonths: 6, monthlyFee: 450000, courseId: 'crs-math' },
 ]
 
 export const leads: LeadDto[] = [

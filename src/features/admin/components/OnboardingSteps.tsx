@@ -26,7 +26,7 @@ interface StepItem {
  * Yangi tashkilot yaratilganda administrator uchun dastlabki sozlash qadamlari ko'rsatiladi.
  *
  * Qadamlar tartibi qat'iy:
- * 1. Daraja (kurs) qo'shish -> /group-levels
+ * 1. Kurs va uning darajasini qo'shish -> /courses (darajalar kurs ichida)
  * 2. O'qituvchi qo'shish -> Teachers tabi
  * 3. Guruh yaratish -> Groups tabi
  * 4. O'quvchi qo'shish -> Students tabi
@@ -53,7 +53,7 @@ export function OnboardingSteps({
             id: 'level',
             titleKey: 'onboarding.step.level',
             isCompleted: levelCount > 0,
-            onClick: () => navigate('/group-levels'),
+            onClick: () => navigate('/courses'),
         },
         {
             id: 'teacher',

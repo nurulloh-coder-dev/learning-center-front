@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { queryKeys } from '@/shared/api'
 import type { GroupLevelOrderPayload } from '../lib/groupLevelOrder'
-import type { GroupLevelUpdatePayload } from '../lib/groupLevelPayload'
+import type { GroupLevelCreatePayload, GroupLevelUpdatePayload } from '../lib/groupLevelPayload'
 import {
     createGroupLevel,
     deleteGroupLevel,
@@ -10,10 +10,11 @@ import {
     updateGroupLevel,
 } from '../api/groupLevelsApi'
 
-export function useGroupLevels(token: string) {
+/** Bitta kursning darajalari. */
+export function useGroupLevels(token: string, courseId: string) {
     return useQuery({
-        queryKey: queryKeys.groupLevels(),
-        queryFn: () => fetchGroupLevels(token),
+        queryKey: queryKeys.groupLevels(courseId),
+        queryFn: () => fetchGroupLevels(token, courseId),
         retry: false,
         staleTime: 30_000,
     })
@@ -22,12 +23,19 @@ export function useGroupLevels(token: string) {
 export function useGroupLevelMutations(token: string) {
     const queryClient = useQueryClient()
 
-    const invalidate = async () => {
-        await queryClient.invalidateQueries({ queryKey: queryKeys.groupLevels() })
-    }
+    /*
+     * Daraja o'zgarsa uch joy eskiradi: kurs ichidagi jadval, kurs kartalaridagi
+     * nomlar ro'yxati va formalardagi daraja tanlagichlari (guruh, lid formasi).
+     */
+    const invalidate = () =>
+        Promise.all([
+            queryClient.invalidateQueries({ queryKey: queryKeys.groupLevels() }),
+            queryClient.invalidateQueries({ queryKey: ['course'] }),
+            queryClient.invalidateQueries({ queryKey: queryKeys.groupLevelNameOptions() }),
+        ])
 
     const create = useMutation({
-        mutationFn: (body: unknown) => createGroupLevel(token, body),
+        mutationFn: (body: GroupLevelCreatePayload) => createGroupLevel(token, body),
         onSuccess: invalidate,
     })
 

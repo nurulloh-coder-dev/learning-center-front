@@ -2,6 +2,7 @@ import { formatDate, formatTime } from '@/shared/lib'
 import { DEFAULT_END_TIME, DEFAULT_START_TIME, snapTime } from '../lib/timeStep'
 import { DAY_TYPES, GROUP_STATUSES } from '@/shared/types'
 import type { EntityFormConfig, EntityKey, FormField } from '../types'
+import { TEACHER_FORM } from './teacherForm'
 
 const STATUS_OPTIONS = GROUP_STATUSES.map((status) => ({
     value: status,
@@ -85,49 +86,7 @@ export const FORM_CONFIGS: Partial<Record<EntityKey, EntityFormConfig>> = {
         },
     },
 
-    teachers: {
-        createHintKey: 'admin.initialPasswordHint',
-        lookupByPhone: true,
-        fields: (mode) => {
-            const base: FormField[] = [
-                { key: 'fullName', labelKey: 'field.fullName', type: 'text' },
-                { key: 'phone', labelKey: 'field.phone', type: 'tel' },
-                { key: 'birthDate', labelKey: 'field.birthDate', type: 'date' },
-            ]
-            if (mode === 'create') {
-                base.push({ key: 'branchId', labelKey: 'field.branch', type: 'select', optionsSource: 'branches' })
-            }
-            return base
-        },
-        getInitialValues(row) {
-            const user = row?.userDto ?? {}
-            return {
-                fullName: user.fullName ?? '',
-                phone: user.phone ?? '',
-                birthDate: user.birthDate ?? '',
-            }
-        },
-        buildCreatePayload(values) {
-            return {
-                user: {
-                    fullName: values.fullName,
-                    phone: values.phone,
-                    birthDate: values.birthDate,
-                    role: 'TEACHER',
-                    branchId: values.branchId,
-                },
-            }
-        },
-        buildUpdatePayload(values) {
-            return {
-                user: {
-                    fullName: values.fullName,
-                    phone: values.phone,
-                    birthDate: values.birthDate,
-                },
-            }
-        },
-    },
+    teachers: TEACHER_FORM,
 
     groups: {
         wide: true,
@@ -142,17 +101,26 @@ export const FORM_CONFIGS: Partial<Record<EntityKey, EntityFormConfig>> = {
                 base.push({ key: 'branchId', labelKey: 'field.branch', type: 'select', optionsSource: 'branches' })
                 // Guruh har doim birinchi darajadan boshlanmaydi (masalan, boshqa
                 // markazdan kelgan guruh). Boshlang'ich daraja faqat yaratishda
-                // tanlanadi — keyin dars oqimi uni o'zi oldinga suradi.
-                base.push({ key: 'levelId', labelKey: 'field.startLevel', type: 'select', optionsSource: 'levels' })
+                // tanlanadi — keyin dars oqimi uni o'zi oldinga suradi. Kurs
+                // alohida so'ralmaydi: u darajadan ma'lum ("Matematika · A1").
+                base.push({
+                    key: 'levelId',
+                    labelKey: 'field.startLevel',
+                    type: 'select',
+                    optionsSource: 'levels',
+                    searchable: true,
+                })
             }
+            // O'qituvchi ENG OXIRIDA: uning ro'yxati daraja (kurs), kun turi
+            // va vaqtga bog'liq — bular kiritilmaguncha tanlagich yopiq turadi.
             base.push(
-                { key: 'room', labelKey: 'field.room', type: 'text' },
                 { key: 'startDate', labelKey: 'group.startDate', type: 'date' },
                 { key: 'dayType', labelKey: 'field.dayType', type: 'select', options: DAY_TYPE_OPTIONS },
                 { key: 'startTime', labelKey: 'field.startTime', type: 'time' },
                 { key: 'endTime', labelKey: 'field.endTime', type: 'time' },
-                { key: 'teacherId', labelKey: 'field.teacher', type: 'select', optionsSource: 'freeTeachers' },
+                { key: 'room', labelKey: 'field.room', type: 'text' },
                 { key: 'maxStudents', labelKey: 'field.maxStudents', type: 'number' },
+                { key: 'teacherId', labelKey: 'field.teacher', type: 'select', optionsSource: 'freeTeachers' },
             )
             if (mode === 'edit') {
                 base.push({ key: 'status', labelKey: 'field.status', type: 'select', options: STATUS_OPTIONS })
@@ -161,6 +129,8 @@ export const FORM_CONFIGS: Partial<Record<EntityKey, EntityFormConfig>> = {
         },
         getInitialValues(row) {
             return {
+                // Tahrirlashda o'qituvchi va xona tekshiruvi guruhning o'zini chetlab o'tadi.
+                id: row?.id ?? '',
                 name: row?.name ?? '',
                 room: row?.room ?? '',
                 startDate: formatDate(row?.startDate) || new Date().toISOString().slice(0, 10),

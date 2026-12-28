@@ -43,7 +43,14 @@ export function handleGroupLevels(
         }
     }
     if (path === '/group-level/names' && method === 'GET') {
-        return json(db.groupLevels.map((gl) => ({ id: gl.id, name: gl.name })))
+        return json(
+            db.groupLevels.map((gl) => ({
+                id: gl.id,
+                name: gl.name,
+                courseId: gl.courseId,
+                courseName: db.courses.find((course) => course.id === gl.courseId)?.name ?? null,
+            }))
+        )
     }
     if (path === '/group-level' && method === 'GET') {
         const courseId = url.searchParams.get('courseId')

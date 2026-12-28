@@ -24,9 +24,9 @@ import type {
  */
 
 export const teachers: TeacherDto[] = [
-    { id: 't1', userDto: { id: 'u1', fullName: 'Nodira Rasulova', phone: '+998 90 111 22 33', birthDate: '1990-04-12' } },
-    { id: 't2', userDto: { id: 'u2', fullName: 'Jasur Ergashev', phone: '+998 90 222 33 44', birthDate: '1988-11-03' } },
-    { id: 't3', userDto: { id: 'u3', fullName: 'Malika Yo‘ldosheva', phone: '+998 91 333 44 55', birthDate: '1993-07-21' } },
+    { id: 't1', userDto: { id: 'u1', fullName: 'Nodira Rasulova', phone: '+998 90 111 22 33', birthDate: '1990-04-12' }, courses: [{ id: 'crs-en', name: 'Ingliz tili' }] },
+    { id: 't2', userDto: { id: 'u2', fullName: 'Jasur Ergashev', phone: '+998 90 222 33 44', birthDate: '1988-11-03' }, courses: [{ id: 'crs-math', name: 'Matematika' }] },
+    { id: 't3', userDto: { id: 'u3', fullName: 'Malika Yo‘ldosheva', phone: '+998 91 333 44 55', birthDate: '1993-07-21' }, courses: [{ id: 'crs-en', name: 'Ingliz tili' }, { id: 'crs-ielts', name: 'IELTS' }] },
 ]
 
 export const students: StudentDto[] = [

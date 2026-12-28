@@ -1,18 +1,24 @@
 import type { SelectOption } from '@/shared/ui'
 import { withCurrentTeacher } from '../lib/teacherOptions'
 import type { FormValues, ModalMode } from '../types'
-import { useFreeTeacherOptions } from './useFreeTeacherOptions'
+import { isFreeTeacherQueryReady, useFreeTeacherOptions } from './useFreeTeacherOptions'
 
 function asString(value: unknown): string | undefined {
-    return typeof value === 'string' ? value : undefined
+    return typeof value === 'string' && value !== '' ? value : undefined
 }
 
 /**
- * Guruh formasidagi o'qituvchi tanlagichi uchun variantlar.
+ * `needsInput` — daraja yoki vaqt hali kiritilmagan, tanlagich yopiq;
+ * `empty` — shu vaqtda bu kursdan bo'sh o'qituvchi yo'q.
+ */
+export type TeacherPickerState = 'needsInput' | 'loading' | 'empty' | 'ready'
+
+/**
+ * Guruh formasidagi o'qituvchi tanlagichi.
  *
- * Kun turi va vaqt tanlangach — faqat shu vaqtda bo'sh o'qituvchilar.
- * Vaqt hali tanlanmagan yoki so'rov xato bergan bo'lsa — umumiy ro'yxat:
- * guruh yaratish hech qachon bloklanmasligi kerak.
+ * O'qituvchi oxirida tanlanadi: avval daraja (undan kurs), kun turi va vaqt.
+ * So'rov xato bersa — umumiy ro'yxat: forma bloklanmasin, noto'g'ri kurs
+ * o'qituvchisini backend baribir qaytaradi.
  */
 export function useGroupTeacherOptions(
     token: string,
@@ -20,16 +26,21 @@ export function useGroupTeacherOptions(
     values: FormValues,
     initialValues: FormValues,
     teacherOptions: SelectOption[]
-): SelectOption[] {
-    const query = useFreeTeacherOptions(
-        token,
-        asString(values.dayType),
-        asString(values.startTime),
-        asString(values.endTime)
-    )
+): { options: SelectOption[]; state: TeacherPickerState } {
+    const query = {
+        dayType: asString(values.dayType),
+        startTime: asString(values.startTime),
+        endTime: asString(values.endTime),
+        levelId: mode === 'create' ? asString(values.levelId) : undefined,
+        groupId: mode === 'edit' ? asString(initialValues.id) : undefined,
+    }
+    const result = useFreeTeacherOptions(token, query)
 
-    if (!query.isSuccess || !Array.isArray(query.data)) return teacherOptions
+    if (!isFreeTeacherQueryReady(query)) return { options: [], state: 'needsInput' }
+    if (result.isPending) return { options: [], state: 'loading' }
+    if (!result.isSuccess || !Array.isArray(result.data)) return { options: teacherOptions, state: 'ready' }
 
     const currentTeacherId = mode === 'edit' ? (asString(initialValues.teacherId) ?? '') : ''
-    return withCurrentTeacher(query.data, currentTeacherId, teacherOptions)
+    const options = withCurrentTeacher(result.data, currentTeacherId, teacherOptions)
+    return { options, state: options.length === 0 ? 'empty' : 'ready' }
 }

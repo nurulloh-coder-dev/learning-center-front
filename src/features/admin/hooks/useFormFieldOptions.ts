@@ -1,6 +1,8 @@
 import { useMemo } from 'react'
 import type { SelectOption } from '@/shared/ui'
 import type { FormField, FormValues, ModalMode } from '../types'
+import { toLevelOptions } from '../lib/levelOptions'
+import { useCourseOptions } from './useCourseOptions'
 import { useGroupLevelNames } from './useGroupLevelNames'
 import { useGroupTeacherOptions } from './useGroupTeacherOptions'
 
@@ -34,17 +36,22 @@ export function useFormFieldOptions({
     // Darajalar faqat ular kerak bo'lgan formada so'raladi.
     const needsLevels = fields.some((field) => field.optionsSource === 'levels')
     const levelNames = useGroupLevelNames(token, needsLevels)
-    const levels = useMemo(
-        () => (levelNames.data ?? []).map((level) => ({ value: level.id, label: level.name })),
-        [levelNames.data]
+    const levels = useMemo(() => toLevelOptions(levelNames.data ?? []), [levelNames.data])
+
+    const needsCourses = fields.some((field) => field.optionsSource === 'courses')
+    const courseList = useCourseOptions(token, needsCourses)
+    const courses = useMemo(
+        () => (courseList.data ?? []).map((course) => ({ value: course.id, label: course.name })),
+        [courseList.data]
     )
 
     const options: Record<NonNullable<FormField['optionsSource']>, SelectOption[]> = {
         teachers: teacherOptions,
         groups: groupOptions,
         branches: branchOptions,
-        freeTeachers,
+        freeTeachers: freeTeachers.options,
         levels,
+        courses,
     }
 
     /*
@@ -56,5 +63,5 @@ export function useFormFieldOptions({
      */
     const soleBranchId = branchOptions.length === 1 ? branchOptions[0].value : undefined
 
-    return { options, soleBranchId }
+    return { options, soleBranchId, teacherState: freeTeachers.state }
 }

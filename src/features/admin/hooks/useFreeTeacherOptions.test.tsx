@@ -36,18 +36,31 @@ describe('useFreeTeacherOptions', () => {
     it('barcha parametrlar bor va startTime < endTime bo‘lganda so‘rov yuboradi', async () => {
         const wrapper = createWrapper()
         const { result } = renderHook(
-            () => useFreeTeacherOptions('tok', 'ODD', '09:00', '10:30'),
+            () => useFreeTeacherOptions('tok', { dayType: 'ODD', startTime: '09:00', endTime: '10:30', levelId: 'math-a1' }),
             { wrapper }
         )
 
         await waitFor(() => expect(result.current.isSuccess).toBe(true))
         expect(result.current.data).toEqual([{ value: 't1', label: 'Nodira' }])
+        // Kurs darajadan olinadi — backend o'qituvchilarni shu kurs bo'yicha saralaydi.
+        const url = String(vi.mocked(fetch).mock.calls[0][0])
+        expect(url).toContain('levelId=math-a1')
+    })
+
+    it('daraja tanlanmaguncha so‘rov yubormaydi — kurs noma’lum', () => {
+        const wrapper = createWrapper()
+        const { result } = renderHook(
+            () => useFreeTeacherOptions('tok', { dayType: 'ODD', startTime: '09:00', endTime: '10:30' }),
+            { wrapper }
+        )
+
+        expect(result.current.fetchStatus).toBe('idle')
     })
 
     it('startTime >= endTime bo‘lganda so‘rov yubormaydi (enabled=false)', () => {
         const wrapper = createWrapper()
         const { result } = renderHook(
-            () => useFreeTeacherOptions('tok', 'ODD', '11:00', '10:30'),
+            () => useFreeTeacherOptions('tok', { dayType: 'ODD', startTime: '11:00', endTime: '10:30', levelId: 'math-a1' }),
             { wrapper }
         )
 

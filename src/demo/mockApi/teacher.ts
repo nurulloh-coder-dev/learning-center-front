@@ -8,6 +8,31 @@ function toMinutes(timeStr: string): number {
 }
 
 export function handleTeacher(path: string, url: URL): Response | null {
+    if (path === '/group/room-conflicts') {
+        const room = (url.searchParams.get('room') ?? '').trim().toLowerCase()
+        const dayType = url.searchParams.get('dayType')
+        const start = toMinutes(url.searchParams.get('startTime') ?? '00:00')
+        const end = toMinutes(url.searchParams.get('endTime') ?? '00:00')
+        const exclude = url.searchParams.get('excludeGroupId')
+        return json(
+            db.groups
+                .filter((group) => group.id !== exclude && group.status !== 'COMPLETED')
+                .filter((group) => (group.room ?? '').trim().toLowerCase() === room)
+                .filter((group) => group.timeTable?.dayType === dayType && group.timeTable.startTime && group.timeTable.endTime)
+                .filter((group) => toMinutes(group.timeTable!.startTime!) < end && toMinutes(group.timeTable!.endTime!) > start)
+                .map((group) => ({
+                    groupId: group.id,
+                    groupName: group.name,
+                    room: group.room,
+                    teacherName: group.teacher?.userDto?.fullName ?? null,
+                    dayType: group.timeTable!.dayType,
+                    startTime: group.timeTable!.startTime,
+                    endTime: group.timeTable!.endTime,
+                    startDate: (group as { startDate?: string }).startDate ?? null,
+                    status: group.status,
+                }))
+        )
+    }
     if (path === '/teacher/filter-for-group-create') {
         const dayType = url.searchParams.get('dayType')
         const startTime = url.searchParams.get('startTime')
@@ -40,8 +65,14 @@ export function handleTeacher(path: string, url: URL): Response | null {
             }
         }
 
+        // Backend kabi: faqat darajaning kursidan dars beradiganlar.
+        const levelId = url.searchParams.get('levelId')
+        const groupLevelId = db.groups.find((group) => group.id === url.searchParams.get('groupId'))?.level?.id
+        const courseId = db.groupLevels.find((level) => level.id === (levelId ?? groupLevelId))?.courseId
+
         const freeTeachers = db.teachers
             .filter((teacher) => !occupiedTeacherIds.has(teacher.id))
+            .filter((teacher) => !courseId || (teacher.courses ?? []).some((course) => course.id === courseId))
             .map((teacher) => ({
                 id: teacher.id,
                 name: teacher.userDto?.fullName || teacher.id,

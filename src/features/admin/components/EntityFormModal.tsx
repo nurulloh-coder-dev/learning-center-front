@@ -3,13 +3,15 @@ import { useSession } from '@/app/providers/useAuth'
 import { errorMessage } from '@/shared/api'
 import { useT } from '@/shared/i18n'
 import { cn, formatHeader, normalizePhone } from '@/shared/lib'
-import { Button, ErrorBox, Field, Input, Modal, PhoneInput, Select, type SelectOption } from '@/shared/ui'
+import { Button, ErrorBox, Field, Input, Modal, type SelectOption } from '@/shared/ui'
 import { useEntityDraft } from '../hooks/useEntityDraft'
 import { useFormFieldOptions } from '../hooks/useFormFieldOptions'
 import { usePhoneLookup } from '../hooks/usePhoneLookup'
+import { CheckboxGroup } from './CheckboxGroup'
+import { FormFieldControl } from './FormFieldControl'
+import { GroupRoomConflicts, TeacherPickerHint } from './GroupFormHints'
 import { NoFieldsModal } from './NoFieldsModal'
 import { PhoneLookupHints } from './PhoneLookupHints'
-import { TimeWheel } from './TimeWheel'
 import type { EntityFormConfig, FormField, FormValues, ModalMode } from '../types'
 
 interface EntityFormModalProps {
@@ -83,7 +85,7 @@ export function EntityFormModal({
             : formConfig.fields
         : []
 
-    const { options: serverOptions, soleBranchId } = useFormFieldOptions({
+    const { options: serverOptions, soleBranchId, teacherState } = useFormFieldOptions({
         token: session.token,
         mode,
         fields,
@@ -146,9 +148,28 @@ export function EntityFormModal({
                               .filter((field) => field.optionsSource !== 'branches' || branchOptions.length > 0)
                               .map((field) => (
                               <div key={field.key} className="flex flex-col gap-1.5">
-                                  <Field label={t(field.labelKey)}>
-                                      {renderControl(field)}
-                                  </Field>
+                                  {field.type === 'multiselect' ? (
+                                      <CheckboxGroup
+                                          legend={t(field.labelKey)}
+                                          options={field.optionsSource ? serverOptions[field.optionsSource] : []}
+                                          value={Array.isArray(values[field.key]) ? (values[field.key] as string[]) : []}
+                                          onChange={(next) => setValue(field.key, next)}
+                                          emptyText={t('field.noCourses')}
+                                      />
+                                  ) : (
+                                      <Field label={t(field.labelKey)}>
+                                          {renderControl(field)}
+                                      </Field>
+                                  )}
+                                  {field.optionsSource === 'freeTeachers' && <TeacherPickerHint state={teacherState} />}
+                                  {field.key === 'room' && (
+                                      <GroupRoomConflicts
+                                          mode={mode}
+                                          values={values}
+                                          initialValues={initialValues}
+                                          soleBranchId={soleBranchId}
+                                      />
+                                  )}
                                   {field.key === 'phone' && (
                                       <PhoneLookupHints
                                           isLookup={isLookup}
@@ -187,58 +208,33 @@ export function EntityFormModal({
     )
 
     function renderControl(field: FormField) {
-        if (field.type === 'select') {
-            const options: SelectOption[] = field.optionsSource
-                ? // Serverdan kelgan nomlar tarjima qilinmaydi — ular
-                  // foydalanuvchi kiritgan ma'lumot.
-                  serverOptions[field.optionsSource]
-                : (field.options ?? []).map((option) => ({
-                      value: option.value,
-                      label: t(option.labelKey),
-                  }))
-            const locked = field.optionsSource === 'branches' && soleBranchId !== undefined
-            return (
-                <Select
-                    placeholder={t('field.select')}
-                    options={options}
-                    disabled={locked}
-                    value={locked ? soleBranchId : ((values[field.key] as string | undefined) ?? '')}
-                    onChange={(event) => setValue(field.key, event.target.value)}
-                />
-            )
-        }
-
-        if (field.type === 'time') {
-            return (
-                <TimeWheel
-                    label={t(field.labelKey)}
-                    value={(values[field.key] as string | undefined) ?? ''}
-                    onChange={(next) => setValue(field.key, next)}
-                />
-            )
-        }
-
-        return renderTextInput(field.key, field.type)
+        const options: SelectOption[] = field.optionsSource
+            ? // Serverdan kelgan nomlar tarjima qilinmaydi — ular foydalanuvchi kiritgan ma'lumot.
+              serverOptions[field.optionsSource]
+            : (field.options ?? []).map((option) => ({ value: option.value, label: t(option.labelKey) }))
+        const lockedValue = field.optionsSource === 'branches' ? soleBranchId : undefined
+        // Telefon topilib, javob berilmaguncha qolganlari o'chiq turadi: aks holda
+        // administrator yozib bo'lgach ustiga boshqa ism tushadi va nima o'zgarganini sezmaydi.
+        const lookupLocked = isLookup && found !== null && decision === null && field.key !== 'phone'
+        // O'qituvchi oxirida tanlanadi: daraja va vaqt bo'lmasa kurs noma'lum.
+        const teacherLocked =
+            field.optionsSource === 'freeTeachers' && (teacherState === 'needsInput' || teacherState === 'loading')
+        return (
+            <FormFieldControl
+                field={field}
+                value={values[field.key]}
+                options={options}
+                lockedValue={lockedValue}
+                disabled={lookupLocked || teacherLocked}
+                onChange={(next) => setValue(field.key, next)}
+            />
+        )
     }
 
-    function renderTextInput(key: string, type: string = 'text') {
+    function renderTextInput(key: string) {
         const raw = values[key]
-        if (type === 'tel') {
-            return (
-                <PhoneInput
-                    disabled={isLookup && found !== null && decision === null && key !== 'phone'}
-                    value={typeof raw === 'string' ? raw : ''}
-                    onChange={(next) => setValue(key, next)}
-                />
-            )
-        }
         return (
             <Input
-                type={type}
-                // Telefon topilib, javob berilmaguncha qolganlari o'chiq turadi:
-                // aks holda administrator yozib bo'lgach ustiga boshqa ism
-                // tushadi va nima o'zgarganini sezmaydi.
-                disabled={isLookup && found !== null && decision === null && key !== 'phone'}
                 value={
                     typeof raw === 'object' && raw !== null
                         ? JSON.stringify(raw)

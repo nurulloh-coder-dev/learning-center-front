@@ -31,8 +31,10 @@ export const queryKeys = {
         ['attendance', 'my', groupId, previousMonths] as const,
 
     teacherOptions: () => ['teacher', 'options'] as const,
-    freeTeacherOptions: (dayType?: string, startTime?: string, endTime?: string) =>
-        ['teacher', 'options', 'free', dayType, startTime, endTime] as const,
+    /** `scope` — daraja (yangi guruh) yoki guruh (tahrirlash) id'si: kurs shundan olinadi. */
+    freeTeacherOptions: (dayType?: string, startTime?: string, endTime?: string, scope?: string) =>
+        ['teacher', 'options', 'free', dayType, startTime, endTime, scope] as const,
+    roomConflicts: (params: Record<string, string | undefined>) => ['group', 'room-conflicts', params] as const,
     groupOptions: () => ['group', 'options'] as const,
     branchOptions: () => ['branch', 'options'] as const,
     /** Argumentsiz — barcha darajalar ro'yxatlari (invalidatsiya uchun prefiks). */

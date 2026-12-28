@@ -10,8 +10,10 @@ import type { MonthOption } from '../components/AttendanceList'
 import { BalanceCard } from '../components/BalanceCard'
 import { CollapsibleSection } from '../components/CollapsibleSection'
 import { GroupAttendanceSection } from '../components/GroupAttendanceSection'
+import { HomeworkCard } from '../components/HomeworkCard'
 import { ProfileHeader } from '../components/ProfileHeader'
 import { StudentInfoSection } from '../components/StudentInfoSection'
+import { useMyAssignments } from '../hooks/useMyAssignments'
 import { useMyAttendance } from '../hooks/useMyAttendance'
 import { useMyGroups } from '../hooks/useMyGroups'
 import { useMyStudentRecord } from '../hooks/useMyStudentRecord'
@@ -47,6 +49,7 @@ export function StudentDashboardPage() {
 
     const { data: student, error: studentError } = useMyStudentRecord(session.token)
     const attendanceQuery = useMyAttendance(session.token, selectedGroupId, Number(month))
+    const assignments = useMyAssignments(session.token)
 
     return (
         <AppShell
@@ -76,6 +79,11 @@ export function StudentDashboardPage() {
                         <EmptyState title={t('student.notFound')} description={t('student.notFoundHint')} />
                     </div>
                 )}
+
+                {/* Uy vazifasi — o'quvchi eng ko'p shu uchun kiradi, shuning uchun tepada. */}
+                <div className="mb-5">
+                    <HomeworkCard items={assignments.data ?? []} isLoading={assignments.isLoading} error={assignments.error} />
+                </div>
 
                 <div className="mb-5">
                     <BalanceCard student={student ?? null} />

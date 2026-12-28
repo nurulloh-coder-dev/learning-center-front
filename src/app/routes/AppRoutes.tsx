@@ -5,6 +5,9 @@ import { LoginPage } from '@/features/auth/pages/LoginPage'
 import { AttendancePage } from '@/features/attendance/pages/AttendancePage'
 import { CourseDetailPage } from '@/features/courses/pages/CourseDetailPage'
 import { CoursesPage } from '@/features/courses/pages/CoursesPage'
+import { HomeworkDoPage } from '@/features/homework/pages/HomeworkDoPage'
+import { HomeworkEditorPage } from '@/features/homework/pages/HomeworkEditorPage'
+import { HomeworkListPage } from '@/features/homework/pages/HomeworkListPage'
 import { ImportPage } from '@/features/import/pages/ImportPage'
 import { LeadReminder } from '@/features/leads/components/LeadReminder'
 import { LeadsPage } from '@/features/leads/pages/LeadsPage'
@@ -13,6 +16,7 @@ import { PaymentsPage } from '@/features/payments/pages/PaymentsPage'
 import { SettingsPage } from '@/features/settings/pages/SettingsPage'
 import { AppNavigation } from './AppNavigation'
 import { NotFoundPage } from './NotFoundPage'
+import { RequireHomeworkManagement } from './RequireHomeworkManagement'
 import { RequirePermission } from './RequirePermission'
 import { RequireRole } from './RequireRole'
 import { canManageLeads, PAYMENTS_ROLES } from './routeAccess'
@@ -84,6 +88,24 @@ export function AppRoutes() {
                     element={
                         <RequireRole roles={['ADMINISTRATOR', 'SUPER_ADMIN']}>
                             <CourseDetailPage />
+                        </RequireRole>
+                    }
+                />
+                {/* Vazifalar ombori — faqat HOMEWORK_MANAGEMENT ruxsati borlarga; o'quvchi esa bajaradi. */}
+                {['/homework', '/homework/new', '/homework/:homeworkId'].map((path) => (
+                    <Route key={path} path={path}
+                        element={
+                            <RequireHomeworkManagement>
+                                {path === '/homework' ? <HomeworkListPage /> : <HomeworkEditorPage />}
+                            </RequireHomeworkManagement>
+                        }
+                    />
+                ))}
+                <Route
+                    path="/homework/do/:assignmentId"
+                    element={
+                        <RequireRole roles={['STUDENT']}>
+                            <HomeworkDoPage />
                         </RequireRole>
                     }
                 />

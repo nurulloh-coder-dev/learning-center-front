@@ -1,15 +1,21 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { useT } from '@/shared/i18n'
+import { cn } from '@/shared/lib'
 import { Button, Input } from '@/shared/ui'
 import type { DraftError, GapPageDraft } from '../lib/contentDraft'
-import { checkGapText } from '../lib/gapSyntax'
+import { addGap, fromMarkup, remap, removeGap, segments, toMarkup, updateGap, type ComposerGap, type ComposerModel } from '../lib/gapComposer'
 import { errorsAt } from './draftErrorText'
 import { FieldError, RowControls, TextArea, Toggle } from './EditorBits'
-import { GapPreview } from './GapPreview'
+import { GapSettings } from './GapSettings'
+import { GapWordView } from './GapWordView'
+import { InfoTip } from './InfoTip'
+
+type Mode = 'text' | 'gaps'
 
 /**
- * Bitta sahifa: matn, uning ustida "bo'shliq qo'yish" tugmalari, pastida jonli
- * ko'rinish. Tugma belgilangan so'zni o'raydi — o'qituvchi qavslarni yodlamasin.
+ * Bitta sahifa. O'qituvchi ichki belgilarni (`[!…!]`, `[?…?]`) ko'rmaydi: "Matn" da
+ * oddiy matn yozadi, keyin bo'shliq tugmasini bosib matndagi so'zni tanlaydi.
+ * Belgili matn (backendga ketadigani) `lib/gapComposer.ts` da yig'iladi.
  */
 export function GapPageEditor({ page, index, count, errors, onChange, onMove, onRemove }: {
     page: GapPageDraft
@@ -21,48 +27,56 @@ export function GapPageEditor({ page, index, count, errors, onChange, onMove, on
     onRemove?: () => void
 }) {
     const { t } = useT()
-    const area = useRef<HTMLTextAreaElement>(null)
+    const model = fromMarkup(page.text)
+    const [mode, setMode] = useState<Mode>(model.plain.trim() ? 'gaps' : 'text')
+    const [picking, setPicking] = useState<ComposerGap['kind'] | null>(null)
+    const [selected, setSelected] = useState<number | null>(null)
+    const [dropped, setDropped] = useState(0)
     const [showImage, setShowImage] = useState(!!page.imageUrl)
     const name = t('hw.pageN', { n: index + 1 })
-    const gapCount = checkGapText(page.text).gaps.length
     const pageErrors = errorsAt(t, errors, page.key)
+    const commit = (next: ComposerModel) => onChange({ ...page, text: toMarkup(next) })
+    const selectedGap = model.gaps.find((g) => g.start === selected)
 
-    function wrap(kind: 'TEXT' | 'CHOICE') {
-        const el = area.current
-        if (!el) return
-        const { selectionStart: a, selectionEnd: b, value } = el
-        const word = value.slice(a, b).trim() || t('hw.gap.word')
-        const inserted = kind === 'TEXT' ? `[!${word}!]` : `[?${word}*|?]`
-        onChange({ ...page, text: value.slice(0, a) + inserted + value.slice(b) })
-        // Tanlov bo'shlig'ida kursor "|" dan keyin turadi — keyingi variantni darhol yozish uchun.
-        const caret = a + inserted.length - 2
-        requestAnimationFrame(() => {
-            el.focus()
-            el.setSelectionRange(caret, caret)
-        })
+    function startPicking(kind: ComposerGap['kind']) {
+        setSelected(null)
+        if (!model.plain.trim()) return setMode('text')
+        setMode('gaps')
+        setPicking(picking === kind ? null : kind)
     }
+
+    function pickWord(start: number, end: number) {
+        if (!picking) return
+        commit(addGap(model, start, end, picking))
+        // Tanlovda darhol boshqa variantlarni yozish oynasi ochiladi.
+        setSelected(picking === 'CHOICE' ? start : null)
+        setPicking(null)
+    }
+
+    // Faol tugma — boshqa variant; ustiga rang klassi qo'shilmaydi (qarama-qarshi klasslar).
+    const tab = (active: boolean) => (active ? 'primary' : 'secondary')
 
     return (
         <section aria-label={name} className="rounded-card border border-border-strong bg-surface-muted p-3 sm:p-4">
             <header className="mb-2 flex items-center justify-between gap-2">
                 <h4 className="text-sm font-semibold text-fg">
-                    {name} <span className="font-normal text-fg-muted">· {t('hw.gap.count', { count: gapCount })}</span>
+                    {name} <span className="font-normal text-fg-muted">· {t('hw.gap.count', { count: model.gaps.length })}</span>
                 </h4>
                 <RowControls name={name} index={index} count={count} onMove={onMove} onRemove={onRemove} />
             </header>
 
             <div className="mb-2 flex flex-wrap gap-2">
-                <Button size="sm" variant="secondary" onClick={() => wrap('TEXT')}>
-                    {t('hw.gap.insertTyped')}
+                <Button size="sm" variant={tab(mode === 'text')} aria-pressed={mode === 'text'}
+                    onClick={() => { setPicking(null); setSelected(null); setMode(mode === 'text' ? 'gaps' : 'text') }}>
+                    ✎ {t('hw.gap.modeText')}
                 </Button>
-                <Button size="sm" variant="secondary" onClick={() => wrap('CHOICE')}>
-                    {t('hw.gap.insertChoice')}
+                <Button size="sm" variant={tab(picking === 'TEXT')} aria-pressed={picking === 'TEXT'} onClick={() => startPicking('TEXT')}>
+                    ＿ {t('hw.gap.addTyped')}
                 </Button>
-                {!showImage && (
-                    <Button size="sm" variant="ghost" onClick={() => setShowImage(true)}>
-                        + {t('hw.mc.material.imageUrl')}
-                    </Button>
-                )}
+                <Button size="sm" variant={tab(picking === 'CHOICE')} aria-pressed={picking === 'CHOICE'} onClick={() => startPicking('CHOICE')}>
+                    ▾ {t('hw.gap.addChoice')}
+                </Button>
+                {!showImage && <Button size="sm" variant="ghost" onClick={() => setShowImage(true)}>+ {t('hw.mc.material.imageUrl')}</Button>}
             </div>
 
             {showImage && (
@@ -73,23 +87,43 @@ export function GapPageEditor({ page, index, count, errors, onChange, onMove, on
                 </div>
             )}
 
-            <TextArea ref={area} aria-label={t('hw.gap.text', { n: index + 1 })} value={page.text}
-                placeholder={t('hw.gap.placeholder')} className="min-h-28 font-mono text-[13px]"
-                aria-invalid={pageErrors.length > 0}
-                onChange={(e) => onChange({ ...page, text: e.target.value })} />
-            <p className="mt-1 text-xs text-fg-faint">{t('hw.gap.syntaxHint')}</p>
-            {pageErrors.map((text) => (
-                <FieldError key={text}>{text}</FieldError>
-            ))}
+            {mode === 'text' ? (
+                <>
+                    <TextArea aria-label={t('hw.gap.text', { n: index + 1 })} value={model.plain} placeholder={t('hw.gap.placeholder')}
+                        className="min-h-28 text-[15px]" autoFocus={!model.plain}
+                        onChange={(e) => {
+                            const next = remap(model, e.target.value)
+                            if (next.dropped) setDropped((n) => n + next.dropped)
+                            commit(next.model)
+                        }} />
+                    <p className="mt-1 text-xs text-fg-faint">{t('hw.gap.textHint')}</p>
+                </>
+            ) : (
+                <>
+                    <p className={cn('mb-1.5 text-xs', picking ? 'font-medium text-accent' : 'text-fg-faint')}>
+                        {picking ? t('hw.gap.pickWord') : model.gaps.length ? t('hw.gap.clickGap') : t('hw.gap.noGapsYet')}
+                    </p>
+                    <GapWordView parts={segments(model)} picking={!!picking} selected={selected} onWord={pickWord}
+                        onGap={(start) => { setPicking(null); setSelected(selected === start ? null : start) }} />
+                </>
+            )}
+            {dropped > 0 && <p role="status" className="mt-1 text-xs text-warning-fg">{t('hw.gap.dropped', { count: dropped })}</p>}
 
-            <div className="mt-3">
-                <GapPreview text={page.text} />
-            </div>
+            {selectedGap && (
+                <GapSettings gap={selectedGap} answer={model.plain.slice(selectedGap.start, selectedGap.end)}
+                    onChange={(patch) => commit(updateGap(model, selectedGap.start, patch))}
+                    onRemove={() => { commit(removeGap(model, selectedGap.start)); setSelected(null) }}
+                    onClose={() => setSelected(null)} />
+            )}
+            {pageErrors.map((text) => <FieldError key={text}>{text}</FieldError>)}
 
             <div className="mt-3 flex flex-col gap-2">
-                <Toggle checked={page.showWordBank} onChange={(showWordBank) => onChange({ ...page, showWordBank })}>
-                    {t('hw.gap.wordBank')}
-                </Toggle>
+                <span className="inline-flex items-center gap-2">
+                    <Toggle checked={page.showWordBank} onChange={(showWordBank) => onChange({ ...page, showWordBank })}>
+                        {t('hw.gap.wordBank')}
+                    </Toggle>
+                    <InfoTip label={t('hw.gap.wordBankWhat')}>{t('hw.gap.wordBankInfo')}</InfoTip>
+                </span>
                 {page.showWordBank && (
                     <Input aria-label={t('hw.gap.extraWords')} placeholder={t('hw.gap.extraWords')} value={page.extraWords}
                         onChange={(e) => onChange({ ...page, extraWords: e.target.value })} />

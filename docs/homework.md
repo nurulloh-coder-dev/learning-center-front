@@ -71,8 +71,15 @@ Tekshiruv: `canManageHomework` (`src/app/routes/routeAccess.ts`),
 - **Test:** sahifalar; har sahifada ixtiyoriy matn / rasm / audio (chip bilan qo'shiladi)
   va savollar. To'g'ri variant — radio. `answerIndex` faqat yuborishdan oldin variant
   kalitidan hisoblanadi, shuning uchun variant surilsa yoki o'chirilsa adashmaydi.
-- **Bo'shliq:** matn ustida "[!…!]" va "[?…?]" tugmalari belgilangan so'zni o'raydi;
-  pastda jonli ko'rinish (raqam va to'g'ri javob bilan). Sintaksis xatosi sahifa ostida.
+- **Bo'shliq:** o'qituvchi ichki belgilarni (`[!…!]`, `[?…?]`) **ko'rmaydi**. "Matn" da oddiy
+  matn yozadi; "Yoziladigan bo'shliq" yoki "Tanlanadigan bo'shliq" ni bosib, matndagi
+  so'zni bosadi — u bo'shliqqa aylanadi (ko'k yoki sariq yorliq). Tanlovda to'g'ri javob —
+  o'sha so'z, yana 1–2 ta boshqa variant yoziladi (**jami ko'pi bilan 3**,
+  `MAX_CHOICE_OPTIONS`); to'g'risining o'rni variantlardan hisoblanadi, doim birinchi emas.
+  Yorliq bosilsa — variantlar yoki "Bo'shliqni olib tashlash". Matn keyin tahrirlansa,
+  bo'shliqlar o'z so'zida qoladi; so'zi o'chsa — bo'shliq ham (ogohlantirish chiqadi).
+  Belgili matn `lib/gapComposer.ts` da yig'iladi; xato matnlarida ham belgilar o'rniga so'z.
+  "So'zlar bankini ko'rsatish" yonida (i) — nima qilishini tushuntiradi.
   "Matndan sahifalar" — `---` qatori yangi sahifa boshlaydi (backend `---` ni ko'rmaydi).
 - Saqlashdan oldin tekshiruv (`lib/contentDraft.ts` → `validateDraft`, `lib/gapSyntax.ts`).
 - **Id'lar saqlanadi.** Mavjud element tahrirlansa id qaytariladi — o'quvchi natijalari

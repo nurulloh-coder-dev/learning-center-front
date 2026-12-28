@@ -77,6 +77,8 @@ export interface FormField {
     optionsSource?: 'teachers' | 'groups' | 'branches' | 'freeTeachers' | 'levels' | 'courses'
     /** Variantlar ko'p bo'lsa — yozib qidiriladigan tanlagich. */
     searchable?: boolean
+    /** Bo'sh bo'lsa "Saqlash" yopiq turadi — backend baribir 400 qaytarardi. */
+    required?: boolean
 }
 
 export type ModalMode = 'create' | 'edit'

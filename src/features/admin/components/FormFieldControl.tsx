@@ -12,11 +12,36 @@ interface FormFieldControlProps {
     /** Berilsa — tanlagich shu qiymat bilan qulflanadi (yagona filial). */
     lockedValue?: string
     disabled: boolean
+    /** `select` dagi bo'sh variant matni; berilmasa "— Tanlang —". */
+    placeholder?: string
     onChange: (value: string) => void
 }
 
+/** Maydon nomi; majburiy bo'lsa yulduzcha (ekran o'quvchi nomga qo'shmaydi). */
+export function FieldLabel({ field }: { field: FormField }) {
+    const { t } = useT()
+    return (
+        <>
+            {t(field.labelKey)}
+            {field.required && (
+                <span aria-hidden="true" className="ml-0.5 text-danger">
+                    *
+                </span>
+            )}
+        </>
+    )
+}
+
 /** Konfiguratsiyadagi bitta maydonning boshqaruv elementi (`multiselect` dan tashqari). */
-export function FormFieldControl({ field, value, options, lockedValue, disabled, onChange }: FormFieldControlProps) {
+export function FormFieldControl({
+    field,
+    value,
+    options,
+    lockedValue,
+    disabled,
+    placeholder,
+    onChange,
+}: FormFieldControlProps) {
     const { t } = useT()
     const text = typeof value === 'string' ? value : ''
 
@@ -37,7 +62,7 @@ export function FormFieldControl({ field, value, options, lockedValue, disabled,
         const locked = lockedValue !== undefined
         return (
             <Select
-                placeholder={t('field.select')}
+                placeholder={placeholder ?? t('field.select')}
                 options={options}
                 disabled={locked || disabled}
                 value={locked ? lockedValue : text}

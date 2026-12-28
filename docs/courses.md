@@ -65,6 +65,9 @@ Yangi narsa qo'shish: kursga yangi maydon (masalan tavsif) — `CourseDto`
   `GET /teacher/filter-for-group-create?…&levelId=` (tahrirlashda `groupId=`)
   faqat **shu kursdan** va shu vaqtda bo'sh o'qituvchilarni qaytaradi.
   Backend boshqa kurs o'qituvchisini `teacher.course.mismatch` bilan rad etadi.
+- Mos o'qituvchi bo'lmasa tanlagichda "— Tanlang —" o'rniga "Mos o'qituvchi yo'q" turadi.
+- **Majburiy maydonlar** (`FormField.required`, yulduzcha bilan) to'ldirilmaguncha
+  "Saqlash" yopiq va nima yetishmasligi yoziladi — so'rov umuman ketmaydi.
 - **Xona bandligi** — `GET /group/room-conflicts?branchId&room&dayType&startTime&endTime[&excludeGroupId]`.
   Bu faqat ogohlantirish: administrator baribir saqlay oladi (eski guruh yangisi
   boshlanishidan oldin tugashi mumkin).

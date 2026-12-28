@@ -185,6 +185,7 @@ describe('groups form config', () => {
             key: 'startDate',
             labelKey: 'group.startDate',
             type: 'date',
+            required: true,
         })
     })
 

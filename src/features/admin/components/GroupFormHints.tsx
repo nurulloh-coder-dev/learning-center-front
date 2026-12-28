@@ -2,7 +2,7 @@ import { useSession } from '@/app/providers/useAuth'
 import { useT } from '@/shared/i18n'
 import type { TeacherPickerState } from '../hooks/useGroupTeacherOptions'
 import { useRoomConflicts } from '../hooks/useRoomConflicts'
-import type { FormValues, ModalMode } from '../types'
+import type { FormField, FormValues, ModalMode } from '../types'
 import { RoomConflictNotice } from './RoomConflictNotice'
 
 function asString(value: unknown): string {
@@ -44,4 +44,27 @@ export function TeacherPickerHint({ state }: { state: TeacherPickerState }) {
               ? 'group.teacherLoading'
               : 'group.teacherEmpty'
     return <p className="text-xs leading-snug text-fg-muted">{t(key)}</p>
+}
+
+/** Guruh formasidagi maydon ostidagi izohlar: o'qituvchi holati va xona bandligi. */
+export function GroupFieldHints({
+    field,
+    mode,
+    values,
+    initialValues,
+    soleBranchId,
+    teacherState,
+}: {
+    field: FormField
+    mode: ModalMode
+    values: FormValues
+    initialValues: FormValues
+    soleBranchId?: string
+    teacherState: TeacherPickerState
+}) {
+    if (field.optionsSource === 'freeTeachers') return <TeacherPickerHint state={teacherState} />
+    if (field.key === 'room') {
+        return <GroupRoomConflicts mode={mode} values={values} initialValues={initialValues} soleBranchId={soleBranchId} />
+    }
+    return null
 }

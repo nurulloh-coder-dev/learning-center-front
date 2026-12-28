@@ -5,8 +5,8 @@
  * keyin `ru/` va `en/` dagi shu nomli faylga.
  */
 export const homework = {
-    'hw.title': 'Uy vazifalari',
-    'hw.subtitle': 'Vazifa bir marta tuziladi — dars nomi mos kelsa, guruhga o‘zi beriladi.',
+    'hw.title': 'Vazifalar ombori',
+    'hw.subtitle': 'Uy vazifalari shu yerda saqlanadi: bir marta tuziladi, dars nomi mos kelsa guruhga o‘zi beriladi.',
     'hw.new': 'Yangi vazifa',
     'hw.delete': 'Vazifani o‘chirish',
     'hw.deleteConfirm': 'Vazifa barcha guruhlardan o‘chadi. O‘chirilsinmi?',
@@ -57,7 +57,7 @@ export const homework = {
     'hw.list.allLevels': 'Barcha darajalar',
     'hw.list.search': 'Nomi bo‘yicha qidirish',
     'hw.list.contents': '{{count}} ta bo‘lim',
-    'hw.list.empty': 'Hali uy vazifasi yo‘q',
+    'hw.list.empty': 'Omborda hali vazifa yo‘q',
     'hw.list.emptyHint': 'Vazifa so‘z, test va bo‘shliqli matn bo‘limlaridan tuziladi.',
     'hw.list.noMatch': 'Bu filtr bo‘yicha vazifa topilmadi',
 

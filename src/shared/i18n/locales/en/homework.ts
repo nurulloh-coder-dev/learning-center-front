@@ -2,8 +2,8 @@ import type { HomeworkKeys } from '../uz/homework'
 
 /** Homework. (inglizcha) */
 export const homework: Record<HomeworkKeys, string> = {
-    'hw.title': 'Homework',
-    'hw.subtitle': 'Build a homework once — when its title matches a lesson, the group gets it automatically.',
+    'hw.title': 'Homework storage',
+    'hw.subtitle': 'Homework is kept here: build it once, and when its title matches a lesson, the group gets it automatically.',
     'hw.new': 'New homework',
     'hw.delete': 'Delete homework',
     'hw.deleteConfirm': 'The homework is removed from every group. Delete it?',
@@ -54,7 +54,7 @@ export const homework: Record<HomeworkKeys, string> = {
     'hw.list.allLevels': 'All levels',
     'hw.list.search': 'Search by title',
     'hw.list.contents': '{{count}} sections',
-    'hw.list.empty': 'No homework yet',
+    'hw.list.empty': 'The storage is empty',
     'hw.list.emptyHint': 'A homework is made of sections: words, a test and texts with gaps.',
     'hw.list.noMatch': 'No homework matches this filter',
 

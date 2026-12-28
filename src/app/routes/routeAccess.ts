@@ -20,3 +20,12 @@ export function canManageLeads(session: Pick<Session, 'role' | 'permissions'>): 
     return session.role === 'ADMINISTRATOR' && session.permissions.includes('LEAD_MANAGEMENT')
 }
 
+
+/**
+ * Vazifalar ombori (`/homework`) — faqat tokenida `HOMEWORK_MANAGEMENT` bor odamga,
+ * roli qanday bo'lishidan qat'i nazar (o'qituvchi ham, administrator ham).
+ * Super admin ham bundan mustasno EMAS: ruxsatni backend o'zi beradi va oladi.
+ */
+export function canManageHomework(session: Pick<Session, 'permissions'>): boolean {
+    return session.permissions.includes('HOMEWORK_MANAGEMENT')
+}

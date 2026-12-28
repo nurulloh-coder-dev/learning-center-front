@@ -11,11 +11,23 @@ darajada **xuddi shu nomli** vazifa bo'lsa, u o'sha guruhga beriladi
 (`HomeworkAssignmentService`). Shuning uchun tahrirlagichda nom yonida izoh turadi.
 Oldin ochilgan darslarga keyin yaratilgan vazifa avtomatik berilmaydi.
 
+## Kim ko'radi
+
+**Vazifalar ombori** (`/homework`, menyudagi band) — faqat tokenidagi `permissions`
+ro'yxatida `HOMEWORK_MANAGEMENT` bor odamga, **roli qanday bo'lishidan qat'i nazar**
+(o'qituvchi, administrator; super admin ham bundan mustasno emas). Ruxsatni
+berish va olish — backendda (`Permission` enum'i, `UserOrganization.permissions`);
+super-admin formasidagi ruxsat belgilari ro'yxatiga u ataylab qo'shilmagan.
+Tekshiruv: `canManageHomework` (`src/app/routes/routeAccess.ts`),
+`RequireHomeworkManagement`. Bu ham HIMOYA EMAS — backenddagi `HomeworkController`
+hozir rol bo'yicha ochiq (`SUPER_ADMIN`, `ADMINISTRATOR`, `TEACHER`); uni
+`hasAuthority('HOMEWORK_MANAGEMENT')` ga o'tkazish kerak.
+
 ## Ekranlar
 
 | Yo'l | Kim | Nima |
 | --- | --- | --- |
-| `/homework` | o'qituvchi, administrator, super-admin | Ro'yxat: kurs, daraja, nom bo'yicha filtr |
+| `/homework` | `HOMEWORK_MANAGEMENT` ruxsati borlar | **Vazifalar ombori**: kurs, daraja, nom bo'yicha filtr |
 | `/homework/new` | ↑ | Yangi vazifa — hammasi bitta `POST` bilan yaratiladi |
 | `/homework/:id` | ↑ | Tahrirlash — nom va har bo'lim **alohida** saqlanadi |
 | `/homework/do/:assignmentId` | o'quvchi | Bajarish; kirish — dashboarddagi "Uy vazifalari" kartasi |

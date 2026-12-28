@@ -13,12 +13,19 @@ export const ADMIN_PERMISSIONS = [
 export type AdminPermission = (typeof ADMIN_PERMISSIONS)[number]
 
 /**
+ * Tokendagi barcha ruxsatlar. `HOMEWORK_MANAGEMENT` administrator ro'yxatida
+ * (`ADMIN_PERMISSIONS`) yo'q: uni har qanday rolga backendning o'zi beradi,
+ * super-admin formasida esa belgilanmaydi.
+ */
+export type Permission = AdminPermission | 'HOMEWORK_MANAGEMENT'
+
+/**
  * JWT ichidagi claim'lar. `role` ataylab oddiy string: backend yangi rol
  * qo'shsa build yiqilmasligi, balki App'dagi `default` shoxiga tushishi kerak.
  */
 export interface JwtClaims {
     role?: string
-    permissions?: AdminPermission[]
+    permissions?: Permission[]
     /**
      * Kirilgan markaz. Bitta odam bir nechta markazga a'zo bo'lishi mumkin,
      * shuning uchun bu "qaysi markazga kirdi" degani — `userId` kabi qat'iy
@@ -34,7 +41,7 @@ export interface Session {
     role: string
     claims: JwtClaims
     /** Faqat `ADMINISTRATOR` uchun ma'noli; boshqa rollarda bo'sh massiv. */
-    permissions: AdminPermission[]
+    permissions: Permission[]
 }
 
 /**

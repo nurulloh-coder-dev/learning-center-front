@@ -16,6 +16,7 @@ import { PaymentsPage } from '@/features/payments/pages/PaymentsPage'
 import { SettingsPage } from '@/features/settings/pages/SettingsPage'
 import { AppNavigation } from './AppNavigation'
 import { NotFoundPage } from './NotFoundPage'
+import { RequireHomeworkManagement } from './RequireHomeworkManagement'
 import { RequirePermission } from './RequirePermission'
 import { RequireRole } from './RequireRole'
 import { canManageLeads, PAYMENTS_ROLES } from './routeAccess'
@@ -90,13 +91,13 @@ export function AppRoutes() {
                         </RequireRole>
                     }
                 />
-                {/* Uy vazifalari: o'qituvchi tuzadi (backend ham shu uch rolga ochiq), o'quvchi bajaradi. */}
+                {/* Vazifalar ombori — faqat HOMEWORK_MANAGEMENT ruxsati borlarga; o'quvchi esa bajaradi. */}
                 {['/homework', '/homework/new', '/homework/:homeworkId'].map((path) => (
                     <Route key={path} path={path}
                         element={
-                            <RequireRole roles={['ADMINISTRATOR', 'SUPER_ADMIN', 'TEACHER']}>
+                            <RequireHomeworkManagement>
                                 {path === '/homework' ? <HomeworkListPage /> : <HomeworkEditorPage />}
-                            </RequireRole>
+                            </RequireHomeworkManagement>
                         }
                     />
                 ))}

@@ -2,8 +2,8 @@ import type { HomeworkKeys } from '../uz/homework'
 
 /** Домашние задания. (ruscha) */
 export const homework: Record<HomeworkKeys, string> = {
-    'hw.title': 'Домашние задания',
-    'hw.subtitle': 'Задание создаётся один раз — если название совпадает с уроком, группа получает его сама.',
+    'hw.title': 'Хранилище заданий',
+    'hw.subtitle': 'Здесь хранятся домашние задания: создаются один раз, и если название совпадает с уроком, группа получает задание сама.',
     'hw.new': 'Новое задание',
     'hw.delete': 'Удалить задание',
     'hw.deleteConfirm': 'Задание удалится у всех групп. Удалить?',
@@ -54,7 +54,7 @@ export const homework: Record<HomeworkKeys, string> = {
     'hw.list.allLevels': 'Все уровни',
     'hw.list.search': 'Поиск по названию',
     'hw.list.contents': 'Разделов: {{count}}',
-    'hw.list.empty': 'Домашних заданий пока нет',
+    'hw.list.empty': 'В хранилище пока нет заданий',
     'hw.list.emptyHint': 'Задание состоит из разделов: слова, тест и текст с пропусками.',
     'hw.list.noMatch': 'По этому фильтру заданий нет',
 

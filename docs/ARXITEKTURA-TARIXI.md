@@ -143,7 +143,7 @@ bo'ldi. 250 qatorlik chegara — o'sha tajribadan.
 
 O'quvchi bitta markazda ikki guruhda o'qishi mumkin. Har endpoint "hamma guruhlar bo'yicha"
 ro'yxat qaytarsa, backend so'rovlari murakkablashadi va ekran chalkashadi. Shuning uchun
-o'quvchi kartalardan **bitta hozirgi guruhni** tanlaydi, tanlov brauzerda saqlanadi, frontend esa
+o'quvchi sozlamalardagi kartalardan **bitta hozirgi guruhni** tanlaydi, tanlov brauzerda saqlanadi, frontend esa
 `groupId` ni kerakli so'rovlarga qo'shib yuboradi — backend faqat shu guruhga tegishli javob
 beradi va o'quvchi a'zo bo'lmagan guruhni rad etadi. Hozircha uy vazifasi kartasi shunday;
 boshqa o'quvchi so'rovlari ham asta-sekin shu tartibga o'tadi.

@@ -22,6 +22,16 @@ describe('AppShell', () => {
         expect(screen.getByText('Lidlar')).toBeInTheDocument()
         expect(screen.getAllByRole('button', { name: 'Forma havolasi' })).toHaveLength(1)
     })
+
+    // O'quvchi ekranlarida til faqat sozlamalarda tanlanadi.
+    it('hides the language switch when asked to', () => {
+        const { unmount } = renderWithProviders(<AppShell subtitle="Bosh sahifa" token="t" onSignOut={vi.fn()}><p>kontent</p></AppShell>)
+        expect(screen.getByRole('radiogroup', { name: 'Til' })).toBeInTheDocument()
+        unmount()
+
+        renderWithProviders(<AppShell subtitle="Bosh sahifa" token="t" onSignOut={vi.fn()} showLocaleSwitch={false}><p>kontent</p></AppShell>)
+        expect(screen.queryByRole('radiogroup', { name: 'Til' })).not.toBeInTheDocument()
+    })
 })
 
 describe('AppShell navigation', () => {

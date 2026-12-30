@@ -21,6 +21,8 @@ const ROLE_LABEL_KEY: Record<Role, TranslationKey> = {
 interface ProfileMenuProps {
     token: string
     onSignOut: () => void
+    /** `false` — telefondagi til tanlagich ham chiqmaydi (`AppShell` dagi bilan bir xil). */
+    showLocaleSwitch?: boolean
 }
 
 /**
@@ -30,7 +32,7 @@ interface ProfileMenuProps {
  * menyu ichida yashirinmasin. Telefonda tepa panelda til tanlagichga joy
  * yo'q, shuning uchun u shu menyuga tushadi.
  */
-export function ProfileMenu({ token, onSignOut }: ProfileMenuProps) {
+export function ProfileMenu({ token, onSignOut, showLocaleSwitch = true }: ProfileMenuProps) {
     const { t } = useT()
     const navigate = useNavigate()
     const { data: me } = useMe(token)
@@ -110,9 +112,11 @@ export function ProfileMenu({ token, onSignOut }: ProfileMenuProps) {
                         {t('nav.settings')}
                     </button>
 
-                    <div className="px-2 py-2 sm:hidden">
-                        <LocaleSwitch />
-                    </div>
+                    {showLocaleSwitch && (
+                        <div className="px-2 py-2 sm:hidden">
+                            <LocaleSwitch />
+                        </div>
+                    )}
 
                     <div className="my-1.5 border-t border-border-base" />
 

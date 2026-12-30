@@ -41,6 +41,16 @@ export const settings = {
     'settings.setMainError': 'Asosiy rasmni o‘zgartirishda xatolik yuz berdi.',
     'settings.deleteError': 'Rasmni o‘chirishda xatolik yuz berdi.',
     'settings.uploadedProfileImage': 'Yuklangan profil rasmi',
+    'settings.myGroups': 'Guruhlarim',
+    'settings.myGroupsHint': 'Bosh sahifadagi uy vazifasi va davomat tanlangan guruh bo‘yicha ko‘rsatiladi.',
+    'settings.myGroup': 'Mening guruhim',
+    'settings.myGroupHint': 'Guruh, o‘qituvchi, xona va hozirgi dars.',
+    'settings.groupTeacher': 'O‘qituvchi',
+    'settings.groupRoom': 'Xona',
+    'settings.currentLesson': 'Hozirgi dars',
+    'settings.noLessonYet': 'hali boshlanmagan',
+    'settings.activeGroup': 'Hozir tanlangan',
+    'settings.switchGroup': 'Shu guruhga o‘tish',
 } as const
 
 export type SettingsKeys = keyof typeof settings

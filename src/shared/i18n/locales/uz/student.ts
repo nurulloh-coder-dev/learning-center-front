@@ -30,13 +30,6 @@ export const student = {
     'student.homeworkProgress': '{{title}} vazifasi bo‘yicha natija',
     'student.homeworkStart': 'Boshlash',
     'student.homeworkDone': 'Bajarildi',
-    'student.myGroups': 'Guruhlarim',
-    'student.teacherLabel': 'O‘qituvchi',
-    'student.roomLabel': 'Xona',
-    'student.currentLesson': 'Hozirgi dars',
-    'student.noLessonYet': 'hali boshlanmagan',
-    'student.activeGroup': 'Hozir tanlangan',
-    'student.switchGroup': 'Shu guruhga o‘tish',
 } as const
 
 export type StudentKeys = keyof typeof student

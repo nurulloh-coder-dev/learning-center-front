@@ -92,12 +92,16 @@ Tekshiruv: `canManageHomework` (`src/app/routes/routeAccess.ts`),
 
 ### O'quvchi
 
-- Dashboard tepasida guruh kartalari (`GET /student/groups`): guruh, o'qituvchi, xona, daraja,
-  hozirgi dars. Bir nechta guruhda bittasi "Hozir tanlangan", qolganlarida "Shu guruhga o'tish".
-  Tanlov brauzerda saqlanadi (`features/student/lib/activeGroup.ts`, kalitda foydalanuvchi va
-  markaz) — backend uni saqlamaydi, frontend `groupId` ni so'rovga qo'shadi.
-- Kartalar ostida tanlangan guruhning **oxirgi** vazifasi (`GET /student/assignment?groupId=`),
-  foiz chizig'i bilan. Davomat bo'limi ham shu guruhni ko'rsatadi (alohida tanlagich yo'q).
+- Bosh sahifada **eng tepada** hozirgi guruhning oxirgi vazifasi
+  (`GET /student/assignment?groupId=`), foiz chizig'i bilan — o'quvchi kirgan zahoti shuni ko'radi.
+  Davomat va profil sarlavhasi ham shu guruh bo'yicha.
+- Guruh **sozlamalarda** almashtiriladi: kartalar (`GET /student/groups`) — guruh, o'qituvchi,
+  xona, daraja, hozirgi dars. Bir nechta guruhda bittasi "Hozir tanlangan", qolganlarida
+  "Shu guruhga o'tish". Bitta guruhda belgi ham, tugma ham yo'q, `groupId` baribir yuboriladi.
+- Tanlov brauzerda saqlanadi (`shared/lib/activeGroup.ts`, `shared/hooks/useActiveGroup.ts`;
+  kalitda foydalanuvchi va markaz) — backend uni saqlamaydi, frontend `groupId` ni so'rovga qo'shadi.
+- O'quvchi ekranlarida (bosh sahifa, vazifa bajarish, sozlamalar) tepadagi til tanlagich yo'q —
+  til faqat sozlamalarning "Ko'rinish" bo'limida (`AppShell` → `showLocaleSwitch={false}`).
 - Vazifa sahifasi: bo'limlar ro'yxati va umumiy foiz; bo'lim bosilsa — bitta oyna:
   "3 / 12", chiziq, Orqaga / Keyingi, oxirida "Tugatish". Javoblar faqat brauzerda
   turadi, bo'lim **bitta** `POST /attempt` bilan topshiriladi.

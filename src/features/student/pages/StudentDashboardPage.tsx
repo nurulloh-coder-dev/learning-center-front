@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useAuth, useSession } from '@/app/providers/useAuth'
 import { useTheme } from '@/app/providers/useTheme'
 import { errorMessage } from '@/shared/api'
-import { useMe } from '@/shared/hooks'
+import { useActiveGroup, useMe } from '@/shared/hooks'
 import { useT } from '@/shared/i18n'
 import { AppShell, Button, EmptyState, ErrorBox, Panel } from '@/shared/ui'
 import type { MonthOption } from '../components/AttendanceList'
@@ -11,12 +11,9 @@ import { BalanceCard } from '../components/BalanceCard'
 import { CollapsibleSection } from '../components/CollapsibleSection'
 import { GroupAttendanceSection } from '../components/GroupAttendanceSection'
 import { HomeworkCard } from '../components/HomeworkCard'
-import { MyGroupCards } from '../components/MyGroupCards'
 import { ProfileHeader } from '../components/ProfileHeader'
 import { StudentInfoSection } from '../components/StudentInfoSection'
-import { useActiveGroup } from '../hooks/useActiveGroup'
 import { useMyAssignment } from '../hooks/useMyAssignment'
-import { useMyGroupCards } from '../hooks/useMyGroupCards'
 import { useMyAttendance } from '../hooks/useMyAttendance'
 import { useMyGroups } from '../hooks/useMyGroups'
 import { useMyStudentRecord } from '../hooks/useMyStudentRecord'
@@ -41,11 +38,9 @@ export function StudentDashboardPage() {
     const groupsQuery = useMyGroups(session.token)
     const groups = useMemo(() => groupsQuery.data ?? [], [groupsQuery.data])
 
-    // Hozirgi guruh kartalardan tanlanadi va brauzerda saqlanadi; vazifa, davomat
-    // va profil sarlavhasi shu guruh bo'yicha ko'rsatiladi.
-    const cardsQuery = useMyGroupCards(session.token)
-    const cards = useMemo(() => cardsQuery.data ?? [], [cardsQuery.data])
-    const { activeGroupId: selectedGroupId, switchGroup } = useActiveGroup(session.claims, cards.map((card) => card.groupId))
+    // Hozirgi guruh sozlamalarda tanlanadi va brauzerda saqlanadi (bitta guruhda —
+    // o'sha). Vazifa, davomat va profil sarlavhasi shu guruh bo'yicha ko'rsatiladi.
+    const { activeGroupId: selectedGroupId } = useActiveGroup(session.token, session.claims)
     const selectedGroup = groups.find((group) => group.id === selectedGroupId)
 
     const { data: student, error: studentError } = useMyStudentRecord(session.token)
@@ -59,8 +54,14 @@ export function StudentDashboardPage() {
             token={session.token}
             theme={theme}
             toggleTheme={toggleTheme}
+            showLocaleSwitch={false}
         >
             <div className="mx-auto max-w-2xl">
+                {/* Uy vazifasi — o'quvchi eng ko'p shu uchun kiradi: kirgan zahoti birinchi shu ko'rinadi. */}
+                <div className="mb-5">
+                    <HomeworkCard item={assignment.data ?? null} isLoading={assignment.isLoading} error={assignment.error} />
+                </div>
+
                 {isLoading && (
                     <Panel className="mb-5 py-8 text-center font-mono text-sm text-fg-faint">
                         {t('common.loading')}
@@ -81,15 +82,6 @@ export function StudentDashboardPage() {
                     </div>
                 )}
 
-                <div className="mb-5">
-                    <MyGroupCards groups={cards} activeGroupId={selectedGroupId} onSwitch={switchGroup}
-                        isLoading={cardsQuery.isLoading} error={cardsQuery.error} />
-                </div>
-
-                {/* Uy vazifasi — o'quvchi eng ko'p shu uchun kiradi, shuning uchun tepada. */}
-                <div className="mb-5">
-                    <HomeworkCard item={assignment.data ?? null} isLoading={assignment.isLoading} error={assignment.error} />
-                </div>
 
                 <div className="mb-5">
                     <BalanceCard student={student ?? null} />

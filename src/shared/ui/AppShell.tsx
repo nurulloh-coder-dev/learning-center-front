@@ -32,6 +32,11 @@ interface AppShellProps {
     mainClassName?: string
     /** Chap menyu ostidagi kartochka (telefonda drawer ichida ham). */
     sidebarFooter?: ReactNode
+    /**
+     * Tepadagi (telefonda — profil menyusidagi) til tanlagich. O'quvchi ekranlarida
+     * `false`: til sozlamalar sahifasida tanlanadi, bosh sahifada chalg'itmasin.
+     */
+    showLocaleSwitch?: boolean
     children: ReactNode
 }
 
@@ -54,6 +59,7 @@ export function AppShell({
     nav,
     mainClassName,
     sidebarFooter,
+    showLocaleSwitch = true,
     children,
 }: AppShellProps) {
     const { t } = useT()
@@ -96,11 +102,13 @@ export function AppShell({
                         {/* Til, tema, profil. Telefonda til profil menyusiga
                             o'tadi — sarlavhaga joy qolsin. */}
                         <div className={cn('ml-auto flex shrink-0 items-center gap-2', actions != null && 'lg:ml-0')}>
-                            <div className="hidden sm:block">
-                                <LocaleSwitch />
-                            </div>
+                            {showLocaleSwitch && (
+                                <div className="hidden sm:block">
+                                    <LocaleSwitch />
+                                </div>
+                            )}
                             {toggleTheme && <ThemeToggle theme={theme} toggleTheme={toggleTheme} />}
-                            <ProfileMenu token={token} onSignOut={onSignOut} />
+                            <ProfileMenu token={token} onSignOut={onSignOut} showLocaleSwitch={showLocaleSwitch} />
                         </div>
                     </div>
 

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { fetchMyAssignment, fetchMyGroupCards, fetchMyStudent } from './studentApi'
+import { fetchMyAssignment, fetchMyStudent } from './studentApi'
 
 function mockFetch(text: string) {
     const fetchMock = vi.fn().mockResolvedValue({
@@ -50,14 +50,5 @@ describe('group-scoped student requests', () => {
         mockFetch('')
 
         expect(await fetchMyAssignment('fake-token', 'g-2')).toBeNull()
-    })
-
-    it('reads the group cards from `/student/groups`', async () => {
-        const fetchMock = mockFetch('[{"groupId":"g1","groupName":"EN-303","teacherName":null,"room":null,"levelName":null,"currentLesson":"1.1"}]')
-
-        const cards = await fetchMyGroupCards('fake-token')
-
-        expect(String(fetchMock.mock.calls[0][0])).toBe('/api/v1/student/groups')
-        expect(cards[0].currentLesson).toBe('1.1')
     })
 })

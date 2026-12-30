@@ -27,11 +27,4 @@ export const student: Record<StudentKeys, string> = {
     'student.homeworkProgress': 'Результат по заданию {{title}}',
     'student.homeworkStart': 'Начать',
     'student.homeworkDone': 'Выполнено',
-    'student.myGroups': 'Мои группы',
-    'student.teacherLabel': 'Преподаватель',
-    'student.roomLabel': 'Кабинет',
-    'student.currentLesson': 'Текущий урок',
-    'student.noLessonYet': 'ещё не начались',
-    'student.activeGroup': 'Выбрана сейчас',
-    'student.switchGroup': 'Перейти в эту группу',
 }

@@ -200,7 +200,8 @@ src/
                               *Classes.ts (klass jadvallari) …
     lib/                      format, jwt, cn, csv
     hooks/                    bir nechta bo'lim ishlatadigan so'rovlar
-                              (useMe, useGroupInfo, useAttendanceRecords)
+                              (useMe, useGroupInfo, useAttendanceRecords,
+                              useActiveGroup — o'quvchining hozirgi guruhi)
     i18n/                     translate, useT, locales/{uz,ru,en}/<bo'lim>.ts
     types/                    backend DTO tiplari mavzu bo'yicha;
                               index.ts hammasini re-export qiladi

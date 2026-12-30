@@ -1,5 +1,5 @@
 import { apiFetch } from '@/shared/api'
-import type { GroupDto, HomeworkAssignmentSummaryDto, MyAttendanceDto, StudentDto, StudentGroupCardDto } from '@/shared/types'
+import type { GroupDto, HomeworkAssignmentSummaryDto, MyAttendanceDto, StudentDto } from '@/shared/types'
 
 const GROUP_ENDPOINT = '/group'
 const ATTENDANCE_ENDPOINT = '/attendance'
@@ -41,11 +41,6 @@ export async function fetchMyAttendance(
             params: { previousMonths },
         })) ?? []
     )
-}
-
-/** Guruh kartalari: guruh, o'qituvchi, xona, daraja va hozirgi dars. */
-export async function fetchMyGroupCards(token: string): Promise<StudentGroupCardDto[]> {
-    return (await apiFetch<StudentGroupCardDto[]>(`${STUDENT_ENDPOINT}/groups`, { token })) ?? []
 }
 
 /**

@@ -11,9 +11,12 @@ import { BalanceCard } from '../components/BalanceCard'
 import { CollapsibleSection } from '../components/CollapsibleSection'
 import { GroupAttendanceSection } from '../components/GroupAttendanceSection'
 import { HomeworkCard } from '../components/HomeworkCard'
+import { MyGroupCards } from '../components/MyGroupCards'
 import { ProfileHeader } from '../components/ProfileHeader'
 import { StudentInfoSection } from '../components/StudentInfoSection'
-import { useMyAssignments } from '../hooks/useMyAssignments'
+import { useActiveGroup } from '../hooks/useActiveGroup'
+import { useMyAssignment } from '../hooks/useMyAssignment'
+import { useMyGroupCards } from '../hooks/useMyGroupCards'
 import { useMyAttendance } from '../hooks/useMyAttendance'
 import { useMyGroups } from '../hooks/useMyGroups'
 import { useMyStudentRecord } from '../hooks/useMyStudentRecord'
@@ -31,8 +34,6 @@ export function StudentDashboardPage() {
     const { theme, toggleTheme } = useTheme()
     const navigate = useNavigate()
 
-    // Bo'sh satr = "hali tanlanmagan"; bunda ro'yxatdagi birinchi guruh olinadi.
-    const [pickedGroupId, setPickedGroupId] = useState('')
     const [month, setMonth] = useState<MonthOption>('1')
 
     const { data: me, isLoading, error } = useMe(session.token)
@@ -40,16 +41,16 @@ export function StudentDashboardPage() {
     const groupsQuery = useMyGroups(session.token)
     const groups = useMemo(() => groupsQuery.data ?? [], [groupsQuery.data])
 
-    // Tanlangan guruh ro'yxatdan tushib qolsa, birinchisiga o'tamiz — o'quvchi
-    // bitta guruhda bo'lsa bu qiymat o'zi shu guruh bo'lib qoladi.
-    const selectedGroupId = groups.some((group) => group.id === pickedGroupId)
-        ? pickedGroupId
-        : (groups[0]?.id ?? '')
+    // Hozirgi guruh kartalardan tanlanadi va brauzerda saqlanadi; vazifa, davomat
+    // va profil sarlavhasi shu guruh bo'yicha ko'rsatiladi.
+    const cardsQuery = useMyGroupCards(session.token)
+    const cards = useMemo(() => cardsQuery.data ?? [], [cardsQuery.data])
+    const { activeGroupId: selectedGroupId, switchGroup } = useActiveGroup(session.claims, cards.map((card) => card.groupId))
     const selectedGroup = groups.find((group) => group.id === selectedGroupId)
 
     const { data: student, error: studentError } = useMyStudentRecord(session.token)
     const attendanceQuery = useMyAttendance(session.token, selectedGroupId, Number(month))
-    const assignments = useMyAssignments(session.token)
+    const assignment = useMyAssignment(session.token, selectedGroupId)
 
     return (
         <AppShell
@@ -80,9 +81,14 @@ export function StudentDashboardPage() {
                     </div>
                 )}
 
+                <div className="mb-5">
+                    <MyGroupCards groups={cards} activeGroupId={selectedGroupId} onSwitch={switchGroup}
+                        isLoading={cardsQuery.isLoading} error={cardsQuery.error} />
+                </div>
+
                 {/* Uy vazifasi — o'quvchi eng ko'p shu uchun kiradi, shuning uchun tepada. */}
                 <div className="mb-5">
-                    <HomeworkCard items={assignments.data ?? []} isLoading={assignments.isLoading} error={assignments.error} />
+                    <HomeworkCard item={assignment.data ?? null} isLoading={assignment.isLoading} error={assignment.error} />
                 </div>
 
                 <div className="mb-5">
@@ -91,10 +97,7 @@ export function StudentDashboardPage() {
 
                 <CollapsibleSection title={t('student.groupAttendanceSection')} defaultOpen>
                     <GroupAttendanceSection
-                        groups={groups}
-                        selectedGroupId={selectedGroupId}
                         selectedGroup={selectedGroup}
-                        onSelectGroup={setPickedGroupId}
                         groupsLoading={groupsQuery.isLoading}
                         groupsError={groupsQuery.error}
                         attendanceEntries={attendanceQuery.entries}

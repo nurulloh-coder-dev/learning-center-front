@@ -92,7 +92,12 @@ Tekshiruv: `canManageHomework` (`src/app/routes/routeAccess.ts`),
 
 ### O'quvchi
 
-- Dashboard tepasida vazifalar (`GET /student/assignments`), foiz chizig'i bilan.
+- Dashboard tepasida guruh kartalari (`GET /student/groups`): guruh, o'qituvchi, xona, daraja,
+  hozirgi dars. Bir nechta guruhda bittasi "Hozir tanlangan", qolganlarida "Shu guruhga o'tish".
+  Tanlov brauzerda saqlanadi (`features/student/lib/activeGroup.ts`, kalitda foydalanuvchi va
+  markaz) — backend uni saqlamaydi, frontend `groupId` ni so'rovga qo'shadi.
+- Kartalar ostida tanlangan guruhning **oxirgi** vazifasi (`GET /student/assignment?groupId=`),
+  foiz chizig'i bilan. Davomat bo'limi ham shu guruhni ko'rsatadi (alohida tanlagich yo'q).
 - Vazifa sahifasi: bo'limlar ro'yxati va umumiy foiz; bo'lim bosilsa — bitta oyna:
   "3 / 12", chiziq, Orqaga / Keyingi, oxirida "Tugatish". Javoblar faqat brauzerda
   turadi, bo'lim **bitta** `POST /attempt` bilan topshiriladi.
@@ -121,7 +126,8 @@ Tekshiruv: `canManageHomework` (`src/app/routes/routeAccess.ts`),
 | `PUT /homework/{id}` | Nom, kurs, daraja |
 | `PUT /homework/{id}/content` | Bitta bo'limni qo'shish (`id: null`) yoki tahrirlash |
 | `DELETE /homework/{id}/content/{contentId}`, `DELETE /homework/{id}` | O'chirish |
-| `GET /student/assignments` | O'quvchining vazifalari, foizi bilan |
+| `GET /student/groups` | O'quvchining guruh kartalari (eng eski yozilish birinchi) |
+| `GET /student/assignment?groupId=` | Shu guruhning oxirgi vazifasi, foizi bilan; vazifa yo'q — bo'sh tana; boshqa guruh — 404 |
 | `GET /student/assignment/{id}` | Javoblari yashirilgan ko'rinish + har bo'limning eng yaxshi natijasi |
 | `POST /attempt` | Bitta bo'limni topshirish |
 | `POST /image/homework` | Vazifa rasmi (jpg/png, ≤ 2 MB) → `imageUrl`; avval `compressImage` bilan kichraytiriladi |

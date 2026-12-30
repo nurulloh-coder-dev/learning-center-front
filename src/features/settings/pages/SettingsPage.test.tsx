@@ -36,4 +36,19 @@ describe('SettingsPage', () => {
 
         expect(screen.getByText('Profil', { exact: true })).toBeInTheDocument()
     })
+
+    // O'quvchi: tilni faqat "Ko'rinish" bo'limida tanlaydi, tepada emas.
+    it('gives the student one language control, inside the page', () => {
+        sessionState.role = 'STUDENT'
+        renderWithProviders(<SettingsPage />)
+
+        expect(screen.getAllByRole('radiogroup', { name: 'Til' })).toHaveLength(1)
+    })
+
+    it('keeps the header language switch for other roles', () => {
+        sessionState.role = 'TEACHER'
+        renderWithProviders(<SettingsPage />)
+
+        expect(screen.getAllByRole('radiogroup', { name: 'Til' })).toHaveLength(2)
+    })
 })

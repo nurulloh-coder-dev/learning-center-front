@@ -1,5 +1,5 @@
 import { apiFetch } from '@/shared/api'
-import type { GroupDto, MyAttendanceDto, StudentAssignmentItemDto, StudentDto } from '@/shared/types'
+import type { GroupDto, HomeworkAssignmentSummaryDto, MyAttendanceDto, StudentDto } from '@/shared/types'
 
 const GROUP_ENDPOINT = '/group'
 const ATTENDANCE_ENDPOINT = '/attendance'
@@ -43,7 +43,10 @@ export async function fetchMyAttendance(
     )
 }
 
-/** O'quvchining uy vazifalari, eng yangisi birinchi, foizi bilan. */
-export async function fetchMyAssignments(token: string): Promise<StudentAssignmentItemDto[]> {
-    return (await apiFetch<StudentAssignmentItemDto[]>(`${STUDENT_ENDPOINT}/assignments`, { token })) ?? []
+/**
+ * Tanlangan guruhning oxirgi uy vazifasi. Vazifa bo'lmasa backend bo'sh tana
+ * qaytaradi — `null`. O'quvchi a'zo bo'lmagan guruh 404 beradi.
+ */
+export async function fetchMyAssignment(token: string, groupId: string): Promise<HomeworkAssignmentSummaryDto | null> {
+    return (await apiFetch<HomeworkAssignmentSummaryDto>(`${STUDENT_ENDPOINT}/assignment`, { token, params: { groupId } })) ?? null
 }

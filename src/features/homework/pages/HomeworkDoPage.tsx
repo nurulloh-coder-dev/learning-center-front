@@ -28,7 +28,7 @@ export function HomeworkDoPage() {
     const lang = data?.courseLanguage || navigator.language || 'en-US'
 
     return (
-        <AppShell subtitle={t('hw.do.title')} onSignOut={signOut} token={session.token} theme={theme} toggleTheme={toggleTheme}>
+        <AppShell subtitle={t('hw.do.title')} onSignOut={signOut} token={session.token} theme={theme} toggleTheme={toggleTheme} showLocaleSwitch={false}>
             {view.error && !data ? (
                 <div className="mx-auto max-w-2xl space-y-3">
                     <ErrorBox>{errorMessage(view.error)}</ErrorBox>

@@ -72,10 +72,10 @@ export interface HomeworkUpdateDto {
 
 /* ---------- O'quvchi tomoni: javoblar yashirilgan ko'rinish ---------- */
 
-export interface StudentAssignmentItemDto {
+/** `GET /student/assignment?groupId=` — tanlangan guruhning oxirgi vazifasi. */
+export interface HomeworkAssignmentSummaryDto {
     assignmentId: string
     homeworkTitle: string
-    groupName: string
     assignedDate: string
     percentDone: number
 }

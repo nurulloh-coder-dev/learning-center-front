@@ -34,3 +34,18 @@ export interface StudentCreateResponseDto {
     parentPhone: string | null
     balance: number | null
 }
+
+/**
+ * `GET /student/groups` — o'quvchi panelidagi bitta guruh kartasi, eng eski
+ * yozilish birinchi. `currentLesson` — guruhning oxirgi darsi nomi ("2.5" =
+ * 2-oy, 5-dars), shuning uchun oy alohida kelmaydi; birinchi dars boshlanmaguncha
+ * `null`.
+ */
+export interface StudentGroupCardDto {
+    groupId: string
+    groupName: string
+    teacherName: string | null
+    room: string | null
+    levelName: string | null
+    currentLesson: string | null
+}

@@ -139,6 +139,15 @@ takrorlanuvchi ko'rinish komponentlarga chiqarilgandan keyin ~230
 qatorga tushdi va `useAttendanceDraft` ni DOM'siz test qilish mumkin
 bo'ldi. 250 qatorlik chegara — o'sha tajribadan.
 
+## 11. Bir nechta guruhdagi o'quvchi: tanlov frontendda
+
+O'quvchi bitta markazda ikki guruhda o'qishi mumkin. Har endpoint "hamma guruhlar bo'yicha"
+ro'yxat qaytarsa, backend so'rovlari murakkablashadi va ekran chalkashadi. Shuning uchun
+o'quvchi sozlamalardagi kartalardan **bitta hozirgi guruhni** tanlaydi, tanlov brauzerda saqlanadi, frontend esa
+`groupId` ni kerakli so'rovlarga qo'shib yuboradi — backend faqat shu guruhga tegishli javob
+beradi va o'quvchi a'zo bo'lmagan guruhni rad etadi. Hozircha uy vazifasi kartasi shunday;
+boshqa o'quvchi so'rovlari ham asta-sekin shu tartibga o'tadi.
+
 ---
 
 ## Loyihaning hozirgi holati

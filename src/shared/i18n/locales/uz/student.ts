@@ -25,7 +25,7 @@ export const student = {
     'student.infoSection': 'Ma’lumotlarim',
     'student.settingsSection': 'Sozlamalar',
     'student.settingsHint': 'Profil va parolni sozlamalar sahifasida o‘zgartirasiz.',
-    'student.homework': 'Uy vazifalari',
+    'student.homework': 'Uy vazifasi',
     'student.homeworkEmpty': 'Hozircha uy vazifasi yo‘q',
     'student.homeworkProgress': '{{title}} vazifasi bo‘yicha natija',
     'student.homeworkStart': 'Boshlash',

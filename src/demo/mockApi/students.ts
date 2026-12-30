@@ -43,6 +43,30 @@ export function handleStudents(
                 .map((group) => ({ ...group, lessonsCount: null }))
         )
     }
+    // Guruh kartalari: oxirgi dars nomi — yaratilgan vaqti bo'yicha eng yangisi.
+    if (path === '/student/groups' && method === 'GET') {
+        const me = db.students.find((student) => student.userDto?.phone === demoUser.phone)
+        const cards = db.groups
+            .filter((group) => (me ? (groupRoster[group.id] ?? []).includes(me.id) : false))
+            .map((group) => {
+                const lessons = db.lessons
+                    .filter((lesson) => lesson.group?.id === group.id)
+                    .sort((a, b) => String(b.lessonDate ?? '').localeCompare(String(a.lessonDate ?? '')))
+                return {
+                    groupId: group.id,
+                    groupName: group.name,
+                    teacherName: group.teacher?.userDto?.fullName ?? null,
+                    room: group.room ?? null,
+                    levelName: group.level?.name ?? null,
+                    currentLesson: lessons[0]?.title ?? null,
+                }
+            })
+        return json(cards)
+    }
+    // Demo'da uy vazifasi yo'q — backend bo'sh javobi kabi.
+    if (path === '/student/assignment' && method === 'GET') {
+        return json(null)
+    }
     if (path.startsWith('/attendance/my/') && method === 'GET') {
         const me = db.students.find((student) => student.userDto?.phone === demoUser.phone)
         const groupId = path.slice('/attendance/my/'.length)

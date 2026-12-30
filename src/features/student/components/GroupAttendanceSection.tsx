@@ -4,13 +4,9 @@ import { EmptyState, ErrorBox } from '@/shared/ui'
 import type { GroupDto, MyAttendanceDto } from '@/shared/types'
 import { AttendanceList, type MonthOption } from './AttendanceList'
 import { GroupCard } from './GroupCard'
-import { GroupPicker } from './GroupPicker'
 
 interface GroupAttendanceSectionProps {
-    groups: GroupDto[]
-    selectedGroupId: string
     selectedGroup?: GroupDto
-    onSelectGroup: (groupId: string) => void
     groupsLoading: boolean
     groupsError: unknown
     attendanceEntries: MyAttendanceDto[]
@@ -19,12 +15,12 @@ interface GroupAttendanceSectionProps {
     onMonthChange: (month: MonthOption) => void
 }
 
-/** "Guruhim va davomat" bo'limi — guruh tanlagich, guruh kartasi va davomat ro'yxati. */
+/**
+ * "Guruhim va davomat" bo'limi — hozirgi guruh kartasi va davomat ro'yxati.
+ * Guruh shu yerda emas, tepadagi guruh kartalarida almashtiriladi.
+ */
 export function GroupAttendanceSection({
-    groups,
-    selectedGroupId,
     selectedGroup,
-    onSelectGroup,
     groupsLoading,
     groupsError,
     attendanceEntries,
@@ -36,10 +32,7 @@ export function GroupAttendanceSection({
 
     return (
         <div>
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                <p className="text-sm text-fg-muted">{t('student.groupHint')}</p>
-                <GroupPicker groups={groups} selectedId={selectedGroupId} onSelect={onSelectGroup} />
-            </div>
+            <p className="mb-4 text-sm text-fg-muted">{t('student.groupHint')}</p>
 
             {groupsLoading && (
                 <p className="py-4 text-center font-mono text-sm text-fg-faint">{t('common.loading')}</p>

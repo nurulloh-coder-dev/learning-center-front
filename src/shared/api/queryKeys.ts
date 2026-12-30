@@ -26,6 +26,7 @@ export const queryKeys = {
     me: () => ['auth', 'me'] as const,
     myStudentRecord: () => ['student', 'me'] as const,
     myGroups: () => ['group', 'my'] as const,
+    myGroupCards: () => ['student', 'groups'] as const,
     /** `previousMonths` ham kalitga kiradi — oy almashsa alohida so'rov/keshlanadi. */
     myAttendance: (groupId: string, previousMonths: number) =>
         ['attendance', 'my', groupId, previousMonths] as const,
@@ -106,7 +107,11 @@ export const queryKeys = {
     /** Uy vazifalari. `['homework']` prefiksi — saqlangach ro'yxat ham, ochiq vazifa ham yangilanadi. */
     homeworkList: (params: Record<string, unknown>) => ['homework', 'list', params] as const,
     homework: (id: string) => ['homework', 'detail', id] as const,
-    /** `assignment` prefiksi — topshirgach ro'yxatdagi foiz ham, ochiq vazifa ham yangilanadi. */
+    /**
+     * `assignment` prefiksi — topshirgach dashboarddagi foiz ham, ochiq vazifa ham yangilanadi.
+     * `myAssignments()` — barcha guruhlarning prefiksi, `myAssignment(groupId)` — bittasi.
+     */
     myAssignments: () => ['assignment', 'mine'] as const,
+    myAssignment: (groupId: string) => ['assignment', 'mine', groupId] as const,
     assignmentView: (id: string) => ['assignment', 'view', id] as const,
 } as const

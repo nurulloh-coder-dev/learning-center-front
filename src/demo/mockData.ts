@@ -1,5 +1,6 @@
 import type {
     AttendanceDto,
+    CourseLanguage,
     BranchDto,
     FullGroupDto,
     GroupDto,
@@ -132,10 +133,10 @@ export const branches: BranchDto[] = [
 ]
 
 /** Kurslar — darajalarsiz; darajalar `groupLevels` da `courseId` bilan. */
-export const courses: { id: string; name: string }[] = [
-    { id: 'crs-en', name: 'Ingliz tili' },
-    { id: 'crs-math', name: 'Matematika' },
-    { id: 'crs-ielts', name: 'IELTS' },
+export const courses: { id: string; name: string; language: CourseLanguage | null }[] = [
+    { id: 'crs-en', name: 'Ingliz tili', language: 'ENGLISH' },
+    { id: 'crs-math', name: 'Matematika', language: null },
+    { id: 'crs-ielts', name: 'IELTS', language: 'ENGLISH' },
 ]
 
 export const groupLevels: GroupLevelDto[] = [

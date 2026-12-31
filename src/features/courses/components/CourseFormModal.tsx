@@ -1,26 +1,33 @@
 import { useState, type FormEvent } from 'react'
 import { errorMessage } from '@/shared/api'
 import { useT } from '@/shared/i18n'
-import { Button, ErrorBox, Field, Input, Modal } from '@/shared/ui'
+import type { CourseLanguage } from '@/shared/types'
+import { Button, ErrorBox, Field, Input, Modal, Select } from '@/shared/ui'
+import { COURSE_LANGUAGES } from '../lib/courseLanguages'
 
 interface CourseFormModalProps {
     mode: 'create' | 'edit'
     initialName?: string
+    initialLanguage?: CourseLanguage | null
     isSaving: boolean
     error: unknown
-    onSubmit: (name: string) => void
+    onSubmit: (name: string, language: CourseLanguage | null) => void
     onClose: () => void
 }
 
-/** Kursda hozircha bitta maydon — nomi. Darajalar kurs sahifasida qo'shiladi. */
-export function CourseFormModal({ mode, initialName = '', isSaving, error, onSubmit, onClose }: CourseFormModalProps) {
+/**
+ * Kurs: nomi va o'rgatadigan tili. Til bo'sh — til kursi emas (Matematika…): bunday kursda
+ * lug'at bo'limi bo'lmaydi. Darajalar kurs sahifasida qo'shiladi.
+ */
+export function CourseFormModal({ mode, initialName = '', initialLanguage = null, isSaving, error, onSubmit, onClose }: CourseFormModalProps) {
     const { t } = useT()
     const [name, setName] = useState(initialName)
+    const [language, setLanguage] = useState<CourseLanguage | ''>(initialLanguage ?? '')
     const trimmed = name.trim()
 
     function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault()
-        if (trimmed) onSubmit(trimmed)
+        if (trimmed) onSubmit(trimmed, language || null)
     }
 
     return (
@@ -32,6 +39,18 @@ export function CourseFormModal({ mode, initialName = '', isSaving, error, onSub
                         placeholder={t('course.namePlaceholder')}
                         value={name}
                         onChange={(event) => setName(event.target.value)}
+                    />
+                </Field>
+
+                <Field label={t('course.language')}>
+                    <Select
+                        aria-label={t('course.language')}
+                        value={language}
+                        onChange={(event) => setLanguage(event.target.value as CourseLanguage | '')}
+                        options={[
+                            { value: '', label: t('course.languageNone') },
+                            ...COURSE_LANGUAGES.map((code) => ({ value: code, label: t(`course.lang.${code}`) })),
+                        ]}
                     />
                 </Field>
 

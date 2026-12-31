@@ -10,6 +10,7 @@ describe('CourseCard', () => {
                 course={{
                     id: 'crs-en',
                     name: 'Ingliz tili',
+                    language: null,
                     levels: [
                         { id: 'a1', name: 'A1 Beginner' },
                         { id: 'a2', name: 'A2 Elementary' },
@@ -29,14 +30,19 @@ describe('CourseCard', () => {
 
     it('oltitadan ortiq darajani "yana N ta" deb qisqartiradi', () => {
         const levels = Array.from({ length: 8 }, (_, index) => ({ id: `l${index}`, name: `Daraja ${index + 1}` }))
-        renderWithProviders(<CourseCard course={{ id: 'c', name: 'Matematika', levels }} />)
+        renderWithProviders(<CourseCard course={{ id: 'c', name: 'Matematika', language: null, levels }} />)
 
         expect(screen.getAllByRole('listitem')).toHaveLength(6)
         expect(screen.getByText('yana 2 ta')).toBeInTheDocument()
     })
 
     it('darajasi yo‘q kursda buni aytadi', () => {
-        renderWithProviders(<CourseCard course={{ id: 'c', name: 'IELTS', levels: [] }} />)
+        renderWithProviders(<CourseCard course={{ id: 'c', name: 'IELTS', language: null, levels: [] }} />)
         expect(screen.getByText('Hali daraja qo‘shilmagan')).toBeInTheDocument()
+    })
+
+    it('til kursida tilini belgi bilan ko‘rsatadi', () => {
+        renderWithProviders(<CourseCard course={{ id: 'c', name: 'IELTS', language: 'ENGLISH', levels: [] }} />)
+        expect(screen.getByText('Ingliz tili')).toBeInTheDocument()
     })
 })

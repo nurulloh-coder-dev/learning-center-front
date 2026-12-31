@@ -6,6 +6,7 @@ import { errorMessage } from '@/shared/api'
 import { useT } from '@/shared/i18n'
 import type { GroupLevelDto } from '@/shared/types'
 import { AppShell, Button, ErrorBox, Panel } from '@/shared/ui'
+import type { CourseLanguage } from '@/shared/types'
 import { CourseFormModal } from '../components/CourseFormModal'
 import { CourseHeader } from '../components/CourseHeader'
 import { GroupLevelFormModal } from '../components/GroupLevelFormModal'
@@ -27,8 +28,8 @@ export function CourseDetailPage() {
     const levels = useLevelEditor(session.token, courseId)
     const [isRenaming, setIsRenaming] = useState(false)
 
-    function rename(name: string) {
-        courseMutations.update.mutate({ id: courseId, body: { name } }, { onSuccess: () => setIsRenaming(false) })
+    function rename(name: string, language: CourseLanguage | null) {
+        courseMutations.update.mutate({ id: courseId, body: { name, language } }, { onSuccess: () => setIsRenaming(false) })
     }
 
     function deleteCourse() {
@@ -114,6 +115,7 @@ export function CourseDetailPage() {
                 <CourseFormModal
                     mode="edit"
                     initialName={course.data.name}
+                    initialLanguage={course.data.language}
                     isSaving={courseMutations.update.isPending}
                     error={courseMutations.update.error}
                     onSubmit={rename}

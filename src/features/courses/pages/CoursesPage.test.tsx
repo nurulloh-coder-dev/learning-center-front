@@ -52,6 +52,6 @@ describe('CoursesPage', () => {
         await userEvent.click(screen.getByRole('button', { name: 'Saqlash' }))
 
         const post = fetchMock.mock.calls.find(([, init]) => init?.method === 'POST')
-        expect(JSON.parse(String(post?.[1]?.body))).toEqual({ name: 'Ingliz tili' })
+        expect(JSON.parse(String(post?.[1]?.body))).toEqual({ name: 'Ingliz tili', language: null })
     })
 })

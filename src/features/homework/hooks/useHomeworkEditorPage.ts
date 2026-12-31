@@ -1,4 +1,5 @@
 import { useNavigate, useSearchParams } from 'react-router-dom'
+import type { CourseDto } from '@/shared/types'
 import { storagePath } from '../lib/storagePath'
 import { toDto } from '../lib/contentDraft'
 import { useCourseOptions, useHomework, useHomeworkMutations } from './useHomework'
@@ -70,6 +71,8 @@ export function useHomeworkEditorPage(token: string, id: string | undefined) {
         backPath: storagePath(editor.meta.courseId, editor.meta.levelId),
         homework,
         courses: courses.data ?? [],
+        // Lug'at faqat til kursida (backend ham rad etadi). Kurs hali tanlanmagan bo'lsa — cheklovsiz.
+        vocabAllowed: vocabAllowed(courses.data ?? [], editor.meta.courseId),
         editor,
         metaComplete,
         canCreate,
@@ -85,4 +88,9 @@ export function useHomeworkEditorPage(token: string, id: string | undefined) {
         isDeleting: mutations.remove.isPending,
         error,
     }
+}
+
+function vocabAllowed(courses: CourseDto[], courseId: string): boolean {
+    const course = courses.find((c) => c.id === courseId)
+    return !course || course.language != null
 }

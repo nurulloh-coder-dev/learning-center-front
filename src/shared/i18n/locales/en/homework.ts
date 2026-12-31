@@ -45,7 +45,6 @@ export const homework: Record<HomeworkKeys, string> = {
     'hw.meta.change': 'Change',
     'hw.meta.pick': 'Choose',
     'hw.meta.courseFirst': 'Choose a course first',
-    'hw.meta.courseFixed': "A saved homework's course can't be changed. If it's the wrong course, delete the homework and create it again in the right one.",
     'hw.meta.titleHint': 'Use the lesson’s title (for example 5.5): when a group of this level gets lesson “5.5”, this homework is given to that group automatically.',
 
     'hw.content.add': 'Add a section',

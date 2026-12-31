@@ -8,8 +8,8 @@ daraja bitta kursga tegishli. Kurssiz daraja yaratib bo'lmaydi — backendda
 
 | Yo'l | Nima | Fayl |
 | --- | --- | --- |
-| `/courses` | Kurslar kartalari: nomi, darajalar soni, birinchi 6 ta daraja tartib bilan; butun karta bosiladi | `features/courses/pages/CoursesPage.tsx` |
-| `/courses/:courseId` | Bitta kurs: nomini o'zgartirish, o'chirish, darajalarni qo'shish/tahrirlash/surish/o'chirish | `features/courses/pages/CourseDetailPage.tsx` |
+| `/courses` | Kurslar kartalari: nomi, tili (til kursida), darajalar soni, birinchi 6 ta daraja tartib bilan; butun karta bosiladi | `features/courses/pages/CoursesPage.tsx` |
+| `/courses/:courseId` | Bitta kurs: nomi va tilini o'zgartirish, o'chirish, darajalarni qo'shish/tahrirlash/surish/o'chirish | `features/courses/pages/CourseDetailPage.tsx` |
 | `/group-levels` | Eski yo'l — `/courses` ga yo'naltiradi | `app/routes/AppRoutes.tsx` |
 
 Kim ko'radi: `ADMINISTRATOR` va `SUPER_ADMIN` (chap menyuda "Kurslar").
@@ -22,7 +22,7 @@ Yozish (kurs/daraja qo'shish, o'zgartirish, o'chirish) backendda
 api/         coursesApi.ts (kurs CRUD), groupLevelsApi.ts (kurs ichidagi darajalar)
 hooks/       useCourses.ts, useGroupLevels.ts, useLevelEditor.ts (kurs sahifasining holati)
 components/  CourseCard, CourseHeader, CourseFormModal, GroupLevelTable, GroupLevelFormModal
-lib/         groupLevelOrder.ts (tartib), groupLevelPayload.ts (forma → DTO)
+lib/         groupLevelOrder.ts (tartib), groupLevelPayload.ts (forma → DTO), courseLanguages.ts (til ro'yxati)
 pages/       CoursesPage, CourseDetailPage
 ```
 
@@ -35,15 +35,22 @@ Yangi narsa qo'shish: kursga yangi maydon (masalan tavsif) — `CourseDto`
 
 | So'rov | Javob / izoh |
 | --- | --- |
-| `GET /course?page=&size=&search=` | `Page<CourseDto>`; `CourseDto = { id, name, levels: [{ id, name }] }`, darajalar tartib bilan |
+| `GET /course?page=&size=&search=` | `Page<CourseDto>`; `CourseDto = { id, name, language, levels: [{ id, name }] }`, darajalar tartib bilan |
 | `GET /course/{id}` | `CourseDto` |
-| `POST /course` `{ name }` | 201; nom tashkilot ichida takrorlanmaydi (katta-kichik harf farqsiz) → 409 |
-| `PUT /course/{id}` `{ name }` | yangi nom ham takrorlanmasligi kerak → 409 |
+| `POST /course` `{ name, language }` | 201; nom tashkilot ichida takrorlanmaydi (katta-kichik harf farqsiz) → 409 |
+| `PUT /course/{id}` `{ name, language }` | yangi nom ham takrorlanmasligi kerak → 409 |
 | `DELETE /course/{id}` | 204; darajasi bor kurs o'chirilmaydi → 409, sababi server xabarida |
 | `GET /group-level?courseId=` | shu kursning darajalari (`courseId` siz — tashkilotdagi hammasi) |
 | `POST /group-level` | `courseId` majburiy; tartib raqami va nom **kurs ichida** takrorlanmaydi |
 
 ## Qoidalar
+
+- **Kurs tili** (`language`: `ENGLISH`, `RUSSIAN`, `GERMAN` …, backend `CourseLanguage`)
+  nomdan aniqlanmaydi — nom erkin matn ("Ingliz tili", "ingilis"…), shuning uchun formada
+  ro'yxatdan tanlanadi. Bo'sh (`null`) — til kursi emas (Matematika, Fizika). Har tilning
+  backendda brauzer nutq tegi bor (`en-US` …) — talaffuz mashqi shu bilan ishlaydi.
+- **Lug'at faqat til kursida:** tilsiz kursda studiya "Lug'at" turini ko'rsatmaydi, backend
+  ham rad etadi (vazifa yaratishda va bo'lim qo'shish/tahrirlashda, 400).
 
 - Guruh darajani tugatgach **o'sha kursning** keyingi darajasiga o'tadi
   (boshqa kursga sakramaydi). Keyingisi bo'lmasa guruh `COMPLETED`.

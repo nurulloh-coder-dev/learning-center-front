@@ -44,7 +44,7 @@ export function HomeworkEditorPage() {
                         onSelect={(key) => { setChoosing(false); editor.setOpenKey(key) }}
                         onAdd={() => setChoosing(true)} />
                     {showChooser ? (
-                        <StudioTypeChooser onCancel={section ? () => setChoosing(false) : undefined}
+                        <StudioTypeChooser onCancel={section ? () => setChoosing(false) : undefined} vocabAllowed={page.vocabAllowed}
                             onPick={(type) => { editor.addContent(type); setChoosing(false) }} />
                     ) : (
                         // `key` — bo'lim almashsa o'ng tomon boshidan ochiladi.

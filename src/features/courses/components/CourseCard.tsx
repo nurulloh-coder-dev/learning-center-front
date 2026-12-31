@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useT } from '@/shared/i18n'
+import { Badge } from '@/shared/ui'
 import type { CourseDto } from '@/shared/types'
 
 /** Kartada shundan ortiq daraja ko'rsatilmaydi — kartalar balandligi bir-biriga yaqin qolsin. */
@@ -22,7 +23,8 @@ export function CourseCard({ course }: { course: CourseDto }) {
         >
             <div className="flex items-baseline justify-between gap-3">
                 <h2 className="truncate text-base font-semibold">{course.name}</h2>
-                <span className="shrink-0 text-xs text-fg-muted">
+                {course.language && <Badge tone="accent">{t(`course.lang.${course.language}`)}</Badge>}
+                <span className="ml-auto shrink-0 text-xs text-fg-muted">
                     {t('course.levelCount', { count: levels.length })}
                 </span>
             </div>

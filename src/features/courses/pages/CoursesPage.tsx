@@ -6,6 +6,7 @@ import { errorMessage } from '@/shared/api'
 import { useT } from '@/shared/i18n'
 import { AppShell, Button, ErrorBox } from '@/shared/ui'
 import { CourseCard } from '../components/CourseCard'
+import type { CourseLanguage } from '@/shared/types'
 import { CourseFormModal } from '../components/CourseFormModal'
 import { useCourseMutations, useCourses } from '../hooks/useCourses'
 
@@ -26,9 +27,9 @@ export function CoursesPage() {
         setIsCreating(true)
     }
 
-    function handleCreate(name: string) {
+    function handleCreate(name: string, language: CourseLanguage | null) {
         // Yangi kursga darhol kiriladi — keyingi qadam baribir daraja qo'shish.
-        create.mutate({ name }, { onSuccess: (course) => course && navigate(`/courses/${course.id}`) })
+        create.mutate({ name, language }, { onSuccess: (course) => course && navigate(`/courses/${course.id}`) })
     }
 
     const list = courses.data ?? []

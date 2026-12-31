@@ -1,8 +1,8 @@
-import type { GroupLevelDto } from '@/shared/types'
+import type { CourseLanguage, GroupLevelDto } from '@/shared/types'
 import { db, json, nextId, noContent } from './state'
 
 /** Kurs kartasi: kurs va uning darajalari nomlari, tartib bilan (backend `CourseDto`). */
-function courseDto(course: { id: string; name: string }) {
+function courseDto(course: { id: string; name: string; language: CourseLanguage | null }) {
     const levels = db.groupLevels
         .filter((gl) => gl.courseId === course.id)
         .sort((a, b) => a.orderNumber - b.orderNumber)
@@ -20,7 +20,7 @@ export function handleGroupLevels(
         return json({ content: db.courses.map(courseDto), totalPages: 1, totalElements: db.courses.length })
     }
     if (path === '/course' && method === 'POST') {
-        const course = { id: nextId('crs'), name: String(body.name ?? '').trim() }
+        const course = { id: nextId('crs'), name: String(body.name ?? '').trim(), language: (body.language as CourseLanguage | null) ?? null }
         db.courses = [...db.courses, course]
         return json(courseDto(course))
     }
@@ -30,8 +30,9 @@ export function handleGroupLevels(
         if (!course) return json({ message: 'Kurs topilmadi.' }, 404)
         if (method === 'GET') return json(courseDto(course))
         if (method === 'PUT') {
-            db.courses = db.courses.map((item) => (item.id === id ? { ...item, name: String(body.name ?? item.name) } : item))
-            return json(courseDto({ ...course, name: String(body.name ?? course.name) }))
+            const next = { ...course, name: String(body.name ?? course.name), language: (body.language as CourseLanguage | null) ?? null }
+            db.courses = db.courses.map((item) => (item.id === id ? next : item))
+            return json(courseDto(next))
         }
         if (method === 'DELETE') {
             // Backend kabi: darajasi bor kurs o'chirilmaydi.

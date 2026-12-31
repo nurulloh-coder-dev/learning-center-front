@@ -21,4 +21,18 @@ describe('PlaceField', () => {
         renderWithProviders(<PlaceField meta={{ title: '', courseId: '', levelId: '' }} courses={courses} onChange={vi.fn()} />)
         expect(screen.getAllByRole('combobox')).toHaveLength(2)
     })
+
+    // Backend vazifani boshqa kursga ko'chirmaydi — saqlangan vazifada faqat daraja almashadi.
+    it('saqlangan vazifada kurs qulf, daraja shu kurs ichida tanlanadi', async () => {
+        const onChange = vi.fn()
+        const twoLevels = [{ id: 'en', name: 'Ingliz tili', levels: [{ id: 'a1', name: 'A1' }, { id: 'a2', name: 'A2' }] }]
+        renderWithProviders(<PlaceField meta={{ title: '', courseId: 'en', levelId: 'a1' }} courses={twoLevels} onChange={onChange} courseLocked />)
+
+        await userEvent.click(screen.getByRole('button', { name: 'O‘zgartirish' }))
+
+        expect(screen.getByRole('combobox', { name: 'Kurs' })).toBeDisabled()
+        expect(screen.getByRole('combobox', { name: 'Daraja' })).toBeEnabled()
+        await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Daraja' }), 'a2')
+        expect(onChange).toHaveBeenCalledWith({ title: '', courseId: 'en', levelId: 'a2' })
+    })
 })

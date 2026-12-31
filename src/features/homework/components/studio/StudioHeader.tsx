@@ -33,7 +33,7 @@ export function StudioHeader({ page }: { page: Page }) {
             <Input aria-label={t('hw.meta.title')} title={t('hw.meta.titleHint')} placeholder={`${t('hw.meta.title')}: 5.5`}
                 value={editor.meta.title} className="w-36 font-semibold"
                 onChange={(e) => editor.setMeta({ ...editor.meta, title: e.target.value })} />
-            <PlaceField meta={editor.meta} courses={page.courses} onChange={editor.setMeta} />
+            <PlaceField meta={editor.meta} courses={page.courses} onChange={editor.setMeta} courseLocked={!page.isNew} />
 
             <div className="ml-auto flex flex-wrap items-center gap-2">
                 {page.isNew ? (

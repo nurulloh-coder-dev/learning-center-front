@@ -40,6 +40,8 @@ Tekshiruv: `canManageHomework` (`src/app/routes/routeAccess.ts`),
 - Tanlov manzilda: `/homework?course=…&level=…` — "Orqaga" va tahrirlagichdagi qaytish
   havolasi shu darajaga qaytaradi. "Yangi vazifa" shu kurs va darajani oldindan to'ldiradi —
   studiyada ular qayta so'ralmaydi, faqat "Kurs · Daraja" yozuvi va "O'zgartirish" turadi.
+  Saqlangan vazifada **kurs o'zgarmaydi** (backend ko'chirmaydi — noto'g'ri kursda bo'lsa
+  o'chirib, qayta yaratiladi), daraja esa shu kurs ichida almashadi.
 - Vazifa (yoki "Yangi vazifa") **yangi brauzer oynasida (tab)** ochiladi (`openStudio`).
   Studiyada saqlangan narsa ombor oynasida o'zi yangilanadi: `lib/homeworkSync.ts`
   (`BroadcastChannel`) — ombor xabarni olib ro'yxatni qayta so'raydi.

@@ -48,6 +48,7 @@ export const homework = {
     'hw.meta.change': 'O‘zgartirish',
     'hw.meta.pick': 'Tanlang',
     'hw.meta.courseFirst': 'Avval kursni tanlang',
+    'hw.meta.courseFixed': 'Saqlangan vazifaning kursi o‘zgarmaydi. Noto‘g‘ri kurs bo‘lsa — vazifani o‘chirib, to‘g‘ri kursda qayta yarating.',
     'hw.meta.titleHint': 'Nomi dars nomi bilan bir xil bo‘lsin (masalan, 5.5): shu darajadagi guruhda “5.5” darsi ochilganda vazifa o‘sha guruhga o‘zi beriladi.',
 
     'hw.content.add': 'Bo‘lim qo‘shish',
